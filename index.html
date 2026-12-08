@@ -3328,6 +3328,8 @@ html[data-daypart="night"] .stage-aurora{background:#73c9b8;opacity:.1}
 .stage-today i{width:4px;height:4px;border-radius:50%;background:var(--zj-gold);box-shadow:0 0 7px rgba(217,187,123,.55);flex:none}
 .stage-today b{font-weight:500;color:rgba(243,252,238,.88);letter-spacing:.06em}
 @media(max-width:900px){.stage-today{max-width:calc(100% - 92px);overflow:hidden;text-overflow:ellipsis}}
+.stage-copy.has-spark .stage-today{display:none}
+@media(max-width:900px) and (max-height:660px){.stage-today{display:none}}
 
 /* 手机端竹间卡片右下角的「今日」入口 */
 .stage-daily{
@@ -3346,6 +3348,34 @@ html[data-daypart="night"] .stage-aurora{background:#73c9b8;opacity:.1}
 @media(prefers-reduced-motion:reduce){.stage-daily .sd-dot{animation:none}}
 .stage-daily .sd-dot[hidden]{display:none}
 @media(min-width:901px){.stage-daily{display:none}}
+.daily-float{
+  display:none;position:fixed;right:12px;bottom:calc(52px + env(safe-area-inset-bottom));z-index:60;
+  align-items:center;gap:7px;min-height:44px;padding:8px 13px;border-radius:999px;
+  border:1px solid rgba(222,255,236,.24);background:rgba(7,34,26,.84);color:#e8fff1;
+  font-family:var(--zj-sans);font-size:10px;letter-spacing:.14em;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 12px 30px -12px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.12);
+  cursor:pointer;transition:transform .25s var(--zj-ease),background .25s;
+}
+.daily-float:hover{transform:translateY(-2px);background:rgba(16,58,43,.92)}
+.daily-float:active{transform:scale(.96)}
+.daily-float svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.daily-float .sd-dot{position:absolute;top:8px;right:9px;width:5px;height:5px;border-radius:50%;background:var(--zj-gold);box-shadow:0 0 7px var(--zj-gold)}
+.daily-float .sd-dot[hidden]{display:none}
+/* 短屏浮动「今日」只属于首页，不能被压在原站弹窗/抽屉/笔记页之上 */
+body:has(.modal-mask.open) .daily-float,
+body:has(.shop-mask.open) .daily-float,
+body:has(.drawer.open) .daily-float,
+body:has(.notes-page.open) .daily-float,
+body:has(.jl-ov.open) .daily-float,
+body:has(.lottery-lab.open) .daily-float,
+body:has(.arc-lab.open) .daily-float,
+body:has(.daily-mask.open) .daily-float,
+body:has(.zen-mask.open) .daily-float,
+body:has(#focusMask.open) .daily-float,
+body.np-locked .daily-float,
+body.jl-locked .daily-float{display:none!important}
+html.zj-modal-open,body.zj-modal-open{overflow:hidden!important}
 
 /* 桌面端：首页统计下方补一张今日概览，填满空白 */
 .daily-preview{
@@ -3622,6 +3652,28 @@ html[data-daypart="night"] .stage-aurora{background:#73c9b8;opacity:.1}
   .zen-note{font-size:11px;margin-top:20px}
   .zen-actions{gap:7px;margin-top:19px}
 }
+/* 横屏 / 矮窗口：把静心压到一屏内，并允许极端情况下滚动 */
+@media(max-height:640px){
+  .zen-mask{overflow-y:auto}
+  .zen-close{position:fixed}
+  .zen-wrap{min-height:100%;padding:44px 18px 14px;justify-content:flex-start}
+  .zen-kicker{font-size:7px;letter-spacing:.24em}
+  .zen-title{font-size:26px;margin:9px 0 4px;letter-spacing:.07em}
+  .zen-sub{font-size:9px;letter-spacing:.1em;margin-bottom:8px}
+  .zen-orb{width:min(38vh,160px);margin:0 auto 4px}
+  .zen-time{font-size:32px}
+  .zen-note{font-size:10px;margin-top:10px;min-height:0}
+  .zen-actions{margin-top:10px}
+  .zen-btn{min-height:44px;padding:0 14px;font-size:9px}
+  .zen-hint{margin-top:8px;font-size:7px}
+}
+@media(max-height:480px){
+  .zen-wrap{padding-top:38px}
+  .zen-title{font-size:22px}
+  .zen-orb{width:min(34vh,130px)}
+  .zen-note,.zen-hint{display:none}
+  .zen-actions{margin-top:6px}
+}
 @media(prefers-reduced-motion:reduce){
   .zen-orb .zen-breath,.zen-fly,.stage-ff,.stage-moon{animation:none!important}
 }
@@ -3634,6 +3686,30 @@ html[data-daypart="night"] .stage-aurora{background:#73c9b8;opacity:.1}
 }
 .stage-daily,.daily-preview{will-change:transform}
 html[data-daypart="dusk"] .stage-kicker,html[data-daypart="night"] .stage-kicker{color:rgba(240,225,190,.72)}
+
+/* 横屏手机 / 极矮手机：改为可滚动，保住竹卡与「今日」入口，不让卡片压成一条线 */
+@media(max-width:900px) and (max-height:560px){
+  html,body{height:auto!important;min-height:100dvh;overflow-y:auto!important;overflow-x:hidden;overscroll-behavior:auto}
+  .page{height:auto!important;min-height:100dvh;overflow:visible!important;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .bamboo-stage{flex:0 0 280px!important;height:280px!important;min-height:280px!important}
+  .stage-daily{display:none!important}
+  .daily-float{display:inline-flex}
+  .foot{position:fixed}
+}
+@media(min-width:901px) and (max-height:690px){
+  .stage-foot{display:none}
+}
+/* 矮桌面：隐藏今日概览条，改用竹卡里的「今日」按钮，避免统计/竹语重叠 */
+@media(min-width:901px) and (max-height:690px){
+  .daily-preview{display:none!important}
+  .stage-daily{display:inline-flex}
+  .hn-item{min-height:50px;padding:7px 11px}
+  .hn-count{font-size:18px}
+  .hn-name{font-size:10px}
+}
+@media(min-width:901px) and (max-height:590px){
+  .soul{display:none}
+}
 
 </style>
 </head>
@@ -3797,7 +3873,7 @@ html[data-daypart="dusk"] .stage-kicker,html[data-daypart="night"] .stage-kicker
       <span class="stage-kicker"><i></i> 此刻 · 安放</span>
       <h2>把思绪，<br>种进一片竹林。</h2>
       <p>每一份灵感，都有自己的生长空间。</p>
-      <p class="stage-today" id="stageToday"><i></i><span id="stageTodayText">今天还没有落笔</span></p>
+      <div class="stage-today" id="stageToday"><i></i><span id="stageTodayText">今天还没有落笔</span></div>
       <p class="stage-spark" id="stageSparkText" aria-live="polite"></p>
     </div>
     <div class="stage-foot"><span>LOCAL FIRST</span><span>PRIVATE BY DESIGN</span></div>
@@ -23386,6 +23462,12 @@ window.onerror = function (msg, url, line) {
   })();
 </script>
 
+<button class="daily-float" id="dailyFloat" type="button" aria-label="打开今日竹报">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5z"/><path d="M5 9h14M8.5 7v15M13 12.2h3M13 15.8h3"/></svg>
+  <span>今日</span>
+  <i class="sd-dot" id="dailyFloatDot" hidden></i>
+</button>
+
 <!-- ===== 今日竹报 ===== -->
 <div class="daily-mask" id="dailyMask" aria-hidden="true">
   <div class="daily-sheet" role="dialog" aria-modal="true" aria-labelledby="dailyTitle">
@@ -23507,6 +23589,8 @@ window.onerror = function (msg, url, line) {
     dailyZen: $('dailyZen'),
     dailyGoNotes: $('dailyGoNotes'),
     dailyDot: $('dailyDot'),
+    dailyFloat: $('dailyFloat'),
+    dailyFloatDot: $('dailyFloatDot'),
     stageToday: $('stageTodayText'),
     dpDate: $('dpDate'),
     dpLine: $('dpLine'),
@@ -23586,12 +23670,17 @@ window.onerror = function (msg, url, line) {
       .replace(/\s+/g, ' ')
       .trim();
   }
+  function tagsOf(n) {
+    var t = n && n.tags;
+    return Array.isArray(t) ? t.map(String) : [];
+  }
   function categoryOf(n) {
-    var tags = (n.tags || []).map(String);
+    var tags = tagsOf(n);
     // 与原应用一致：店铺/接龙优先于完成，方便「今日店铺」统计
     if (tags.some(function (t) { return t.indexOf('收银') !== -1 || t.indexOf('店铺') !== -1; })) return { key: 'shop', label: '店铺' };
     if (tags.some(function (t) { return t.indexOf('接龙') !== -1; })) return { key: 'jielong', label: '接龙' };
     if (n.status === 'done') return { key: 'done', label: '完成' };
+    if (tags.some(function (t) { return t.indexOf('彩票') !== -1 || t.indexOf('待定') !== -1; })) return { key: 'active', label: '待办' };
     if (n.remindAt) return { key: 'active', label: '待办' };
     return { key: 'note', label: '笔记' };
   }
@@ -23604,8 +23693,8 @@ window.onerror = function (msg, url, line) {
     var doneToday = live.filter(function (n) { return sameDay(n.doneAt, now); });
     var todo = notes.filter(function (n) {
       if (n.status !== 'active') return false;
-      var tags = (n.tags || []).map(String);
-      return !!n.remindAt || tags.some(function (t) { return t.indexOf('彩票') !== -1; });
+      var tags = tagsOf(n);
+      return !!n.remindAt || tags.some(function (t) { return t.indexOf('彩票') !== -1 || t.indexOf('待定') !== -1; });
     });
     var shopToday = today.filter(function (n) { return categoryOf(n).key === 'shop'; });
     return { notes: notes, today: today, doneToday: doneToday, todo: todo, shopToday: shopToday };
@@ -23658,10 +23747,9 @@ window.onerror = function (msg, url, line) {
     if (els.dpDate) els.dpDate.textContent = dateShort(now);
     if (els.dpLine) els.dpLine.textContent = line;
     if (els.dpMeta) els.dpMeta.textContent = '待办 ' + snap.todo.length + ' · 店铺 ' + snap.shopToday.length;
-    if (els.dailyDot) {
-      var hasSomething = snap.today.length || snap.doneToday.length || snap.todo.length;
-      els.dailyDot.hidden = !hasSomething;
-    }
+    var hasSomething = snap.today.length || snap.doneToday.length || snap.todo.length;
+    if (els.dailyDot) els.dailyDot.hidden = !hasSomething;
+    if (els.dailyFloatDot) els.dailyFloatDot.hidden = !hasSomething;
     if (els.stageToday) {
       if (snap.today.length) {
         els.stageToday.textContent = '今天 ' + snap.today.length + ' 笔 · 完成 ' + snap.doneToday.length + ' 件';
@@ -23765,16 +23853,61 @@ window.onerror = function (msg, url, line) {
     setNum(els.dailyTodo, snap.todo.length, animate);
     if (els.dailyCountLabel) els.dailyCountLabel.textContent = snap.today.length + ' 条 · 仅本机';
     renderTimeline(snap);
-    renderPrompt();
+    if (els.dailyPrompt) els.dailyPrompt.textContent = promptFor(now.getHours());
     if (els.dailyQuote) els.dailyQuote.textContent = '「' + quoteFor(snap) + '」';
   }
 
+  function setBodyLock(on) {
+    if (on) {
+      document.documentElement.classList.add('zj-modal-open');
+      document.body.classList.add('zj-modal-open');
+    } else {
+      document.documentElement.classList.remove('zj-modal-open');
+      document.body.classList.remove('zj-modal-open');
+    }
+  }
+
+  function setPageInert(on) {
+    var page = document.querySelector('.page');
+    var foot = document.querySelector('.foot');
+    if (page) { if (on) page.setAttribute('inert', ''); else page.removeAttribute('inert'); }
+    if (foot) { if (on) foot.setAttribute('inert', ''); else foot.removeAttribute('inert'); }
+    if (els.dailyFloat) { if (on) els.dailyFloat.setAttribute('inert', ''); else els.dailyFloat.removeAttribute('inert'); }
+  }
+
+  function focusableIn(root) {
+    if (!root) return [];
+    return Array.prototype.slice.call(root.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])'))
+      .filter(function (el) {
+        if (el.disabled || el.getAttribute('aria-hidden') === 'true') return false;
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+      });
+  }
+
+  function trapFocus(e) {
+    var root = state.zenOpen ? els.zenMask : state.dailyOpen ? els.dailyMask : null;
+    if (!root) return;
+    var list = focusableIn(root);
+    if (!list.length) return;
+    var first = list[0], last = list[list.length - 1];
+    if (!root.contains(document.activeElement)) {
+      e.preventDefault(); try { first.focus(); } catch (err) {}
+      return;
+    }
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault(); try { last.focus(); } catch (err) {}
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault(); try { first.focus(); } catch (err) {}
+    }
+  }
+
   function openDaily(trigger) {
-    if (state.dailyOpen) return;
-    if (state.zenOpen) closeZen(false);
+    if (state.dailyOpen || state.zenOpen) return;
     state.dailyTrigger = trigger || document.activeElement;
     fillDaily(true);
     state.dailyOpen = true;
+    setPageInert(true);
+    setBodyLock(true);
     els.dailyMask.classList.add('open');
     els.dailyMask.setAttribute('aria-hidden', 'false');
     if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
@@ -23784,6 +23917,8 @@ window.onerror = function (msg, url, line) {
   function closeDaily(returnFocus) {
     if (!state.dailyOpen) return;
     state.dailyOpen = false;
+    setPageInert(false);
+    setBodyLock(false);
     els.dailyMask.classList.remove('open');
     els.dailyMask.setAttribute('aria-hidden', 'true');
     if (returnFocus !== false) {
@@ -23801,17 +23936,20 @@ window.onerror = function (msg, url, line) {
       var back = $('npBack');
       if (back) back.click();
     }
+    var input = $('input');
+    if (!input) return;
+    input.value = text || '';
+    try { input.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {}
+    // 在点击手势内先聚焦，iOS 才会弹出键盘；随后再补一次滚动/焦点
+    try { input.focus(); } catch (e) {}
+    try { input.setSelectionRange(input.value.length, input.value.length); } catch (e) {}
     setTimeout(function () {
-      var input = $('input');
-      if (!input) return;
-      input.value = text || '';
-      try { input.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {}
-      input.focus();
+      try { input.focus(); } catch (e) {}
       try { input.setSelectionRange(input.value.length, input.value.length); } catch (e) {}
       if (input.scrollIntoView) {
         try { input.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' }); } catch (e) {}
       }
-    }, 90);
+    }, 120);
   }
 
   function goNotes() {
@@ -23962,6 +24100,8 @@ window.onerror = function (msg, url, line) {
     if (state.zenOpen) return;
     var dailyWasOpen = state.dailyOpen;
     if (dailyWasOpen) closeDaily(false);
+    setPageInert(true);
+    setBodyLock(true);
     // 从今日竹报进入时，关闭静心后回到一个仍然可见的入口，而不是已隐藏的弹层按钮
     if (dailyWasOpen) {
       var fallback = (window.innerWidth > 900 ? els.dailyPreview : els.dailyFab);
@@ -23990,6 +24130,8 @@ window.onerror = function (msg, url, line) {
   function closeZen(writeLine) {
     if (!state.zenOpen) return;
     state.zenOpen = false;
+    setPageInert(false);
+    setBodyLock(false);
     clearInterval(state.zenInterval);
     state.zenInterval = 0;
     stopAmbient();
@@ -24011,6 +24153,7 @@ window.onerror = function (msg, url, line) {
   ============================================================ */
   function bind() {
     if (els.dailyFab) els.dailyFab.addEventListener('click', function () { openDaily(els.dailyFab); });
+    if (els.dailyFloat) els.dailyFloat.addEventListener('click', function () { openDaily(els.dailyFloat); });
     if (els.dailyPreview) els.dailyPreview.addEventListener('click', function () { openDaily(els.dailyPreview); });
     if (els.dailyClose) els.dailyClose.addEventListener('click', function () { closeDaily(); });
     if (els.dailyMask) {
@@ -24036,6 +24179,7 @@ window.onerror = function (msg, url, line) {
     if (els.zenWrite) els.zenWrite.addEventListener('click', function () { closeZen(true); });
 
     document.addEventListener('keydown', function (e) {
+      if (e.key === 'Tab') { trapFocus(e); return; }
       if (e.key !== 'Escape') return;
       if (state.zenOpen) closeZen(false);
       else if (state.dailyOpen) closeDaily();
@@ -24061,8 +24205,24 @@ window.onerror = function (msg, url, line) {
     });
   }
 
+  function retireOldServiceWorkers() {
+    if (!('serviceWorker' in navigator)) return;
+    try {
+      var base = new URL('./', location.href).href;
+      navigator.serviceWorker.getRegistrations().then(function (regs) {
+        regs.forEach(function (r) {
+          if (r.scope === base || r.scope.indexOf(base) === 0) {
+            try { r.unregister().catch(function () {}); } catch (e) {}
+          }
+        });
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
   function init() {
+    retireOldServiceWorkers();
     updateDaypart();
+    renderPrompt();
     refreshPreview();
     bind();
     setInterval(refreshPreview, 6000);
