@@ -1737,6 +1737,196 @@
   .jl-tabs button i{display:inline-block;margin-left:4px;min-width:15px;height:15px;line-height:15px;
     border-radius:8px;background:var(--jl-acc);color:#fff;font-size:9.5px;font-style:normal;
     vertical-align:2px;padding:0 4px;}
+  /* 两栏分组内的小节跳栏 */
+  .jl-subnav{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap;}
+  .jl-subnav button{border:1px solid var(--jl-line);background:var(--jl-panel);color:var(--jl-soft);
+    font-family:inherit;font-size:11.5px;padding:6px 12px;border-radius:20px;cursor:pointer;}
+  .jl-subnav button i{display:inline-block;margin-left:3px;min-width:14px;height:14px;line-height:14px;
+    border-radius:7px;background:var(--jl-acc);color:#fff;font-size:9px;font-style:normal;padding:0 3px;}
+  .jl-subnav button i.jl-tab-issue{background:#bf4d3a;}
+  .jl-subnav button i.jl-tab-line{background:#5f708a;}
+  .jl-sec-anchor{scroll-margin-top:74px;}
+  .jl-sech{margin:20px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--jl-line);
+    font-size:12px;letter-spacing:.12em;color:var(--jl-soft);font-weight:600;}
+  /* ===== v16 流水线：一步一屏，渐进展开 ===== */
+  @keyframes jlFlowIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes jlTodoOut{to{opacity:0;transform:translateX(24px);max-height:0;margin:0;padding:0}}
+  @keyframes jlSoftPulse{0%,100%{box-shadow:0 0 0 0 rgba(191,77,58,.22)}50%{box-shadow:0 0 0 6px rgba(191,77,58,0)}}
+  /* ===== 向导：四步一条线，渐变过渡 ===== */
+  .jl-wiz{display:flex;flex-direction:column;gap:14px;}
+  .jl-wizbar{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;
+    background:var(--jl-wash);border:1px solid var(--jl-line);border-radius:14px;padding:7px 6px;}
+  .jl-wizstep{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;
+    border:0;background:transparent;padding:5px 2px 6px;cursor:pointer;font-family:inherit;border-radius:10px;
+    transition:background .25s,transform .25s;color:var(--jl-soft);}
+  .jl-wizstep:active{transform:scale(.96);}
+  .jl-wizstep.on{background:var(--jl-panel);box-shadow:0 2px 10px -6px rgba(0,0,0,.3);}
+  .jl-wizdot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+    font-size:12px;font-weight:700;background:var(--jl-line);color:var(--jl-soft);
+    transition:all .3s cubic-bezier(.22,.61,.36,1);}
+  .jl-wizstep.on .jl-wizdot{background:var(--jl-acc);color:#fff;transform:scale(1.08);
+    box-shadow:0 0 0 4px rgba(201,114,47,.14);}
+  .jl-wizstep.done .jl-wizdot{background:var(--jl-ok);color:#fff;}
+  .jl-wiztxt{display:flex;flex-direction:column;align-items:center;line-height:1.25;}
+  .jl-wiztxt b{font-size:12px;font-weight:600;color:var(--jl-soft);transition:color .25s;}
+  .jl-wizstep.on .jl-wiztxt b{color:var(--jl-ink);}
+  .jl-wiztxt em{font-size:9.5px;font-style:normal;color:var(--jl-faint);}
+  .jl-wizstep>i{position:absolute;top:2px;right:calc(50% - 20px);min-width:15px;height:15px;padding:0 3px;
+    border-radius:9px;background:#bf4d3a;color:#fff;font-size:9px;font-style:normal;font-weight:700;
+    display:grid;place-items:center;}
+
+  /* AI 自动核对状态卡（第①步最显眼） */
+  .jl-aistat{display:flex;align-items:center;gap:11px;padding:12px 13px;border-radius:13px;
+    background:linear-gradient(100deg,rgba(76,140,110,.12),rgba(76,140,110,.03));
+    border:1px solid rgba(76,140,110,.26);animation:jlFlowIn .4s both;}
+  .jl-aistat.busy{background:linear-gradient(100deg,rgba(201,114,47,.14),rgba(201,114,47,.04));border-color:rgba(201,114,47,.3);}
+  .jl-aistat.off{background:linear-gradient(100deg,rgba(191,77,58,.11),rgba(191,77,58,.03));border-color:rgba(191,77,58,.24);}
+  .jl-aistat>span{width:30px;height:30px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
+    font-size:15px;font-weight:700;background:var(--jl-ok);color:#fff;}
+  .jl-aistat.busy>span{background:var(--jl-acc);animation:aistatSpin 1.1s linear infinite;}
+  .jl-aistat.off>span{background:#bf4d3a;}
+  @keyframes aistatSpin{to{transform:rotate(360deg)}}
+  .jl-aistat>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+  .jl-aistat b{font-size:13px;color:var(--jl-ink);}
+  .jl-aistat em{font-size:11px;font-style:normal;color:var(--jl-soft);}
+  .jl-aistat>button{flex:0 0 auto;border:1px solid var(--jl-line);background:var(--jl-panel);color:var(--jl-acc);
+    border-radius:9px;padding:6px 10px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;}
+  /* 第②步顶部概览：总金额 + 楼栋按件数排序 */
+  .jl-overview{display:flex;flex-direction:column;gap:7px;padding:12px 14px;border-radius:13px;
+    background:var(--jl-wash);border:1px solid var(--jl-line);animation:jlFlowIn .42s both;}
+  .jl-ov-amt{display:flex;align-items:baseline;gap:7px;}
+  .jl-ov-amt span{font-size:11px;color:var(--jl-soft);}
+  .jl-ov-amt b{font-size:26px;font-weight:700;color:var(--jl-acc);line-height:1;}
+  .jl-ov-amt em{font-size:12px;font-style:normal;color:var(--jl-soft);}
+  .jl-ov-box{font-size:11.5px;color:var(--jl-ink);line-height:1.5;}
+  .jl-ov-box>span{color:var(--jl-faint);margin-right:6px;}
+  .jl-ov-box b{color:var(--jl-acc);}
+
+  .jl-wizbody{display:flex;flex-direction:column;gap:13px;animation:jlStepIn .34s cubic-bezier(.22,.61,.36,1) both;}
+  @keyframes jlStepIn{from{opacity:0;transform:translateY(9px);}to{opacity:1;transform:none;}}
+
+  .jl-wiznav{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:4px 1px 2px;}
+  .jl-wiznav .jl-ghost,.jl-wiznav .jl-primary{min-width:96px;justify-content:center;}
+  .jl-wiznav>span{flex:1;}
+
+  .jl-autobar{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:13px;
+    background:linear-gradient(100deg,rgba(201,114,47,.13),rgba(201,114,47,.05));
+    border:1px solid rgba(201,114,47,.28);}
+  .jl-auto-ic{width:28px;height:28px;flex:0 0 auto;border-radius:9px;display:grid;place-items:center;
+    background:var(--jl-acc);color:#fff;font-size:14px;}
+  .jl-auto-tx{flex:1;min-width:0;}
+  .jl-auto-tx b{display:block;font-size:12.5px;color:var(--jl-warn);font-weight:600;}
+  .jl-auto-tx em{display:block;font-size:11px;font-style:normal;color:var(--jl-soft);margin-top:1px;}
+  .jl-autobar button{flex:0 0 auto;border:1px solid rgba(201,114,47,.4);background:var(--jl-panel);
+    color:var(--jl-warn);border-radius:9px;padding:6px 10px;font-size:11.5px;cursor:pointer;font-family:inherit;}
+
+  .jl-ai-say{display:flex;align-items:center;gap:9px;padding:10px 13px;border-radius:12px;
+    background:var(--jl-wash);border:1px solid var(--jl-line);font-size:12px;color:var(--jl-soft);}
+  .jl-ai-say i{width:19px;height:19px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
+    background:var(--jl-ok);color:#fff;font-size:11px;font-style:normal;font-weight:700;}
+  .jl-ai-say.warn i{background:#bf4d3a;}
+  .jl-ai-say.warn{color:#bf4d3a;}
+
+  .jl-lead-wiz{background:var(--jl-panel);border:1px solid var(--jl-line);border-radius:14px;padding:13px 15px;}
+  .jl-lead-wiz b{display:block;font-size:14px;color:var(--jl-ink);}
+  .jl-lead-wiz p{margin:4px 0 0;font-size:11.5px;color:var(--jl-faint);line-height:1.6;}
+
+  .jl-wlines{display:flex;flex-direction:column;gap:10px;}
+  .jl-wline{background:var(--jl-panel);border:1px solid var(--jl-line);border-radius:14px;
+    padding:12px 13px 13px;transition:box-shadow .25s,border-color .25s;}
+  .jl-wline:focus-within{border-color:var(--jl-acc);box-shadow:0 3px 16px -10px rgba(201,114,47,.5);}
+  .jl-wline-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+  .jl-wline-h b{font-size:13px;color:var(--jl-ink);}
+  .jl-wline-row{display:flex;gap:9px;align-items:flex-start;margin-top:6px;}
+  .jl-wline-lb{flex:0 0 auto;font-size:10px;color:var(--jl-faint);border:1px solid var(--jl-line);
+    border-radius:6px;padding:2px 6px;margin-top:1px;letter-spacing:.05em;}
+  .jl-wline-raw{margin:0;font-size:12.5px;line-height:1.7;color:var(--jl-ink);flex:1;min-width:0;}
+  .jl-wline-flds{display:flex;flex-wrap:wrap;gap:5px;flex:1;}
+  .jl-wline-auto{margin-top:9px;font-size:11px;color:var(--jl-warn);background:rgba(201,114,47,.07);
+    border-left:2px solid var(--jl-acc);border-radius:0 8px 8px 0;padding:6px 10px;}
+  .jl-wline-fix{display:block;width:100%;margin-top:10px;border:1px solid var(--jl-line);
+    background:var(--jl-wash);color:var(--jl-acc);border-radius:9px;padding:8px;font-size:12px;
+    font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s;}
+  .jl-wline-fix:active{transform:scale(.98);background:var(--jl-acc);color:#fff;}
+  .jl-wlines mark{background:rgba(201,114,47,.25);color:inherit;border-radius:3px;padding:0 1px;}
+  .jl-wlines .jl-line-field.ok{background:rgba(74,124,74,.1);color:#4a7c4a;}
+  .jl-wlines .jl-line-field.bad{background:rgba(191,77,58,.1);color:#bf4d3a;}
+
+  .jl-mtabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--jl-wash);
+    border:1px solid var(--jl-line);border-radius:12px;padding:4px;}
+  .jl-mtabs button{border:0;background:transparent;padding:9px;border-radius:9px;cursor:pointer;
+    font-family:inherit;font-size:13px;font-weight:600;color:var(--jl-soft);transition:all .25s;}
+  .jl-mtabs button.on{background:var(--jl-panel);color:var(--jl-ink);box-shadow:0 2px 8px -5px rgba(0,0,0,.35);}
+  .jl-mpane{animation:jlStepIn .3s cubic-bezier(.22,.61,.36,1) both;}
+
+  .jl-proofnotes{background:var(--jl-wash);border:1px solid var(--jl-line);border-radius:13px;
+    padding:12px 14px;display:flex;flex-direction:column;gap:5px;}
+  .jl-proofnotes b{font-size:12.5px;color:var(--jl-ink);margin-bottom:2px;}
+  .jl-proofnotes span{font-size:11.5px;color:var(--jl-soft);line-height:1.5;}
+
+  .jl-flow{display:flex;flex-direction:column;gap:16px;}
+  .jl-flow>*{animation:jlFlowIn .38s cubic-bezier(.22,.61,.36,1) both;}
+  .jl-flow>*:nth-child(1){animation-delay:.02s}
+  .jl-flow>*:nth-child(2){animation-delay:.07s}
+  .jl-flow>*:nth-child(3){animation-delay:.12s}
+  .jl-flow>*:nth-child(4){animation-delay:.17s}
+  .jl-flow>*:nth-child(5){animation-delay:.22s}
+
+  /* 总览：钱最大，一眼看到 */
+  .jl-hero{background:var(--jl-panel);border:1px solid var(--jl-line);border-radius:18px;
+    padding:18px 18px 15px;position:relative;overflow:hidden;}
+  .jl-hero:before{content:"";position:absolute;right:-40px;top:-50px;width:150px;height:150px;
+    border-radius:50%;background:radial-gradient(circle,rgba(201,114,47,.13),transparent 70%);pointer-events:none;}
+  .jl-hero-lbl{font-size:11px;letter-spacing:.14em;color:var(--jl-faint);}
+  .jl-hero-amt{font-size:38px;font-weight:700;color:var(--jl-acc);line-height:1.15;margin:3px 0 2px;
+    font-variant-numeric:tabular-nums;letter-spacing:-.02em;}
+  .jl-hero-amt small{font-size:15px;font-weight:500;color:var(--jl-soft);margin-left:6px;}
+  .jl-hero-sub{display:flex;gap:18px;margin-top:9px;font-size:12.5px;color:var(--jl-soft);}
+  .jl-hero-sub b{color:var(--jl-ink);font-size:14px;font-weight:600;margin-right:3px;}
+  .jl-hero-edit{position:absolute;right:14px;top:14px;font-size:11.5px;color:var(--jl-acc);
+    border:1px solid var(--jl-line);background:var(--jl-bg);border-radius:9px;padding:5px 10px;cursor:pointer;font-family:inherit;}
+
+  /* 步骤卡：编号 + 标题 + 内容 */
+  .jl-step{background:var(--jl-panel);border:1px solid var(--jl-line);border-radius:16px;overflow:hidden;}
+  .jl-step-h{display:flex;align-items:center;gap:10px;padding:13px 15px 12px;}
+  .jl-step-n{width:25px;height:25px;flex:0 0 auto;border-radius:50%;background:var(--jl-wash);
+    color:var(--jl-acc);font-size:12px;font-weight:700;display:grid;place-items:center;}
+  .jl-step-t{font-size:15px;font-weight:600;color:var(--jl-ink);flex:1;}
+  .jl-step-t em{font-style:normal;font-size:11.5px;font-weight:400;color:var(--jl-faint);margin-left:7px;}
+  .jl-step-b{padding:0 15px 15px;}
+
+  /* 待办清单：合并所有要处理的 */
+  .jl-todo-card{border-color:rgba(191,77,58,.4);box-shadow:0 3px 18px -10px rgba(191,77,58,.3);}
+  .jl-todo-card .jl-step-n{background:#bf4d3a;color:#fff;}
+  .jl-todo-card.alert{animation:jlSoftPulse 1.9s ease-in-out 2;}
+  .jl-todos{display:flex;flex-direction:column;gap:7px;}
+  .jl-todo{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;
+    background:rgba(191,77,58,.055);border:1px solid rgba(191,77,58,.14);
+    max-height:120px;transition:all .3s cubic-bezier(.22,.61,.36,1);overflow:hidden;}
+  .jl-todo.removing{animation:jlTodoOut .32s ease-in forwards;}
+  .jl-todo-dot{width:7px;height:7px;border-radius:50%;background:#bf4d3a;flex:0 0 auto;}
+  .jl-todo-txt{flex:1;min-width:0;font-size:12.5px;color:var(--jl-ink);line-height:1.5;}
+  .jl-todo-txt b{color:#bf4d3a;}
+  .jl-todo-txt small{display:block;color:var(--jl-faint);font-size:11px;margin-top:1px;}
+  .jl-todo-fix{flex:0 0 auto;border:1px solid rgba(191,77,58,.35);background:var(--jl-panel);
+    color:#bf4d3a;border-radius:9px;padding:6px 11px;font-size:12px;cursor:pointer;font-family:inherit;}
+  .jl-todo-empty{text-align:center;padding:16px 8px;color:var(--jl-ok);font-size:13px;}
+  .jl-todo-empty b{display:block;font-size:15px;margin-bottom:2px;}
+  .jl-todo-more{text-align:center;font-size:11.5px;color:var(--jl-faint);margin-top:4px;cursor:pointer;}
+
+  /* 高级折叠 */
+  .jl-advanced{margin-top:2px;}
+  .jl-adv-toggle{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;
+    border:1px dashed var(--jl-line);background:transparent;color:var(--jl-faint);
+    border-radius:12px;padding:10px;font-size:12px;cursor:pointer;font-family:inherit;}
+  .jl-adv-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.22,.61,.36,1);}
+  .jl-adv-body.open{grid-template-rows:1fr;}
+  .jl-adv-inner{overflow:hidden;}
+  .jl-adv-pad{padding:14px 0 0;display:flex;flex-direction:column;gap:14px;}
+  .jl-adv-toggle .jl-caret{transition:transform .3s;}
+  .jl-adv-body.open + .jl-adv-toggle .jl-caret,.jl-adv-toggle.on .jl-caret{transform:rotate(180deg);}
+
 
   .jl-alert{margin-top:12px;background:rgba(201,114,47,.08);border:1px solid rgba(201,114,47,.26);
     border-radius:12px;padding:11px 13px;cursor:pointer;}
@@ -2081,6 +2271,8 @@
   .jl-audit-back{margin-top:10px;width:100%;}
   .jl-tab-issue{background:#bf4d3a !important;}
   .jl-tab-issue.todo{background:#c9a227 !important;}
+  .jl-tab-line{background:#5f708a !important;}
+  .jl-tab-line.todo{background:#c9a227 !important;}
 
   /* AI 核对条 */
   .jl-ai-bar{margin-top:12px;padding:9px 11px;border-radius:12px;display:flex;align-items:center;
@@ -2190,6 +2382,34 @@
     padding-left:7px;border-left:2px solid var(--jl-line);word-break:break-all;}
   .jl-issue .jl-ai-alt{margin:3px 0 0 31px;font-size:10px;color:var(--jl-faint);line-height:1.55;overflow-wrap:anywhere;}
   .jl-audit-meta{margin:6px 0 0;font-size:9.5px;color:var(--jl-faint);letter-spacing:.01em;}
+  .jl-line-summary{margin:12px 0 0;padding:11px 13px;border:1px solid var(--jl-line);border-radius:13px;background:var(--jl-panel);}
+  .jl-line-summary b{font-size:12px;color:var(--jl-ink);}
+  .jl-line-summary span{font-size:10.5px;color:var(--jl-soft);margin-left:8px;}
+  .jl-line-summary p{margin:5px 0 0;font-size:10.5px;line-height:1.65;color:var(--jl-faint);}
+  .jl-linecard{margin-top:9px;padding:11px 12px;border:1px solid var(--jl-line);border-radius:13px;background:var(--jl-panel);cursor:pointer;}
+  .jl-linecard:active{background:var(--jl-wash);}
+  .jl-line-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+  .jl-line-head>i{font-style:normal;font-size:11px;color:var(--jl-faint);font-variant-numeric:tabular-nums;}
+  .jl-line-head>b{font-size:12px;font-weight:600;color:var(--jl-ink);}
+  .jl-line-status{font-style:normal;font-size:9px;padding:1.5px 6px;border-radius:5px;font-weight:600;margin-left:auto;}
+  .jl-line-status.ok{color:#5f8a4e;background:rgba(95,138,78,.11);}
+  .jl-line-status.norm{color:#5f708a;background:rgba(81,105,140,.11);}
+  .jl-line-status.bad{color:#a4642a;background:rgba(201,114,47,.13);}
+  .jl-line-status.wait{color:var(--jl-faint);background:var(--jl-wash);}
+  .jl-line-raw{margin-top:7px;padding:7px 9px;border-radius:9px;background:var(--jl-wash);font-size:11px;line-height:1.75;color:var(--jl-ink);overflow-wrap:anywhere;word-break:break-word;}
+  .jl-line-warn{background:rgba(201,162,39,.28);color:inherit;border-radius:3px;padding:0 1px;}
+  .jl-line-okmark{background:rgba(95,138,78,.15);color:inherit;border-radius:3px;padding:0 1px;}
+  .jl-line-parse{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;}
+  .jl-line-field{font-size:9.5px;line-height:1.5;padding:2px 6px;border-radius:6px;border:1px solid var(--jl-line);color:var(--jl-soft);}
+  .jl-line-field.ok{color:#527a43;border-color:rgba(95,138,78,.28);background:rgba(95,138,78,.06);}
+  .jl-line-field.bad{color:#a4642a;border-color:rgba(201,114,47,.3);background:rgba(201,114,47,.07);}
+  .jl-line-ai{margin-top:6px;font-size:10px;line-height:1.6;color:var(--jl-soft);overflow-wrap:anywhere;}
+  .jl-line-ai em{font-style:normal;color:#a4642a;}
+  .jl-line-chip{display:inline-block;margin:2px 3px 0 0;padding:1px 5px;border-radius:4px;background:rgba(201,162,39,.12);color:#8a6a20;font-size:9.5px;}
+  .jl-line-chip.miss{background:rgba(191,77,58,.1);color:#a64b3a;}
+  .jl-line-empty{padding:26px 16px;text-align:center;font-size:12px;line-height:1.8;color:var(--jl-faint);}
+  .jl-line-notice{display:block;width:100%;margin:9px 0 0;padding:8px 11px;border:1px dashed rgba(201,162,39,.45);border-radius:10px;background:rgba(201,162,39,.06);color:#8a6a20;font-size:10.5px;line-height:1.6;font-family:inherit;text-align:left;cursor:pointer;}
+  .jl-line-notice b{color:#7a5a16;}
   .jl-ai-tag.sys{color:#5f708a;background:rgba(81,105,140,.13);}
   .jl-ai-tag.style{color:#5f8a4e;background:rgba(95,138,78,.11);}
   .jl-ai-tag.amb{color:#9a7420;background:rgba(201,162,39,.14);}
@@ -7617,7 +7837,7 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
     // 「牛肉包」和「麻辣牛肉包」是两样：以前靠包含匹配混成一个，AI 顺手补一行就成了两倍钱
     { name: '牛肉包', price: 2.5, by: '个' },
     { name: '豆腐包', price: 2, by: '个', alias: ['麻辣豆腐包'] },
-    { name: '豆沙包', price: 2, by: '个' },
+    { name: '豆沙包', price: 2, by: '个', alias: ['豆沙'] },
     { name: '豇豆包', price: 2, by: '个' },
     { name: '香菇青菜包', price: 2, by: '个', alias: ['香菇青菜'] },
     { name: '香辣粉丝包', price: 2, by: '个' },
@@ -7628,24 +7848,24 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
     { name: '香菇冬笋包', price: 2, by: '个', alias: ['香菇竹笋包', '冬笋包', '竹笋包', '香菇冬笋'] },
     { name: '麻辣土豆包', price: 2, by: '个', alias: ['土豆包', '土豆'] },
     // 按笼卖，可以半笼
-    { name: '小笼包', price: 6, by: '笼', half: true, alias: ['鲜肉小笼包', '酱肉小笼包'] },
-    { name: '灌汤小笼包', price: 7, by: '笼', half: true, alias: ['灌汤包'] },
-    { name: '玉米鲜肉蒸饺', price: 6, by: '笼', half: true, alias: ['玉米蒸饺', '玉米饺', '鲜肉蒸饺', '蒸饺', '鲜肉玉米蒸饺'] },
+    { name: '小笼包', price: 6, by: '笼', half: true, alias: ['鲜肉小笼包', '酱肉小笼包', '小笼', '小笼饱', '小龙包'] },
+    { name: '灌汤小笼包', price: 7, by: '笼', half: true, alias: ['灌汤包', '灌汤小龙包'] },
+    { name: '玉米鲜肉蒸饺', price: 6, by: '笼', half: true, alias: ['玉米蒸饺', '玉米饺', '鲜肉蒸饺', '蒸饺', '鲜肉玉米蒸饺', '玉米蒸角'] },
     // 其它
     // 牌子上没写蛋，但店里白水蛋一直是 1.5 一个。名字写法五花八门，全归到这一样，
     // 免得「白水蛋 1.5」「白鸡蛋 3.5」各存一份，问题清单拿着错的那个去算少给。
     { name: '白鸡蛋', price: 1.5, by: '个', alias: ['鸡蛋', '白水蛋', '水煮蛋', '水煮鸡蛋', '白蛋', '清水蛋'] },
-    { name: '烧麦', price: 1.5, by: '个', alias: ['烧卖'] },
+    { name: '烧麦', price: 1.5, by: '个', alias: ['烧卖', '烧买'] },
     // 群里常写、两块牌子上没单列：价格取自接龙原文（油条 2、菜角 2.5、红薯 2、茶叶蛋 2）
     { name: '油条', price: 2, by: '根' },
     { name: '菜角', price: 2.5, by: '个' },
     { name: '红薯', price: 2, by: '个' },
-    { name: '茶叶蛋', price: 2, by: '个' },
+    { name: '茶叶蛋', price: 2, by: '个', alias: ['茶蛋'] },
     { name: '玉米', price: 5, by: '个' },
     { name: '老面馒头', price: 1, by: '个', alias: ['白馒头', '白面馒头'] },
     { name: '红糖馒头', price: 2, by: '个' },
     { name: '南瓜馒头', price: 2, by: '个' },
-    { name: '豆浆', price: 2, by: '杯' },
+    { name: '豆浆', price: 2, by: '杯', alias: ['豆奖', '豆桨'] },
     { name: '红枣燕麦枸杞豆浆', price: 3, by: '杯', alias: ['红枣枸杞豆浆', '红枣燕麦豆浆', '燕麦枸杞豆浆'] },
     { name: '三黑豆浆', price: 3, by: '杯', alias: ['黑豆浆'] },
     { name: '五谷豆浆', price: 3, by: '杯' },
@@ -7774,6 +7994,10 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
        * 以前整行当一单，第二个人没饭、钱也只收一份。分号/句号后面跟着
        * 「数字+序号符」就是下一单的开始，先断成两行再逐单解析。 */
       s = s.replace(/([;。!！?？])\s*(?=[0-9]{1,3}\s*[.、)）:：])/g, '$1\n');
+      /* 「4元 2. 李四…」「4元 3栋 李四…」这种不带标点的两单连着写：
+       * 一份钱后面紧跟下一单的序号或楼栋，断开。别碰「共4元」这类说明。 */
+      s = s.replace(/((?:元|块钱|块|圆)(?:[0-9.]*)?)\s*(?=[0-9]{1,3}\s*[.、)）:：])/g, '$1\n');
+      s = s.replace(/((?:元|块钱|块|圆)(?:[0-9.]*)?)\s*(?=[0-9A-Za-z]{1,3}\s*(?:栋|幢|号楼|座|#))/g, '$1\n');
       var pieces = s.split('\n');
       for (var k = 0; k < pieces.length; k++) {
         if (!trim(pieces[k])) continue;
@@ -8915,6 +9139,63 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
       return true;
     }
     return false;
+  }
+
+  /* AI 先定：把原来要人一条条点的疑点，按最优答案直接落单。
+   * 定过的地方在订单上标 autoSet，第②步用橙色亮出来，老板扫一眼、不对再改。
+   * 拿不准到必须打字的（没名字/没认出商品）不猜，留进「要处理的」。 */
+  function autoResolveAsks(rec, asks) {
+    if (!rec || !asks || !asks.length) return 0;
+    var picked = 0;
+    for (var i = 0; i < asks.length; i++) {
+      var a = asks[i];
+      var key = '', text = '', label = '';
+      if (a.kind === 'nameitem') {
+        key = 'name'; label = '名字';
+      } else if (a.kind === 'bld') {
+        for (var j = 0; j < a.options.length; j++) {
+          var op = a.options[j];
+          if (op.key.indexOf('bld:') === 0 && op.key.length > 4) {
+            key = op.key; label = op.label + (op.sub ? '（' + op.sub + '）' : ''); break;
+          }
+        }
+        if (!key) { key = 'bld:'; label = '先空着'; }
+      } else if (a.kind === 'splitbld') {
+        key = 'first'; label = a.options[0] ? a.options[0].label : '送第一栋';
+      } else if (a.kind === 'unitqty') {
+        key = 'cage'; label = a.options[0] ? a.options[0].label : '按表价算';
+      } else if (a.kind === 'namemiss' || a.kind === 'noitem') {
+        continue;   // 要打字才定得了，不猜
+      } else if (a.kind === 'item') {
+        var chosen = null;
+        for (var k = 0; k < a.options.length; k++) {
+          if (a.options[k].key.indexOf('to:') === 0) { chosen = a.options[k]; break; }
+        }
+        if (!chosen) chosen = a.options[0];
+        if (chosen) { key = chosen.key; label = chosen.label; }
+      } else if (a.kind === 'price') {
+        key = 'text'; label = '按原文';   // 老板认约定价，尊重原文
+      }
+      if (!key) continue;
+      try { applyAsk(rec, a, key, text); } catch (e) { }
+      var o = orderByNo(rec, a.no);
+      if (o) {
+        o.autoSet = o.autoSet || {};
+        o.autoSet[a.kind] = label || '已替你定';
+      }
+      picked++;
+    }
+    return picked;
+  }
+
+  function countAutoSet(r) {
+    var n = 0;
+    if (!r || !r.orders) return 0;
+    for (var i = 0; i < r.orders.length; i++) {
+      var a = r.orders[i].autoSet;
+      if (a) for (var k in a) if (Object.prototype.hasOwnProperty.call(a, k)) n++;
+    }
+    return n;
   }
 
   // 补齐：分组、金额、装箱
@@ -11138,7 +11419,8 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
           // 老板手动改过的应收：原文 total 不动，这张表按 fixAmt 收
           fixAmt: (o.fixAmt == null ? null : o.fixAmt),
           fixAmtAt: o.fixAmtAt || 0,
-          note: o.note || '', manual: !!o.manual
+          note: o.note || '', manual: !!o.manual,
+          autoSet: o.autoSet || null
         };
       }),
       photos: (record.photos || []).map(function (p) {
@@ -11250,7 +11532,9 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
 
   var V = {
     view: 'home',     // home | detail | history
-    tab: 'bld',       // bld | box | money | proof
+    step: 1,          // 向导步：1 核对 | 2 逐条改 | 3 拍照送达（钱/箱在②的折叠里）
+    moneyTab: 'money',// 第③步里的小标签：money | box
+    tab: 'bld',       // 旧 tab 保留兼容
     text: '',
     date: '',
     record: null,
@@ -11270,6 +11554,7 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
     proofBld: '',
     refPrice: null,   // 价格本快照，判断「这次比平时给少了」用
     auditBusy: false, // AI 正在逐条核问题
+    advOpen: false,   // 高级折叠（金额/装箱/核对详情）是否展开
     auditErr: '',     // 上次核对失败的原因
     check: null,      // 核实页：{record, asks, picked}
     lpAt: 0,          // 长按发生的时刻，抬手那一下别当成选楼栋
@@ -11306,18 +11591,237 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
       '</div>';
   }
 
-  function tabBar() {
-    var aiDone = !!(V.record && V.record.audit);
-    var issueN = V.record ? auditIssues(V.record, V.refPrice).issues.length : 0;
-    var tabs = [['bld', '楼栋'], ['box', '装箱'], ['money', '金额'], ['proof', '送达'], ['issue', '问题']];
-    return '<div class="jl-tabs">' + tabs.map(function (x) {
-      return '<button type="button" data-act="tab" data-v="' + x[0] + '"' +
-        (V.tab === x[0] ? ' class="on"' : '') + '>' + x[1] +
-        (x[0] === 'proof' && V.photos.length ? '<i>' + V.photos.length + '</i>' : '') +
-        (x[0] === 'issue' && issueN
-          ? '<i class="jl-tab-issue' + (aiDone ? '' : ' todo') + '">' + issueN + '</i>' : '') +
-        '</button>';
-    }).join('') + '</div>';
+  function lineBadCount(rec) {
+    var a = rec && rec.audit;
+    var lines = (a && a.lines) || [];
+    var n = 0;
+    for (var i = 0; i < lines.length; i++) {
+      var l = lines[i];
+      if (l.status === 'mismatch' || l.status === 'unreadable' ||
+        (l.unmatched && l.unmatched.length) || (l.missing && l.missing.length)) n++;
+    }
+    return n;
+  }
+
+  function lineRawHas(raw, val) {
+    val = trim(val || '');
+    if (!val) return true;
+    var nr = auditNormProof(raw);
+    var nv = auditNormProof(val);
+    return !nv || nr.indexOf(nv) > -1;
+  }
+
+  function lineItemInRaw(name, raw) {
+    if (lineRawHas(raw, name)) return true;
+    var mo = menuOf(name);
+    if (mo && mo.alias) {
+      for (var i = 0; i < mo.alias.length; i++) if (lineRawHas(raw, mo.alias[i])) return true;
+    }
+    return false;
+  }
+
+  function lineAmountInRaw(total, raw) {
+    if (total == null) return true;
+    var nr = auditNormProof(raw);
+    var ss = [String(total), money(total), String(total).replace(/\.0+$/, '')];
+    for (var i = 0; i < ss.length; i++) {
+      if (nr.indexOf(auditNormProof(ss[i])) > -1) return true;
+    }
+    return false;
+  }
+
+  /* 原文对照展示：绿底=本机拆出来的片段，黄底=AI 说原文有、拆单没体现。
+   * 只做展示，不改变原句。 */
+  function lineMarkRaw(raw, warnTokens, okTokens) {
+    var txt = String(raw == null ? '' : raw);
+    var kind = [];
+    for (var i = 0; i < txt.length; i++) kind.push('');
+    function paint(arr, cls) {
+      var list = (arr || []).filter(function (x) { return !!x; }).sort(function (a, b) { return b.length - a.length; });
+      for (var t = 0; t < list.length; t++) {
+        var tok = String(list[t]);
+        if (!tok) continue;
+        var from = 0;
+        while (from <= txt.length) {
+          var at = txt.indexOf(tok, from);
+          if (at < 0) break;
+          for (var k = at; k < at + tok.length; k++) if (!kind[k] || cls === 'warn') kind[k] = cls;
+          from = at + tok.length;
+        }
+      }
+    }
+    paint(okTokens, 'ok');
+    paint(warnTokens, 'warn');
+    var out = '', start = 0, cur = kind[0] || '';
+    for (var c = 1; c <= txt.length; c++) {
+      var k = c < txt.length ? kind[c] : '';
+      if (k === cur) continue;
+      var seg = txt.slice(start, c);
+      out += cur ? '<mark class="jl-line-' + (cur === 'ok' ? 'okmark' : 'warn') + '">' + esc(seg) + '</mark>' : esc(seg);
+      start = c; cur = k;
+    }
+    return out || '（原句为空）';
+  }
+
+  function lineOriginalFor(r, o, line) {
+    var src = trim((r && r.sourceText) || '');
+    if (src) {
+      var key = auditNormProof(o.raw);
+      var ls = src.split(/\r?\n/);
+      for (var i = 0; i < ls.length; i++) {
+        if (!trim(ls[i])) continue;
+        var n = auditNormProof(ls[i]);
+        if (n.indexOf(key) > -1 || key.indexOf(n) > -1) return trim(ls[i]);
+      }
+    }
+    if (line && line.quote) return line.quote;
+    return String(o.raw || '');
+  }
+
+  function lineStatusInfo(line) {
+    if (!line) return { key: 'wait', text: '待 AI 逐句' };
+    if (line.status === 'exact') return { key: 'ok', text: '逐字对上' };
+    if (line.status === 'normalized') return { key: 'norm', text: '归一后对上' };
+    if (line.status === 'unreadable') return { key: 'bad', text: '原文读不全' };
+    return { key: 'bad', text: '有字没对上' };
+  }
+
+  function lineField(label, val, ok, hint) {
+    return '<span class="jl-line-field ' + (ok ? 'ok' : 'bad') + '"' +
+      (hint ? ' title="' + esc(hint) + '"' : '') + '>' +
+      esc(label + '：' + (val || '—')) + (ok ? ' ✓' : ' ⚠') + '</span>';
+  }
+
+  function tabLines(r) {
+    var os = (r && r.orders) || [];
+    if (!os.length) return '<div class="jl-line-empty">还没有订单。<br>先把接龙贴进来。</div>';
+    var audit = (r && r.audit) || null;
+    var lines = (audit && audit.lines) || [];
+    var map = {};
+    for (var i = 0; i < lines.length; i++) map[lines[i].no] = lines[i];
+    var bad = lineBadCount(r);
+    var h = '<div class="jl-line-summary"><b>逐句对照</b><span>' + os.length + ' 单 · AI 逐句 ' + lines.length +
+      ' 单' + (bad ? ' · ' + bad + ' 单有疑问' : '') + '</span>' +
+      '<p>绿底是本机从原句拆出来的字，黄底是 AI 认为「原文有、拆单没体现」的字，红色小字是「拆单有、原文没写」。点任意一条就能改这一单。' +
+      (lines.length ? '' : ' AI 还没有跑逐句，先看本机拆解。') + '</p></div>';
+    for (var j = 0; j < os.length; j++) {
+      var o = os[j];
+      var line = map[o.no];
+      var info = lineStatusInfo(line);
+      var raw = lineOriginalFor(r, o, line);
+      var okTokens = [];
+      if (name) okTokens.push(name);
+      if (bld) okTokens.push(bld);
+      if (o.room) okTokens.push(o.room);
+      for (var kk2 = 0; kk2 < o.items.length; kk2++) {
+        var itk = o.items[kk2];
+        okTokens.push(itk.name);
+        if (itk.half) okTokens.push('半');
+        okTokens.push(String(itk.qty));
+      }
+      if (o.total != null) okTokens.push(String(o.total));
+      if (o.fixAmt != null) okTokens.push(String(o.fixAmt));
+      var marked = lineMarkRaw(raw, (line && line.unmatched) || [], okTokens);
+      var name = trim(o.name || '');
+      var nameOk = !!name && lineRawHas(raw, name);
+      var bld = trim(o.building || '');
+      var bldOk = !!bld && (lineRawHas(raw, bld) || !!(o.room && lineRawHas(raw, o.room)));
+      var itemParts = [], itemOk = !!o.items.length;
+      for (var k = 0; k < o.items.length; k++) {
+        var it = o.items[k];
+        itemParts.push(it.name + (it.half ? '半笼' : '×' + it.qty));
+        if (!lineItemInRaw(it.name, raw)) itemOk = false;
+      }
+      var amt = (o.fixAmt != null) ? o.fixAmt : (o.total != null ? o.total : o.amount);
+      var amtOk = (o.fixAmt == null && o.total == null) || lineAmountInRaw(amt, raw);
+      var bldText = bld ? (bld + (o.room ? ' ' + o.room : '')) : '没写';
+      h += '<div class="jl-linecard" data-act="edit" data-no="' + o.no + '">' +
+        '<div class="jl-line-head"><i>#' + o.no + '</i><b>' + esc(name || '无名字') + '</b>' +
+        '<em class="jl-line-status ' + info.key + '">' + info.text + '</em></div>' +
+        '<div class="jl-line-raw">' + marked + '</div>' +
+        '<div class="jl-line-parse">' +
+        lineField('名字', name || '空', nameOk, '名字是否出现在原句') +
+        lineField('楼栋', bldText, bldOk, '楼栋/房号是否出现在原句') +
+        lineField('商品', itemParts.length ? itemParts.join('、') : '空', itemOk, '商品是否出现在原句') +
+        lineField('金额', amt == null ? '按价目表算' : '¥' + money(amt), amtOk, '原文金额/总价是否能对上') +
+        (o.cancel ? '<span class="jl-line-field bad">已取消</span>' : '') +
+        '</div>';
+      var aiBits = [];
+      if (line) {
+        if (line.unmatched && line.unmatched.length) {
+          aiBits.push('<p><em>原文有、拆单没体现：</em>' +
+            line.unmatched.map(function (x) { return '<span class="jl-line-chip">' + esc(x) + '</span>'; }).join('') + '</p>');
+        }
+        if (line.missing && line.missing.length) {
+          aiBits.push('<p><em>拆单有、原文没写：</em>' +
+            line.missing.map(function (x) { return '<span class="jl-line-chip miss">' + esc(x) + '</span>'; }).join('') + '</p>');
+        }
+        if (line.style && line.style.length) {
+          aiBits.push('<p>写法：' + esc(line.style.join('、')) + '</p>');
+        }
+        if (line.note) aiBits.push('<p>AI：' + esc(line.note) + '</p>');
+      }
+      if (aiBits.length) h += '<div class="jl-line-ai">' + aiBits.join('') + '</div>';
+      h += '</div>';
+    }
+    return h;
+  }
+
+  /* v16：待办聚合——把散在各处的"要动手的"合成一条清单 */
+  function collectTodos(r) {
+    var out = [];
+    if (!r) return out;
+    var i;
+    // 没定价的商品
+    var miss = r.missingPrice || [];
+    for (i = 0; i < miss.length; i++) {
+      out.push({ txt: '<b>' + esc(miss[i]) + '</b> 还没定价', sub: '填一次单价，本店就记住', act: 'jump', v: 'money', fix: '去填' });
+    }
+    // AI/本机规则挑出的真问题
+    var a = auditIssues(r, V.refPrice);
+    var seenNo = {};
+    for (i = 0; i < a.issues.length && out.length < 12; i++) {
+      var it = a.issues[i];
+      if (seenNo[it.no]) continue;
+      seenNo[it.no] = 1;
+      var t = it.title || it.detail || '这一单要看看';
+      out.push({
+        txt: '#' + it.no + ' ' + esc(t),
+        sub: it.detail ? esc(it.detail) : '',
+        act: 'edit', no: it.no, fix: '去改'
+      });
+    }
+    // 没写楼栋
+    var noBld = 0, firstNo = 0;
+    for (i = 0; i < r.orders.length; i++) {
+      if (!r.orders[i].building && !r.orders[i].cancel) { noBld++; if (!firstNo) firstNo = r.orders[i].no; }
+    }
+    if (noBld && !seenNo[firstNo]) {
+      out.push({ txt: '<b>' + noBld + '</b> 单没写楼栋', sub: '按名字查到了就补上', act: 'edit', no: firstNo, fix: '去补' });
+    }
+    return out;
+  }
+
+  function heroRow(r) {
+    var t = r.totals;
+    return '<div class="jl-hero">' +
+      '<button type="button" class="jl-hero-edit" data-act="jump" data-v="money">改单价</button>' +
+      '<div class="jl-hero-lbl">这一单 · 合计</div>' +
+      '<div class="jl-hero-amt">' + amtLabel(t.amount, t.unknownAmount) +
+      (t.unknownAmount ? '' : '<small>元</small>') + '</div>' +
+      '<div class="jl-hero-sub">' +
+      '<span><b>' + t.orders + '</b> 单</span>' +
+      '<span><b>' + t.buildings + '</b> 栋</span>' +
+      '<span><b>' + t.cups + '</b> 件</span>' +
+      (t.unknownAmount ? '<span style="color:var(--jl-warn)"><b>' + t.unknownAmount + '</b> 单待定价</span>' : '') +
+      '</div></div>';
+  }
+
+  function stepCard(n, title, sub, inner, cls, num) {
+    return '<section class="jl-step ' + (cls || '') + '" id="jlsec-' + n + '">' +
+      '<div class="jl-step-h"><span class="jl-step-n">' + (num || '·') + '</span>' +
+      '<span class="jl-step-t">' + title + (sub ? '<em>' + sub + '</em>' : '') + '</span></div>' +
+      '<div class="jl-step-b">' + inner + '</div></section>';
   }
 
   function itemText(o) {
@@ -11547,26 +12051,249 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
 
   /* ---------- 详情 ---------- */
 
+  /* ---------- 向导：一步只干一件事 ---------- */
+
+  function wizardBar(r) {
+    var steps = [
+      { n: 1, t: '核对', d: 'AI 自动核' },
+      { n: 2, t: '逐条改', d: '原文对系统' },
+      { n: 3, t: '拍照送达', d: '留凭证' }
+    ];
+    var todos = collectTodos(r).length;
+    var h = '<div class="jl-wizbar">';
+    for (var i = 0; i < steps.length; i++) {
+      var st = steps[i];
+      var on = V.step === st.n;
+      var done = V.step > st.n;
+      var badge = (st.n === 1 && todos) ? '<i>' + todos + '</i>' : '';
+      h += '<button type="button" class="jl-wizstep' + (on ? ' on' : '') + (done ? ' done' : '') +
+        '" data-act="step" data-v="' + st.n + '">' +
+        '<span class="jl-wizdot">' + (done ? '✓' : st.n) + '</span>' +
+        '<span class="jl-wiztxt"><b>' + st.t + '</b><em>' + st.d + '</em></span>' + badge + '</button>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  function wizardNav(r) {
+    var h = '<div class="jl-wiznav">';
+    if (V.step > 1) {
+      h += '<button type="button" class="jl-ghost" data-act="step" data-v="' + (V.step - 1) + '">‹ 上一步</button>';
+    } else h += '<span></span>';
+    if (V.step < 3) {
+      h += '<button type="button" class="jl-primary" data-act="step" data-v="' + (V.step + 1) + '">下一步 ›</button>';
+    } else {
+      h += '<button type="button" class="jl-primary" data-act="finish">这一单齐了 ✓</button>';
+    }
+    return h + '</div>';
+  }
+
+  /* 第①步最显眼：AI 自动核对的实时状态 */
+  function aiStatusCard(r) {
+    var aiOn = auditAiReady();
+    var a = (r && r.audit) || null;
+    var h = '<div class="jl-aistat';
+    var ic, title, sub, btn;
+    if (V.auditBusy) {
+      h += ' busy'; ic = '◌';
+      title = 'AI 正在对着原文逐句核对…';
+      sub = '拿你说的原话，一条条比有没有拆错';
+      btn = '';
+    } else if (a && a.ai) {
+      var todos = collectTodos(r).length;
+      var bad = lineBadCount(r);
+      ic = '✓';
+      title = 'AI 核对完成 · ' + (todos ? todos + ' 处要看' : '都对上了');
+      sub = bad ? '逐句对完，' + bad + ' 单有字没对上，已列在下面' : '已对着原文逐句核过';
+      btn = '<button type="button" data-act="audit">重新核对</button>';
+    } else if (!aiOn) {
+      h += ' off'; ic = '!';
+      title = '这一单还没连 AI 核对';
+      sub = '去设置填一次接口/密钥/模型名，以后拆单就自动核；不填也能用本机规则';
+      btn = '<button type="button" data-act="openSettings">去设置</button>';
+    } else if (V.auditErr) {
+      h += ' off'; ic = '!';
+      title = '上次没核成';
+      sub = V.auditErr + ' · 不影响拆单，点右边重试';
+      btn = '<button type="button" data-act="audit">重试</button>';
+    } else {
+      ic = '✎';
+      title = '让 AI 核对这一单';
+      sub = '对着原文逐句看，挑出拆错的地方';
+      btn = '<button type="button" data-act="audit">核一遍</button>';
+    }
+    h += '"><span>' + ic + '</span><div><b>' + title + '</b><em>' + sub + '</em></div>' + btn + '</div>';
+    return h;
+  }
+
+  /* 第①步：AI 核完，把要动手的摆在最前 */
+  function stepCheck(r) {
+    var h = heroRow(r);
+    h += aiStatusCard(r);
+    var autoN = countAutoSet(r);
+    if (autoN) {
+      h += '<div class="jl-autobar"><span class="jl-auto-ic">✎</span>' +
+        '<span class="jl-auto-tx"><b>系统先替你定了 ' + autoN + ' 处</b>' +
+        '<em>橙色的就是，第②步能改</em></span>' +
+        '<button type="button" data-act="step" data-v="2">去看 ›</button></div>';
+    }
+    var todos = collectTodos(r);
+    if (todos.length) {
+      var body = '<div class="jl-todos">';
+      var show = todos.slice(0, 8);
+      for (var i = 0; i < show.length; i++) {
+        var td = show[i];
+        body += '<div class="jl-todo" data-act="' + td.act + '"' +
+          (td.v ? ' data-v="' + td.v + '"' : '') +
+          (td.no ? ' data-no="' + td.no + '"' : '') + '>' +
+          '<i class="jl-todo-dot"></i>' +
+          '<div class="jl-todo-txt">' + td.txt + (td.sub ? '<small>' + td.sub + '</small>' : '') + '</div>' +
+          '<button type="button" class="jl-todo-fix" data-act="' + td.act + '"' +
+          (td.v ? ' data-v="' + td.v + '"' : '') +
+          (td.no ? ' data-no="' + td.no + '"' : '') + '>' + td.fix + '</button></div>';
+      }
+      body += '</div>';
+      if (todos.length > 8) body += '<div class="jl-todo-more">还有 ' + (todos.length - 8) + ' 处 · 第②步逐条改</div>';
+      h += stepCard('todo', '要处理的', todos.length + ' 处', body, 'jl-todo-card' + (V.auditBusy ? '' : ' alert'), '!');
+    } else {
+      h += stepCard('todo', '这一单', '', '<div class="jl-todo-empty"><b>✓ 都对上了</b>没有要改的，往下走就行</div>', 'jl-todo-ok', '✓');
+    }
+    return h;
+  }
+
+  /* 第②步顶部概览：总金额 + 楼栋按件数从多到少 */
+  function overviewBar(r) {
+    var t = (r && r.totals) || {};
+    var bs = ((r && r.buildings) || []).slice().sort(function (a, b) { return (b.cups || 0) - (a.cups || 0); });
+    var parts = [];
+    for (var i = 0; i < bs.length && i < 6; i++) parts.push(esc(bs[i].key) + ' <b>' + bs[i].cups + '件</b>');
+    if (bs.length > 6) parts.push('等 ' + bs.length + ' 栋');
+    return '<div class="jl-overview">' +
+      '<div class="jl-ov-amt"><span>这一单合计</span><b>' + amtLabel(t.amount, t.unknownAmount) + '</b><em>' +
+      (t.unknownAmount ? '元 · 有单待定价' : '元') + '</em></div>' +
+      '<div class="jl-ov-box"><span>装箱 多→少</span>' + (parts.length ? parts.join(' › ') : '还没有楼栋') + '</div>' +
+      '</div>';
+  }
+
+  /* 第②步：原文 vs 系统理解，一条条，能直接改 */
+  function stepLines(r) {
+    var os = (r && r.orders) || [];
+    if (!os.length) return '<div class="jl-empty">还没有订单。<br>先把接龙贴进来。</div>';
+    var audit = (r && r.audit) || null;
+    var lines = (audit && audit.lines) || [];
+    var map = {};
+    for (var i = 0; i < lines.length; i++) map[lines[i].no] = lines[i];
+    var h = overviewBar(r) + '<div class="jl-lead jl-lead-wiz"><b>原文对着系统理解，一条条改</b>' +
+      '<p>上面是买家原话，下面是系统拆出来的。哪条看着不对，点「改这条」。</p></div>';
+    h += '<div class="jl-wlines">';
+    for (var j = 0; j < os.length; j++) {
+      var o = os[j];
+      var line = map[o.no];
+      var info = lineStatusInfo(line);
+      var raw = lineOriginalFor(r, o, line);
+      var name = trim(o.name || '');
+      var bld = trim(o.building || '');
+      var okTokens = [];
+      if (name) okTokens.push(name);
+      if (bld) okTokens.push(bld);
+      if (o.room) okTokens.push(o.room);
+      for (var kk = 0; kk < o.items.length; kk++) {
+        var itk = o.items[kk];
+        okTokens.push(itk.name);
+        if (itk.half) okTokens.push('半');
+        okTokens.push(String(itk.qty));
+      }
+      var amt = (o.fixAmt != null) ? o.fixAmt : (o.total != null ? o.total : o.amount);
+      if (amt != null) okTokens.push(String(amt));
+      var marked = lineMarkRaw(raw, (line && line.unmatched) || [], okTokens);
+      var flds = '';
+      flds += lineField('名字', name || '空', !!name && lineRawHas(raw, name), '名字是否在原句');
+      flds += lineField('楼栋', bld ? (bld + (o.room ? ' ' + o.room : '')) : '没写',
+        !!bld && (lineRawHas(raw, bld) || (o.room && lineRawHas(raw, o.room))), '楼栋房号是否在原句');
+      var ip = [];
+      for (var it = 0; it < o.items.length; it++) ip.push(o.items[it].name + (o.items[it].half ? '半笼' : '×' + o.items[it].qty));
+      flds += lineField('商品', ip.length ? ip.join('、') : '空', !!o.items.length, '商品是否在原句');
+      flds += lineField('金额', amt == null ? '按价目表算' : '¥' + money(amt),
+        (o.fixAmt == null && o.total == null) || lineAmountInRaw(amt, raw), '金额是否在原句');
+      var auto = '';
+      if (o.autoSet) {
+        var bits = [];
+        for (var ak in o.autoSet) if (Object.prototype.hasOwnProperty.call(o.autoSet, ak)) bits.push(esc(o.autoSet[ak]));
+        if (bits.length) auto = '<div class="jl-wline-auto">系统先替你定了：' + bits.join(' · ') + '</div>';
+      }
+      h += '<div class="jl-wline">' +
+        '<div class="jl-wline-h"><b>#' + o.no + ' ' + esc(name || '无名') + '</b>' +
+        '<em class="jl-line-status ' + info.key + '">' + info.text + '</em></div>' +
+        '<div class="jl-wline-row"><span class="jl-wline-lb">原文</span><p class="jl-wline-raw">' + marked + '</p></div>' +
+        '<div class="jl-wline-row"><span class="jl-wline-lb">系统</span><div class="jl-wline-flds">' + flds + '</div></div>' +
+        auto +
+        '<button type="button" class="jl-wline-fix" data-act="edit" data-no="' + o.no + '">改这条 ›</button>' +
+        '</div>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  /* 第③步：金额 + 装箱，装箱收成标签 */
+  function stepMoney(r) {
+    var h = '<div class="jl-mtabs">' +
+      '<button type="button" data-act="mtab" data-v="money"' + (V.moneyTab === 'money' ? ' class="on"' : '') + '>金额</button>' +
+      '<button type="button" data-act="mtab" data-v="box"' + (V.moneyTab === 'box' ? ' class="on"' : '') + '>装箱</button>' +
+      '</div><div class="jl-mpane">';
+    h += (V.moneyTab === 'box') ? tabBoxes(r) : tabMoney(r);
+    return h + '</div>';
+  }
+
+  function advancedFold(r) {
+    var open = V.advOpen ? ' open' : '';
+    var on = V.advOpen ? ' on' : '';
+    var h = '<div class="jl-advanced">' +
+      '<button type="button" class="jl-adv-toggle' + on + '" id="jlAdvToggle" data-act="advtoggle">' +
+      '<span>金额明细 · 装箱 · 核对详情</span><span class="jl-caret">⌄</span></button>' +
+      '<div class="jl-adv-body' + open + '" id="jlAdvBody"><div class="jl-adv-inner"><div class="jl-adv-pad">';
+    h += '<div class="jl-mtabs">' +
+      '<button type="button" data-act="mtab" data-v="money"' + (V.moneyTab === 'money' ? ' class="on"' : '') + '>金额</button>' +
+      '<button type="button" data-act="mtab" data-v="box"' + (V.moneyTab === 'box' ? ' class="on"' : '') + '>装箱</button>' +
+      '<button type="button" data-act="mtab" data-v="issue"' + (V.moneyTab === 'issue' ? ' class="on"' : '') + '>核对详情</button>' +
+      '</div><div class="jl-mpane">';
+    if (V.moneyTab === 'box') h += '<div id="jlsec-box">' + tabBoxes(r) + '</div>';
+    else if (V.moneyTab === 'issue') h += '<div id="jlsec-issue">' + tabIssues(r) + '</div>';
+    else h += '<div id="jlsec-money">' + tabMoney(r) + '</div>';
+    return h + '</div></div></div></div></div>';
+  }
+
+  /* 第④步：拍照送达，把问题和提示自动带进去 */
+  function stepProof(r) {
+    var h = '';
+    var todos = collectTodos(r);
+    if (todos.length) {
+      h += '<div class="jl-proofnotes"><b>送之前，这几处系统替你盯着</b>';
+      var n = Math.min(todos.length, 4);
+      for (var i = 0; i < n; i++) {
+        h += '<span>• ' + todos[i].txt + '</span>';
+      }
+      if (todos.length > n) h += '<span>…还有 ' + (todos.length - n) + ' 处</span>';
+      h += '</div>';
+    }
+    h += tabProof(r);
+    return h;
+  }
+
   function viewDetail() {
     var r = V.record;
     if (!r) return '<div class="jl-empty">还没有单子</div>';
-    var h = '';
-    h += kpiRow(r.totals);
-    h += tabBar();
-    if (V.tab === 'bld') h += tabBuildings(r);
-    else if (V.tab === 'box') h += tabBoxes(r);
-    else if (V.tab === 'money') h += tabMoney(r);
-    else if (V.tab === 'issue') h += tabIssues(r);
-    else h += tabProof(r);
+    var h = '<div class="jl-wiz">';
+    h += wizardBar(r);
+    h += '<div class="jl-wizbody">';
+    if (V.step === 1) h += stepCheck(r);
+    else if (V.step === 2) h += stepLines(r) + advancedFold(r);
+    else h += stepProof(r);
+    h += '</div>';
+    h += wizardNav(r);
     h += '<div class="jl-detail-acts">' +
       '<button type="button" class="jl-ghost" data-act="newone">再拆一单</button>' +
       '<button type="button" class="jl-danger" data-act="removeone">删掉这一单</button>' +
-      '</div>';
-
-    h += '<div class="jl-foot-note">' +
-      '拆单、算账全在这台设备上做：按价格表切块、按原文数量记账，AI 不会往单子里加行。' +
-      'AI 只在最后拿原文复核，每条结论都会附上原文片段；价格本、别名也只在存在本机。' +
-      '</div>';
+      '</div></div>';
     return h;
   }
 
@@ -11576,7 +12303,7 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
 
     var missing = r.missingPrice;
     if (missing.length) {
-      h += '<div class="jl-alert" data-act="tab" data-v="money">' +
+      h += '<div class="jl-alert" data-act="jump" data-v="money">' +
         '<b>' + missing.length + ' 个商品还没定价</b>' +
         '<span>' + esc(missing.join('、')) + ' —— 点这里填单价，填一次就记住</span>' +
         '</div>';
@@ -11598,7 +12325,7 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
     }
     if (noBld) {
       h += '<div class="jl-alert jl-alert-soft">' +
-        '<b>' + noBld + ' 条没写楼栋</b><span>已归到「未写楼栋」，去「问题」里能看它查到谁、一键补上</span></div>';
+        '<b>' + noBld + ' 条没写楼栋</b><span>归到「未写楼栋」了，点它补上楼栋就能进送达名单</span></div>';
     }
 
     for (var i = 0; i < r.buildings.length; i++) {
@@ -12155,6 +12882,8 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
         meta: audit.meta || null,
         noProof: audit.noProof || 0,
         readings: audit.readings || [],
+        lines: audit.lines || [],
+        lineBad: (audit.meta && audit.meta.lineBad) || 0,
         styleNotes: audit.style || [],
         systemList: audit.system || [],
         questions: audit.questions || [],
@@ -12453,6 +13182,21 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
 
   function buildReadPrompt(record, cands) {
     var L = [];
+    /* 例子里的钱必须跟着老板当前的价目表走。原先写死「鲜肉包 ¥2.5、小笼包 ¥6」，
+     * 老板一改价，例子就和【本店价目表】打架，AI 不知道信哪个。 */
+    function demoPrice(n, dflt) {
+      var m = menuOf(n);
+      return (m && isFinite(m.unit) && m.unit > 0) ? m.unit : dflt;
+    }
+    var exBao2 = round2(demoPrice('鲜肉包', 2.5) * 2);
+    var exPaid = round2(Math.max(1, exBao2 - 2));
+    var exShort = round2(exBao2 - exPaid);
+    var exXlb2 = round2(demoPrice('小笼包', 6) * 2);
+    var exXlbPaid = round2(Math.max(1, exXlb2 - 2));
+    var exXlbShort = round2(exXlb2 - exXlbPaid);
+    var exHalf = round2(demoPrice('小笼包', 6) / 2);
+    var exJiao = money(demoPrice('玉米蒸饺', 6));
+    var exDou2 = money(round2(demoPrice('豆沙包', 2) * 2));
     L.push('你是早餐接龙店里资历很深的审单员。你的工作不是「按格式挑错」，而是先像老板一样读懂这条写得很乱的接龙，再分清四件事：');
     L.push('  system_wrong    系统拆错了/算错了：原文有清楚证据，程序却拆成另一样、另一个数量、另一个楼栋/名字/金额，或者把取消单当有效单。');
     L.push('  writing_variant 只是买家书写随意：错别字、同音字、简称、别名、昵称、emoji、没有标点、换行、顺序颠倒、漏「包/杯/个」。归一后订单是清楚的，不是问题。');
@@ -12483,35 +13227,46 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
     L.push('3. 系统把「玉米蒸饺」拆成「玉米」+「蒸饺」、把商品名当成人名、把房号/数量当金额、把「半笼」当整笼、把取消单当有效单、把一单拆成两单：原文证据清楚 → system_wrong。');
     L.push('4. 买家自己把钱算错、把数量记错、把半笼当整笼、把两笼的钱写成一笼、总价和明细对不上，而且原文没有「抹零/不用找/老价/说好/按X元/取消/改单」等明确约定 → real_issue。不要用「写得随意」替买家掩盖真的算错。');
     L.push('5. 原文有「改成/换成/不要了/退掉/加一份/删掉」：以最后明确的意思为准；系统没跟上这个最后意思 → system_wrong。');
-    L.push('6. 买家写「抹零」「不用找了」「算X元」「老价」「说好」时，差额不是少给/多给；如果系统还报 → system_wrong 或 writing_variant（按证据归类）。没写这些字，就不能拿「大概是抹零」来 drop 钱的疑点。');
+    L.push('6. 买家写「抹零」「抹个零」「不用找了」「算X元」「按X元收」「老价」「说好」时，差额不是少给/多给；系统还报就一律判 system_wrong——这是系统没认出买卖双方的约定，不是买家写得随意，不要判 writing_variant。理由里要写出约定的原话（比如「算3元」），quote 也必须摘到那个字和那个数字。没写这些字，就不能拿「大概是抹零」来 drop 钱的疑点。');
     L.push('7. 半笼/整笼：小笼包、灌汤小笼包、玉米蒸饺按笼卖，半笼是半价；原文写了半笼却按整笼算、或只写「2个」但按笼卖且钱对不上 → 看是系统错还是买家写得含糊；不能确定就 ambiguous，并问一句。');
     L.push('8. 昵称、emoji、字母数字（y2、魚脆²⁵、😴、h、U）都可能是真人名；楼栋 A/G1/E栋-301 也是正常写法；不要因为不像标准姓名/标准地址就报错。');
     L.push('9. 漏楼栋但能做历史补全，不算问题；原文没写、档案也没有、系统却编了一个楼栋 → system_wrong；买家写了两个楼栋却没有说明 → real_issue/ambiguous。');
     L.push('10. 同一个人的多单、同一样东西分多行：只有原文确实分开写、数量合计能对上，才是两单/两行；只是系统拆重 → system_wrong。');
     L.push('');
     L.push('【证据和信心】');
-    L.push('- 每条结论都必须从【接龙原文】原样摘 3–20 个字的 quote；不能改写、拼接、编造。程序会逐字回查，找不到的整条作废。');
+    L.push('- 每条结论都必须从【接龙原文】原样摘 3–20 个字的 quote；不能改写、拼接、编造。程序会先去掉空格和标点再逐字回查，摘短了（去标点后不足 3 字）或不在【接龙原文】里的，整条作废。');
+    L.push('- 【接龙原文】最多只取前 4000 个字；超过的部分这次不在核对范围，不要引用你看不到的句子。');
     L.push('- 每条结论给 confidence 0–1。低于 0.6 的不要下断言，改用 ambiguous，并写一个 questions 问题。');
-    L.push('- 每条 verdict/issue 都尽量写 alternative：另一种同样合理的读法是什么。能想到一个同样合理的读法，就不该硬判 real_issue。');
-    L.push('- 对候选疑点：code 必须原样使用。判 system_wrong/writing_variant 就是「这条不是问题」，程序会把它从问题清单移除；判 real_issue 就是保留；判 ambiguous 就保留并请你写问题。');
+    L.push('- 每条 verdict/issue 都尽量写 alternative：另一种读法是什么。**只有原文里有证据的另一种读法才影响判定**——比如原文写着抹零、说好价、半笼，才可能把 real_issue 降级；「也许他少写了」「大概抹零」这种没有原文的猜想，只写在 alternative 里作说明，不改变 real_issue 的结论。');
+    L.push('- 对候选疑点：code 只能从【本地规则挑出的疑点】里原样复制，不要自己造；同一条（no + code）只判一次，重复的程序只认第一条。判 system_wrong/writing_variant 就是「这条不是问题」，程序会把它从问题清单移除；判 real_issue 就是保留；判 ambiguous 就保留并请你写问题。');
     L.push('- 对钱：只有原文明确写了抹零/说好价/改价/取消，或半笼等计价方式确实不同，才能判 drop；只说「差不多」「像总价」不算证据。');
     L.push('- 对件数：只有原文明确写了数量、且你独立数出来和系统不一样，才给 fix；原文没写数量，不要补、不要改。');
+    L.push('- 行末数字是总价还是单价：一行里列了好几样、末尾才写一个数字的（「豆浆 牛肉包 15块」），先当整单总价，按价目表逐样算完再比；只有紧跟着单一商品写、或写了「一元一个」这类单位说法的才是单价。拿不准就 keep / ambiguous，不要硬说成某一件的单价。');
+    L.push('- 标着「客人已取消，不算钱不算件」的单，原文写了「取消／不要了／退单／撤单」的，不要再报它的少给、多给、件数或漏项。原文有「改成／换成／加一份／删掉」这类改单，以最后一次明确的意思为准；系统没跟上才算 system_wrong。');
     L.push('- 不要为了凑数报问题。没有问题就输出空数组。');
+    L.push('');
+    L.push('【逐句对字 · 每一单都必须有】');
+    L.push('- lines 是“原文 → 拆单”的逐字对照，不是找钱错。每单一条，没有例外。');
+    L.push('- status：exact=原句里所有有意义的人名/楼栋/商品/数量/单位/金额/取消都被拆出来且没多没少；normalized=经过别名/错别字/标点/emoji 归一后对得上；mismatch=拆单多出或漏掉原文片段；unreadable=原文缺到读不出来。');
+    L.push('- unmatched：原文里有意义、但拆单没体现的片段（只放片段，不放标点/序号/问候/谢谢）。missing：拆单里有、原文没有的片段。没有就空数组。');
+    L.push('- 买家把总价算错、但原文数字都被正确拆出来时，line status 仍然 exact/normalized；钱的问题写在 verdict/issues，不要混进 lines。');
     L.push('');
     L.push('【输出】只输出一个 JSON 对象，不要 markdown，不要解释。');
     L.push('{"readings":[{"no":1,"name":"张三","address":"3栋301","items":[{"name":"豆沙包","qty":2,"unit":"个","half":false}],"amount":4,"cancel":false,"style":["无标点","昵称"],"confidence":0.9}],');
-    L.push('"verdict":[{"no":1,"code":"short","kind":"real_issue","confidence":0.86,"quote":"张三 2个鲜肉包 3元","why":"2个包子按本店价¥4，买家只写¥3，且没有抹零/说好价","alternative":"买家可能少写一元，但这仍是少给，不是写法问题"}],');
+    /* quote 里的数字和 why 里的算式一起由价目表算出，保证例子永远自洽 */
+    L.push('"verdict":[{"no":1,"code":"short","kind":"real_issue","confidence":0.86,"quote":"张三 2个鲜肉包 ' + exPaid + '元","why":"2个包子按本店价¥' + exBao2 + '，买家只写¥' + exPaid + '，原文没有抹零/说好价","alternative":"若买家事先说好¥' + exPaid + '则不是问题，但原文没有这句话"}],');
     L.push('"fix":[{"no":1,"name":"鲜肉包","qty":2,"confidence":0.9,"quote":"张三 2个鲜肉包","why":"原文写2个"}],');
-    L.push('"issues":[{"no":1,"level":"error","kind":"real_issue","title":"少收 ¥1","detail":"2个鲜肉包该收 ¥4，原文写 ¥3","quote":"张三 2个鲜肉包 3元","confidence":0.86,"action":"collect","alternative":"若买家事先说好¥3则不是问题"}],');
+    L.push('"issues":[{"no":1,"level":"error","kind":"real_issue","title":"少收 ¥' + exShort + '","detail":"2个鲜肉包该收 ¥' + exBao2 + '，原文写 ¥' + exPaid + '","quote":"张三 2个鲜肉包 ' + exPaid + '元","confidence":0.86,"action":"collect","alternative":"若买家事先说好¥' + exPaid + '则不是问题"}],');
     L.push('"system":[{"no":1,"field":"items","current":"玉米 + 蒸饺","reading":"玉米蒸饺","quote":"玉米蒸饺1笼","why":"原文是一个商品名，系统拆成两样","confidence":0.9}],');
     L.push('"questions":[{"no":2,"quote":"小笼包2个 10元","question":"这里写的是2个还是2笼？按笼卖的话价格差很多","confidence":0.7}],');
-    L.push('"style":[{"no":3,"note":"名字是emoji，不是缺名字","quote":"😴 2个豆沙包","confidence":0.9}]}');
+    L.push('"style":[{"no":3,"note":"名字是emoji，不是缺名字","quote":"😴 2个豆沙包","confidence":0.9}],');
+    L.push('"lines":[{"no":1,"status":"exact","quote":"1. 3栋 张三:2个鲜肉包 ' + exPaid + '元","unmatched":[],"missing":[],"style":["无标点"],"note":"名字/楼栋/2个/¥' + exPaid + '全部拆出，钱另算","confidence":0.9}]}');
     L.push('');
     L.push('【四个短例 · 照这个思路】');
-    L.push('A. 原文「E栋 小张 玉米蒸饺1笼 6元」，系统拆成「玉米+蒸饺」→ system_wrong：读成一整份玉米蒸饺，¥6正好；quote 必须摘到「玉米蒸饺1笼」。');
-    L.push('B. 原文「阿豪 2个豆沙包 4元」→ 2×¥2=¥4，正确；写法随意但账对。');
-    L.push('C. 原文「王姐 2笼小笼包 10元」→ 2×¥6=¥12，没有抹零/说好价，差¥2 → real_issue 少给，不是写法差异。');
-    L.push('D. 原文「李四 半笼小笼包 3元」→ 半笼¥3，正确；系统若报少给，system_wrong/writing_variant。');
+    L.push('A. 原文「E栋 小张 玉米蒸饺1笼 ' + exJiao + '元」，系统拆成「玉米+蒸饺」→ system_wrong：读成一整份玉米蒸饺，' + exJiao + '元正好；quote 必须摘到「玉米蒸饺1笼」。');
+    L.push('B. 原文「阿豪 2个豆沙包 ' + exDou2 + '元」→ 按价目表算正好对上，写法随意但账对，是 writing_variant。');
+    L.push('C. 原文「王姐 2笼小笼包 ' + exXlbPaid + '元」→ 按价目表 2 笼该收 ¥' + exXlb2 + '，没有抹零/说好价，差 ¥' + exXlbShort + ' → real_issue 少给，不是写法差异。');
+    L.push('D. 原文「李四 半笼小笼包 ' + exHalf + '元」→ 半笼正是 ¥' + exHalf + '，买家没写错；系统若报少给，判 system_wrong——不要判 writing_variant，买家写法没问题。');
     return L.join('\n');
   }
 
@@ -12541,17 +13296,18 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
     try { L.push(JSON.stringify(firstRaw)); } catch (e) { L.push('{}'); }
     L.push('');
     L.push('【复核规则】');
-    L.push('1. 不要沿用第一遍结论。先把每一单重新读一遍，写出你自己认为的读法。');
+    L.push('1. 把第一遍结论当成「可能有偏见的一份草稿」：先遮住它，只读【接龙原文】和【程序拆出来的】，逐单写出你自己的读法（readings），再回头逐条比对第一遍。结论就算一样，也要写你自己的依据，不许照抄。');
     L.push('2. 第一遍说 system_wrong 的：原文是否真的唯一读成那样？有没有另一种同样合理的读法？如果只是写法/别名/顺序/漏标点，降为 writing_variant；如果证据不足，降为 ambiguous 并给问题。');
     L.push('3. 第一遍说 real_issue 的：是否只是书写差异？买家写错钱/数量是否有明确原文证据？原文有没有抹零/说好价/改价/取消？只有真的矛盾才保留；拿不准就 ambiguous，不要硬判。');
     L.push('4. 第一遍说 writing_variant 的：有没有借着「写法随意」掩盖了金额、数量、半笼/整笼、取消或地址的真问题？如果是，改回 real_issue。');
     L.push('5. 第一遍的 fix：只有原文明确写了数量、你独立数出来也和它一致，才保留；否则删掉。不要新增原文没写数量的件数修正。');
     L.push('6. 第一遍漏掉的真问题可以补；补的每条必须有原文 quote、confidence 和 alternative。');
-    L.push('7. 每条 quote 必须从原文原样摘 3–20 个字，程序逐字回查，找不到整条作废。');
-    L.push('8. confidence 低于 0.6 的结论改成 ambiguous，并给 questions；不要用低信心去 drop 一条钱或件数。');
+    L.push('7. 重新逐句核对 lines：第一遍说 exact/normalized 的，原文有没有漏字、漏数字、漏楼栋/名字？有就改 mismatch；第一遍说 mismatch 的，是否只是标点/别名？是就改 normalized。unmatched/missing 必须能落到原句。');
+    L.push('8. 每条 quote 必须从原文原样摘 3–20 个字，程序逐字回查，找不到整条作废。');
+    L.push('9. confidence 低于 0.6 的结论改成 ambiguous，并给 questions；不要用低信心去 drop 一条钱或件数。');
     L.push('');
-    L.push('【输出】只输出最终 JSON，同第一遍结构；verdict 要覆盖本地疑点（判不了就 ambiguous），issues 只放最终认定的真问题，fix 只放你有把握的件数修正，system 只放你确认的系统误读，style 只放你确认只是写法的，questions 放确实需要问买家的。');
-    L.push('{"readings":[],"verdict":[],"fix":[],"issues":[],"system":[],"questions":[],"style":[]}');
+    L.push('【输出】只输出最终 JSON，同第一遍结构；verdict 要覆盖本地疑点（判不了就 ambiguous），issues 只放最终认定的真问题，fix 只放你有把握的件数修正，system 只放你确认的系统误读，style 只放你确认只是写法的，questions 放确实需要问买家的。lines 每一单都要有一条、以你复核后的为准，绝不能给空数组——第一遍的 lines 只有你这里复核过才算数。');
+    L.push('{"readings":[],"verdict":[],"fix":[],"issues":[],"system":[],"questions":[],"style":[],"lines":[{"no":1,"status":"exact","quote":"1. 3栋 张三 2个鲜肉包","unmatched":[],"missing":[],"style":[],"note":"","confidence":0.9}]}');
     return L.join('\n');
   }
 
@@ -12559,7 +13315,7 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
     var k = String((v && (v.kind || v.type || v.class || v.cls)) || '').toLowerCase();
     if (/system|parse|split|merge|拆|解析|误读/.test(k)) return 'system_wrong';
     if (/writing|style|habit|typo|format|书写|习惯|写法/.test(k)) return 'writing_variant';
-    if (/real|issue|mistake|wrong|思想|真问题/.test(k)) return 'real_issue';
+    if (/real|issue|mistake|真问题|算错|写错/.test(k)) return 'real_issue';
     if (/ambig|unknown|unsure|insufficient|不确定|待确认/.test(k)) return 'ambiguous';
     if (v && v.v === 'drop') return 'legacy_drop';
     if (v && v.v === 'keep') return 'legacy_keep';
@@ -12810,6 +13566,79 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
       }
     }
 
+    /* 逐句对照：每单都必须有一条，验证拆单有没有漏字、造字 */
+    var lines = [], lineSeen = {}, lineBad = 0;
+    if (Array.isArray(obj.lines)) {
+      for (var ln = 0; ln < obj.lines.length && lines.length < 60; ln++) {
+        var l = obj.lines[ln];
+        if (!l || typeof l !== 'object') continue;
+        var lnNo = parseInt(l.no, 10);
+        if (!nums[lnNo] || lineSeen[lnNo]) continue;
+        var lraw = String((byNo[lnNo] && byNo[lnNo].raw) || '');
+        var lq = proofOf(l.quote || lraw);
+        if (!lq && lraw) { lq = lraw; noProof++; }
+        if (!lq) { noProof++; continue; }
+        lineSeen[lnNo] = 1;
+        var stRaw = String(l.status || l.match || '').toLowerCase();
+        var status = /mismatch|diff|wrong|mismatch|对不上/.test(stRaw) ? 'mismatch'
+          : /unread|missing|读不出|不完整/.test(stRaw) ? 'unreadable'
+            : /normal|归一|写法/.test(stRaw) ? 'normalized'
+              : 'exact';
+        var um = [], ms = [], lstyle = [];
+        var lrNorm = auditNormProof(lraw);
+        if (Array.isArray(l.unmatched)) {
+          for (var u = 0; u < l.unmatched.length && um.length < 6; u++) {
+            var ut = trim(l.unmatched[u]).slice(0, 30);
+            if (!ut) continue;
+            if (lrNorm.indexOf(auditNormProof(ut)) < 0) continue;
+            um.push(ut);
+          }
+        }
+        if (Array.isArray(l.missing)) {
+          /* missing 是「拆单里有、原文没有」的片段，必须真能在拆单结果里找到，防止编造 */
+          var po = byNo[lnNo];
+          var pblob = auditNormProof(trim((po && po.name) || '') + ' ' + trim((po && po.building) || '') +
+            ' ' + trim((po && po.room) || '') + ' ' + String((po && po.total) != null ? po.total : '') +
+            ' ' + String((po && po.amount) != null ? po.amount : '') + ' ' +
+            ((po && po.items) || []).map(function (x) {
+              return x.name + ' ' + x.qty + ' ' + x.qty + '个 ' + x.qty + '份 ' + (x.half ? '半笼' : '');
+            }).join(' '));
+          for (var mi = 0; mi < l.missing.length && ms.length < 6; mi++) {
+            var mt = trim(l.missing[mi]).slice(0, 30);
+            if (!mt) continue;
+            var mtN = auditNormProof(mt);
+            var ok = pblob.indexOf(mtN) > -1;
+            if (!ok) {
+              var dm = mt.match(/[0-9]+/g);
+              if (dm) for (var dmm = 0; dmm < dm.length; dmm++) {
+                if (pblob.indexOf(dm[dmm]) > -1) { ok = true; break; }
+              }
+            }
+            if (!ok) { noProof++; continue; }
+            ms.push(mt);
+          }
+        }
+        if (Array.isArray(l.style)) {
+          for (var ls = 0; ls < l.style.length && lstyle.length < 6; ls++) {
+            var lt = trim(l.style[ls]).slice(0, 24);
+            if (lt) lstyle.push(lt);
+          }
+        }
+        if ((um.length || ms.length) && status !== 'unreadable') status = 'mismatch';
+        if (status === 'mismatch' || status === 'unreadable' || um.length || ms.length) lineBad++;
+        lines.push({
+          no: lnNo,
+          status: status,
+          quote: lq,
+          unmatched: um,
+          missing: ms,
+          style: lstyle,
+          note: trim(l.note || l.why || '').slice(0, 100),
+          confidence: auditConf(l.confidence, status === 'exact' ? 0.7 : 0.6)
+        });
+      }
+    }
+
     /* AI 自己发现/保留的真问题；如果同一单本地还有“没被 AI 判掉”的疑点，
      * 就交给那张卡片承载，避免同一单出现两条。 */
     var keptLocalNos = {};
@@ -12903,6 +13732,8 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
       system: system,
       questions: questions,
       readings: readings,
+      lines: lines,
+      lineBad: lineBad,
       noProof: noProof,
       held: held,
       kept: kept,
@@ -12947,6 +13778,7 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
       style: r.style || [],
       questions: r.questions || [],
       readings: r.readings || [],
+      lines: r.lines || [],
       overrule: {},
       noProof: r.noProof || 0,
       meta: {
@@ -12961,6 +13793,8 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
         style: c.style,
         real: c.real,
         ambiguous: c.ambiguous,
+        lineBad: r.lineBad || 0,
+        lines: (r.lines || []).length,
         held: r.held || 0,
         systemDrop: r.systemDrop || 0,
         styleDrop: r.styleDrop || 0,
@@ -12990,13 +13824,26 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
       first.checked = (cands && cands.raw) ? cands.raw.length : 0;
       return finalizeAuditRun(first, 1, model, ms, '第二遍复核没有返回，保留第一遍结论');
     }
+    /* 第二遍可能只回了 lines、verdict 却是空的（输出示例就容易诱导成这样）。
+     * 这时不能拿空对象盖掉第一遍所有判断，否则候选疑点会变成「未核」。 */
+    var secondV = second.verdict || {};
+    if (!Object.keys(secondV).length && first.verdict && Object.keys(first.verdict).length) {
+      secondV = first.verdict;
+    }
     var out = {
-      verdict: second.verdict || {},
+      verdict: secondV,
       add: second.add || [],
       style: Array.isArray(second.raw.style) ? second.style : (first.style || []),
       system: Array.isArray(second.raw.system) ? second.system : [],
       questions: Array.isArray(second.raw.questions) ? second.questions : (first.questions || []),
       readings: Array.isArray(second.raw.readings) ? second.readings : (first.readings || []),
+      lines: (function () {
+        var outL = [], seen = {}, i;
+        for (i = 0; i < ((second.lines) || []).length; i++) { seen[second.lines[i].no] = 1; outL.push(second.lines[i]); }
+        for (i = 0; i < ((first.lines) || []).length; i++) if (!seen[first.lines[i].no]) outL.push(first.lines[i]);
+        return outL;
+      })(),
+      lineBad: 0,
       noProof: (first.noProof || 0) + (second.noProof || 0),
       held: (second.held || 0),
       kept: 0, dropped: 0
@@ -13024,6 +13871,11 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
     for (var k in out.verdict) if (Object.prototype.hasOwnProperty.call(out.verdict, k)) {
       if (out.verdict[k].v === 'keep') out.kept++; else out.dropped++;
     }
+    for (var lb = 0; lb < (out.lines || []).length; lb++) {
+      if (out.lines[lb].status === 'mismatch' || out.lines[lb].status === 'unreadable' ||
+        (out.lines[lb].unmatched && out.lines[lb].unmatched.length) ||
+        (out.lines[lb].missing && out.lines[lb].missing.length)) out.lineBad++;
+    }
     out.systemDrop = 0; out.styleDrop = 0; out.legacyDrop = 0;
     for (var kk in out.verdict) {
       if (!Object.prototype.hasOwnProperty.call(out.verdict, kk)) continue;
@@ -13043,19 +13895,20 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
     var p1;
     try { p1 = buildReadPrompt(record, cands); }
     catch (e) { return Promise.reject(e); }
-    return Promise.resolve(ask(p1, { maxTokens: 3200 })).then(function (out1) {
+    return Promise.resolve(ask(p1, { maxTokens: 4000 })).then(function (out1) {
       var r1 = parseSemanticAudit(out1, cands, record, { pass: 1 });
       if (!r1.ok) throw new Error(r1.error || '第一遍没读成');
       r1.checked = (cands && cands.raw) ? cands.raw.length : 0;
       var need = (cands && cands.raw && cands.raw.length) || r1.judged || (r1.add && r1.add.length) ||
-        (r1.fix && r1.fix.length) || (r1.system && r1.system.length) || (r1.questions && r1.questions.length);
+        (r1.fix && r1.fix.length) || (r1.system && r1.system.length) || (r1.questions && r1.questions.length) ||
+        r1.lineBad;
       if (!need) return finalizeAuditRun(r1, 1, model, Date.now() - t0, '');
       var p2;
       try { p2 = buildVerifyPrompt(record, cands, r1.raw); }
       catch (e) { return finalizeAuditRun(r1, 1, model, Date.now() - t0, '第二遍提示词生成失败，保留第一遍'); }
-      return Promise.resolve(ask(p2, { maxTokens: 2800 })).then(function (out2) {
+      return Promise.resolve(ask(p2, { maxTokens: 3600 })).then(function (out2) {
         var r2 = parseSemanticAudit(out2, cands, record, { pass: 2 });
-        if (!r2.ok || (!r2.judged && !(r2.add && r2.add.length) && !(r2.system && r2.system.length))) {
+        if (!r2.ok || (!r2.judged && !(r2.add && r2.add.length) && !(r2.system && r2.system.length) && !(r2.lines && r2.lines.length))) {
           return finalizeAuditRun(r1, 1, model, Date.now() - t0, '第二遍没有给出可核对结论，保留第一遍');
         }
         r2.checked = (cands && cands.raw) ? cands.raw.length : 0;
@@ -13075,11 +13928,17 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
     var q = String(quote || '');
     if (!w) return false;
     // 抹零、说好价、半笼：原文里得有对应的字，不能只在理由里说一句
-    if (/抹零|零头|不用找|算了/.test(w)) {
-      return /抹零|零头|不用找|算了/.test(q) || /规矩|教过|说过/.test(w);
+    /* 这里认的写法必须和提示词里教 AI 写的说法一致。原先提示词说「算X元」算约定价，
+     * 程序却只认「按」字，AI 按提示词写完被翻回 keep——两头对着干。 */
+    if (/抹零|零头|不用找|算了|抹个零/.test(w)) {
+      if (/抹零|零头|不用找|算了|抹个零/.test(q)) return true;
+      /* 引用老板规矩时，理由里要说出规矩原话，且原文里真有「算/按/收」和数字 */
+      return /规矩|教过|说过/.test(w) && /算|按|收|给|付/.test(q) && /[0-9]/.test(q);
     }
     if (/半笼|半价|半份/.test(w)) return /半/.test(q);
-    if (/老价|说好|特价|活动|按.{0,6}元/.test(w)) return /老价|说好|特价|活动|按/.test(q);
+    if (/老价|说好|特价|活动|算.{0,6}元|按.{0,6}元|收.{0,6}块/.test(w)) {
+      return /老价|说好|特价|活动|算|按|收|给|付/.test(q) && /[0-9]/.test(q);
+    }
     return false;
   }
 
@@ -13401,21 +14260,28 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
   }
 
   // 只改 tab 上的角标，不整页重绘：用户可能正在金额页填单价，重绘会把输入框里的字弄丢
-  function refreshIssueBadge() {    if (!HOST) return;
-    var btn = HOST.querySelector('[data-act="tab"][data-v="issue"]');
+  function refreshIssueBadge() {
+    if (!HOST) return;
+    var btn = HOST.querySelector('[data-act="tab"][data-v="order"]');
     if (!btn) return;
     var n = V.record ? auditIssues(V.record, V.refPrice).issues.length : 0;
-    var i = btn.querySelector('i');
-    if (!n) {
-      if (i && i.className === 'jl-tab-issue' && i.parentNode) i.parentNode.removeChild(i);
-      return;
-    }
+    var i = btn.querySelector('[data-badge="order"]');
+    if (!n) { if (i && i.parentNode) i.parentNode.removeChild(i); return; }
     if (!i) {
       i = document.createElement('i');
-      i.className = 'jl-tab-issue';
+      i.setAttribute('data-badge', 'order');
+      i.className = 'jl-tab-issue' + ((V.record && V.record.audit) ? '' : ' todo');
       btn.appendChild(i);
     }
     i.textContent = n;
+  }
+  function maybeRepaintForAudit() {
+    var editing = false;
+    try {
+      var a = document.activeElement;
+      editing = !!(a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA'));
+    } catch (e) { }
+    if (V.view === 'detail' && !editing) paint(); else refreshIssueBadge();
   }
 
   function kickAuditAI(rec, manual) {
@@ -13427,7 +14293,7 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
     if (V.auditBusy) return;
     var cands = auditCandidates(rec, V.refPrice || effectivePrice(listRecords));
     V.auditBusy = true;
-    if (V.tab === 'issue') paint();
+    maybeRepaintForAudit();
     var token = rec;
     var sig = auditSnapshot(rec);
     var model = (D && D.modelName) ? String(D.modelName() || '') : '';
@@ -13440,7 +14306,7 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
         V.auditErr = '核对期间单子改过了，重新核一遍';
         rec.auditErr = V.auditErr;
         persist(true);
-        if (V.tab === 'issue') paint(); else refreshIssueBadge();
+        maybeRepaintForAudit();
         toast('核对期间单子改过了，这次结果没有套用');
         return;
       }
@@ -13479,7 +14345,7 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
       }
       if (r.audit) r.audit.meta = meta;
       applyAudit(rec, r.audit);
-      if (V.tab === 'issue') paint(); else refreshIssueBadge();
+      maybeRepaintForAudit();
       var bits = [];
       bits.push(meta.passes >= 2 ? '两遍复核' : (meta.warning ? '复核未完成' : '已核'));
       bits.push('真问题 ' + (meta.real || 0));
@@ -13500,7 +14366,7 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
       V.auditErr = msg;
       rec.auditErr = msg;
       persist(true);
-      if (V.tab === 'issue') paint(); else refreshIssueBadge();
+      maybeRepaintForAudit();
       toast('AI 没核成：' + msg);
     });
   }
@@ -13666,6 +14532,12 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
         }
         h += '</details>';
       }
+    }
+
+    if (a.ai && a.ai.lineBad && !V.auditBusy) {
+      h += '<button type="button" class="jl-line-notice" data-act="jump" data-v="line">' +
+        '逐句对照还有 <b>' + a.ai.lineBad + '</b> 单有字没对上 · 去逐句看' +
+        '</button>';
     }
 
     /* ---------- 手动改过金额的单子：问题没了也得找得到，还得能改回 ---------- */
@@ -14244,6 +15116,8 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
 
   function goHome() {
     V.view = 'home';
+    V.step = 1;
+    V.moneyTab = 'money';
     V.record = null;
     V.noteId = null;
     V.photos = [];
@@ -14264,7 +15138,9 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
   function applyRecord(rec) {
     V.record = rec;
     V.view = 'detail';
-    V.tab = 'bld';
+    V.step = 1;
+    V.moneyTab = 'money';
+    V.tab = 'order';
     V.err = '';
     V.proofUrl = '';
     V.openBld = '';
@@ -14296,7 +15172,7 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
       sourceText: V.record.sourceText
     }, opts);
     paint();
-    if (V.view === 'detail' && V.tab === 'proof') updateProofBadge();
+    if (V.view === 'detail') updateProofBadge();
   }
 
   function persist(silent) {
@@ -14350,7 +15226,7 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
     if (!D || !D.hasAI() || !rec) return;
     if (V.warm) return;    // 保温模式一箱一栋，AI 那套混装用不上，别白跑一趟
     V.boxBusy = true;
-    if (V.view === 'detail' && V.tab === 'box') paint();
+    if (V.view === 'detail') paint();
     var token = rec;
     D.askAI(buildBoxPrompt(rec, rec.plan.cap), { maxTokens: 900 }).then(function (out) {
       if (V.record !== token) return;
@@ -14384,7 +15260,9 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
     V.date = currentDate();
     V.err = '';
     V.busy = true;
-    V.tab = 'bld';
+    V.step = 1;
+    V.moneyTab = 'money';
+    V.tab = 'order';
     paint();
 
     var opts = parseOpts();
@@ -14403,13 +15281,9 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
     }
 
     var srcText = trim(text).slice(0, 3000);
-    // 有拿不准的，先列出来让人点一遍；没有就直接出结果
-    if (rec.asks && rec.asks.length) {
-      V.check = { record: rec, asks: rec.asks, picked: {}, text: srcText };
-      V.view = 'check';
-      paint();
-      return;
-    }
+    // 不再让人一条条点：疑点交给系统按最优答案先定，定过的在单子上标出来，第②步能改
+    if (rec.asks && rec.asks.length) autoResolveAsks(rec, rec.asks);
+    V.step = 1;
     commitParse(rec, srcText);
   }
 
@@ -14513,7 +15387,8 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
             // 改过的金额：重开必须带回来，否则一关就退回原文那个错数
             fixAmt: (o.fixAmt == null ? null : o.fixAmt),
             fixAmtAt: o.fixAmtAt || 0,
-            note: o.note || '', manual: o.manual
+            note: o.note || '', manual: o.manual,
+            autoSet: o.autoSet || null
           };
         }),
         source: data.source || 'local',
@@ -14534,7 +15409,9 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
     V.cap = rec.plan.cap;
     V.record = rec;
     V.view = 'detail';
-    V.tab = 'bld';
+    V.step = 1;
+    V.moneyTab = 'money';
+    V.tab = 'order';
     V.err = '';
     V.proofUrl = '';
     V.openBld = '';
@@ -14564,20 +15441,21 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
       for (var i = 0; i < (arr || []).length; i++) list.push(arr[i]);
       list.sort(function (a, b) { return String(a.at) < String(b.at) ? -1 : 1; });
       V.photos = list;
-      if (V.view === 'detail' && V.tab === 'proof') paint();
+      if (V.view === 'detail') paint();
       else if (V.view === 'detail') updateProofBadge();
     }).catch(function () {});
   }
 
   function updateProofBadge() {
     if (!HOST) return;
-    var btn = HOST.querySelector('[data-act="tab"][data-v="proof"]');
+    var btn = HOST.querySelector('[data-act="tab"][data-v="ship"]');
     if (!btn) return;
-    var old = btn.querySelector('i');
+    var old = btn.querySelector('[data-badge="ship"]');
     if (V.photos.length) {
       if (old) old.textContent = V.photos.length;
       else {
         var i = document.createElement('i');
+        i.setAttribute('data-badge', 'ship');
         i.textContent = V.photos.length;
         btn.appendChild(i);
       }
@@ -14613,7 +15491,6 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
     for (var i = 0; i < (files || []).length; i++) list.push(files[i]);
     if (!list.length || !V.record) return;
     V.busy = true;
-    V.tab = 'proof';
     V.err = '';
     paint();
     var added = 0;
@@ -16355,6 +17232,27 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
     if (!btn) return;
     var act = btn.getAttribute('data-act');
 
+    // v16：待办条目点掉时先淡出再动作（不切断原有 edit/jump 功能）
+    if (btn.classList && btn.classList.contains('jl-todo')) {
+      btn.classList.add('removing');
+      var tdv = btn.getAttribute('data-v');
+      var tdn = btn.getAttribute('data-no');
+      setTimeout(function () {
+        if (tdv === 'money') {
+          V.step = 2; V.moneyTab = 'money'; V.advOpen = true; paint();
+          setTimeout(function () {
+            var sm = HOST.querySelector('#jlsec-money');
+            if (sm && sm.scrollIntoView) { try { sm.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { } }
+          }, 90);
+        } else if (tdn) {
+          var tn = parseInt(tdn, 10);
+          if (V.step !== 2) { V.step = 2; paint(); }
+          editOrder(tn);
+        }
+      }, 280);
+      return;
+    }
+
     if (act === 'close') { if (D && D.close) D.close(); return; }
     if (act === 'back') {
       if (V.view === 'detail') { V.view = 'history'; paint(); }
@@ -16402,6 +17300,9 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
       toast('已删掉');
       return;
     }
+    if (act === 'step') { V.step = parseInt(btn.getAttribute('data-v'), 10) || 1; paint(); return; }
+    if (act === 'mtab') { V.moneyTab = btn.getAttribute('data-v') || 'money'; V.advOpen = true; paint(); return; }
+    if (act === 'finish') { toast('这一单齐了 ✓'); return; }
     if (act === 'parse') { doParse(false); return; }
     if (act === 'parse-ai') { doParse(true); return; }
     if (act === 'askpick') {
@@ -16435,14 +17336,48 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
       return;
     }
     if (act === 'open') { openRecord(btn.getAttribute('data-id')); return; }
-    if (act === 'tab') { V.tab = btn.getAttribute('data-v'); paint(); return; }
+    if (act === 'advtoggle') {
+      V.advOpen = !V.advOpen;
+      var ab = HOST.querySelector('#jlAdvBody');
+      var tg = HOST.querySelector('#jlAdvToggle');
+      if (ab) ab.classList.toggle('open', V.advOpen);
+      if (tg) tg.classList.toggle('on', V.advOpen);
+      return;
+    }
+    if (act === 'jump') {
+      var jv = btn.getAttribute('data-v');
+      if (jv === 'money' || jv === 'box' || jv === 'line' || jv === 'issue') {
+        if (jv === 'money' || jv === 'box') V.moneyTab = jv;
+        else V.moneyTab = 'issue';
+        V.advOpen = true;
+        if (V.view === 'detail' && V.step !== 2) { V.step = 2; paint(); }
+        else {
+          var ab0 = HOST.querySelector('#jlAdvBody');
+          var tg0 = HOST.querySelector('#jlAdvToggle');
+          if (ab0) ab0.classList.add('open');
+          if (tg0) tg0.classList.add('on');
+        }
+      }
+      setTimeout(function () {
+        var sec = HOST.querySelector('#jlsec-' + jv);
+        if (sec && sec.scrollIntoView) {
+          try { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { }
+        }
+      }, 90);
+      return;
+    }
     if (act === 'bld') {
       var k = btn.getAttribute('data-k');
       V.openBld = (V.openBld === k) ? '' : k;
       paint();
       return;
     }
-    if (act === 'edit') { editOrder(parseInt(btn.getAttribute('data-no'), 10)); return; }
+    if (act === 'edit') {
+      var en = parseInt(btn.getAttribute('data-no'), 10);
+      if (V.view === 'detail' && V.step !== 2) { V.step = 2; paint(); }
+      editOrder(en);
+      return;
+    }
     if (act === 'boxmode') {
       V.boxMode = btn.getAttribute('data-v');
       var s = readSettings();
@@ -16468,6 +17403,7 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
       return;
     }
     if (act === 'delphoto') { delPhoto(btn.getAttribute('data-k')); return; }
+    if (act === 'openSettings') { if (D && D.openSettings) D.openSettings(); return; }
     if (act === 'audit') {
       if (V.record && !V.auditBusy) {
         V.record.audit = null;      // 旧结论先撤掉，重新看一遍
@@ -20627,7 +21563,8 @@ window.onerror = function (msg, url, line) {
       putPhoto: kbPutBlob,
       getPhoto: kbGetBlob,
       delPhoto: kbDelBlob,
-      listPhotos: jlListByPrefix
+      listPhotos: jlListByPrefix,
+      openSettings: openDrawer
     };
   }
 
