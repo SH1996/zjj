@@ -26610,7 +26610,7 @@ window.onerror = function (msg, url, line) {
 
 </script>
 <style id="zja-advisor-style">
-  /* ===== 今日参谋台 v6：对话式经营 Agent（问小竹/今日一件事/备货推演/里程碑） ===== */
+  /* ===== 今日参谋台 v7：主动哨兵 + 省钱管家（异常雷达/送货商比价/语音/多轮对话） ===== */
   .zja-fab{
     position:fixed;right:12px;bottom:calc(104px + env(safe-area-inset-bottom));z-index:70;
     display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 14px 8px 11px;
@@ -26939,6 +26939,46 @@ window.onerror = function (msg, url, line) {
   .zja-mile.got .zja-mile-bar i{background:linear-gradient(90deg,#c8a24f,#a8873d)}
   .zja-mile-sub{font-size:9px;color:var(--ink-faint);margin-top:5px;line-height:1.4}
 
+  /* ===== v7：主动异常哨兵 / 送货商比价 / 语音 / 多轮 ===== */
+  .zja-alert{margin-top:2px;padding:12px 13px;border-radius:14px;display:flex;gap:10px;align-items:flex-start;
+    background:linear-gradient(105deg,rgba(200,80,70,.1),var(--card));border:1px solid rgba(200,80,70,.3)}
+  .zja-alert.ok{background:linear-gradient(105deg,rgba(226,192,105,.12),var(--card));border-color:rgba(226,192,105,.35)}
+  .zja-alert-ic{font-size:18px;flex:none;line-height:1.3}
+  .zja-alert-b{flex:1;min-width:0}
+  .zja-alert-b b{display:block;font-size:12px;color:#b0564c;font-weight:800}
+  .zja-alert.ok .zja-alert-b b{color:#9a7a2f}
+  [data-theme="dark"] .zja-alert-b b{color:#e88a7e}
+  [data-theme="dark"] .zja-alert.ok .zja-alert-b b{color:#e2c069}
+  .zja-alert-b small{display:block;font-size:10.5px;color:var(--ink-soft);margin-top:3px;line-height:1.5}
+
+  .zja-vendor{margin-top:12px;padding:13px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line-soft)}
+  .zja-vd-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+  .zja-vd-hd b{font-size:12.5px;color:var(--ink);font-weight:800}
+  .zja-vd-hd em{font-size:10px;color:var(--ink-faint);font-style:normal}
+  .zja-vd-save{margin:8px 0 10px;padding:9px 11px;border-radius:11px;background:linear-gradient(105deg,rgba(226,192,105,.16),var(--g100));
+    border:1px solid rgba(226,192,105,.35);font-size:11px;line-height:1.6;color:var(--ink-soft)}
+  .zja-vd-save b{color:#9a7a2f;font-weight:800;font-size:13px}
+  [data-theme="dark"] .zja-vd-save b{color:#e2c069}
+  .zja-vd-list{display:flex;flex-direction:column;gap:10px}
+  .zja-vd-item{}
+  .zja-vd-name{font-size:11.5px;color:var(--ink);font-weight:800;margin-bottom:6px}
+  .zja-vd-row{display:flex;align-items:center;gap:7px;margin:4px 0;font-size:10.5px}
+  .zja-vd-who{width:66px;flex:none;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .zja-vd-bar{flex:1;height:6px;border-radius:4px;background:var(--g200);overflow:hidden}
+  .zja-vd-bar i{display:block;height:100%;border-radius:4px;background:var(--g500)}
+  .zja-vd-row.hi .zja-vd-bar i{background:#c8705f}
+  .zja-vd-row.lo .zja-vd-bar i{background:linear-gradient(90deg,var(--g500),var(--g400))}
+  .zja-vd-price{width:52px;flex:none;text-align:right;color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+  .zja-vd-row.hi .zja-vd-price{color:#b0564c}
+  .zja-vd-row.lo .zja-vd-price{color:var(--g700)}
+  .zja-vd-empty{text-align:center;font-size:11px;color:var(--ink-faint);padding:12px 0;line-height:1.6}
+
+  .zja-voice-in{border:1px solid var(--line);background:var(--card);color:var(--ink-soft);
+    width:38px;flex:none;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.18s}
+  .zja-voice-in svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .zja-voice-in.listening{background:#b0564c;color:#fff;border-color:#b0564c;animation:zjaRec 1.1s infinite}
+  @keyframes zjaRec{0%,100%{box-shadow:0 0 0 0 rgba(176,86,76,.4)}50%{box-shadow:0 0 0 6px rgba(176,86,76,0)}}
+
   @media (max-width:360px){.zja-kpi b{font-size:14px}.zja-brief-txt{font-size:13px}.zja-hero-num{font-size:27px}.zja-fc-gap{font-size:9px}.zja-health-txt{font-size:10px}.zja-rh-lb{font-size:6px}.zja-gd-name{font-size:11px}}
   @media (prefers-reduced-motion:reduce){.zja-fab-dot{animation:none}.zja-bar,.zja-ring-fg{transition:none}.zja-mask.open,.zja-sheet{animation:none}}
 </style>
@@ -26966,6 +27006,9 @@ window.onerror = function (msg, url, line) {
     </div>
 
     <div class="zja-view on" id="zjaViewBoard">
+
+    <!-- v7：主动异常哨兵 -->
+    <div id="zjaAlert"></div>
 
     <div class="zja-hero">
       <div class="zja-hero-main">
@@ -27078,10 +27121,13 @@ window.onerror = function (msg, url, line) {
           <button type="button" data-q="跟上周比呢">这周比上周好吗</button>
         </div>
         <div class="zja-chat-input">
+          <button class="zja-voice-in" id="zjaVoiceIn" type="button" title="按住说话">
+            <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>
+          </button>
           <input type="text" id="zjaChatInput" placeholder="问小竹一句话…" maxlength="60" autocomplete="off">
           <button type="button" id="zjaChatSend">问</button>
         </div>
-        <div class="zja-chat-tip">本地识别 · 不联网 · 问的是你自己的账</div>
+        <div class="zja-chat-tip">打字或按住麦克风说 · 本地识别 · 不联网</div>
       </div>
 
       <div class="zja-sec-hd"><b>备货推演</b><em>拖一拖，看多备少备差多少</em></div>
@@ -27099,6 +27145,14 @@ window.onerror = function (msg, url, line) {
 
       <div class="zja-sec-hd"><b>经营里程碑</b><em>一路攒下的成绩</em></div>
       <div class="zja-miles" id="zjaMiles"></div>
+
+      <div class="zja-sec-hd"><b>送货商比价</b><em>同一样货，谁家贵</em></div>
+      <div class="zja-vendor">
+        <div class="zja-vd-hd"><b>比一比进价</b><em>近 60 天</em></div>
+        <div id="zjaVendor">
+          <div class="zja-vd-empty">多存几张不同送货商的单，我就能帮你比出谁家贵。</div>
+        </div>
+      </div>
 
     </div><!-- /zjaViewAgent -->
 
@@ -27206,7 +27260,59 @@ window.onerror = function (msg, url, line) {
     }
     return out;
   }
+  // v7：解析送货单的送货商 + 货品单价（用于跨送货商比价）
+  function parseGoodsFull(n) {
+    var s = String(n.text || '');
+    if (s.indexOf('【送货清单存档】') === -1) return null;
+    var supplier = inLine(s, '送货商') || inLine(s, '客户') || '';
+    var date = inLine(s, '日期');
+    var items = [], lines = s.split('\n');
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i].trim();
+      if (ln.indexOf('|') === -1) continue;
+      var cells = ln.split('|');
+      if (cells.length < 4) continue;
+      var name = cells[0].trim();
+      var spec = cells[1].trim();
+      var price = numOf(cells[2]);
+      var qty = numOf(cells[3]);
+      var sub = cells.length > 4 ? numOf(cells[4]) : (price * qty);
+      if (!name || name.indexOf('货品名称') >= 0 || price <= 0) continue;
+      items.push({ name: name, spec: spec, price: r2(price), qty: qty, sub: r2(sub) });
+    }
+    if (!items.length) return null;
+    return { supplier: supplier, date: date || '', items: items };
+  }
   function numOf(x) { var m = String(x || '').match(/[0-9]+(?:\.[0-9]+)?/); return m ? parseFloat(m[0]) : 0; }
+  // v7：同送货商内部的进价异动（口径正确：不跨送货商比较）
+  function priceMoves() {
+    var notes = readNotes().filter(function (n) { return n && n.status !== 'trash'; });
+    var since = new Date(); since.setDate(since.getDate() - 60);
+    var sinceKey = dateKey(since), groups = {};
+    notes.forEach(function (n) {
+      var full = parseGoodsFull(n); if (!full) return;
+      if (full.date && full.date < sinceKey) return;
+      var who = full.supplier || '未署名';
+      full.items.forEach(function (it) {
+        var k = it.name + '|' + who;
+        if (!groups[k]) groups[k] = { name: it.name, who: who, list: [] };
+        groups[k].list.push({ price: it.price, date: full.date });
+      });
+    });
+    var moves = [];
+    Object.keys(groups).forEach(function (k) {
+      var g = groups[k];
+      if (g.list.length < 2) return;
+      g.list.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+      var last = g.list[g.list.length - 1], prev = g.list[g.list.length - 2];
+      if (prev.price > 0) {
+        var chg = r2((last.price - prev.price) / prev.price * 100);
+        if (Math.abs(chg) >= 0.5) moves.push({ name: g.name, who: g.who, chg: r2(chg), last: last.price, prev: prev.price });
+      }
+    });
+    moves.sort(function (a, b) { return Math.abs(b.chg) - Math.abs(a.chg); });
+    return moves;
+  }
   function goal() {
     try { return Math.max(0, Number(localStorage.getItem(GOAL_KEY)) || 0); } catch (e) { return 0; }
   }
@@ -27671,6 +27777,24 @@ window.onerror = function (msg, url, line) {
       if (!d0) return '先记几天账，我才能帮你算备货。下面那个推演器也能自己拖着玩。';
       return '近 6 天日均收银约 <b>' + money(d0) + '</b>。往常这个量最稳；下面「备货推演」拖一拖，就能看到备多备少的账。';
     }
+    if (has(['哪家', '谁家', '比价', '便宜', '换成', '哪便宜', '谁便宜'])) {
+      var rows = vendorCompare();
+      if (!rows.length) return '还没比对出来。多存几张不同送货商的单，我就能告诉你谁家贵。';
+      var r0 = rows[0];
+      // 点名某送货商（@来自多轮上下文）：针对性回答它家的价格
+      var at = t.indexOf('@');
+      if (at >= 0) {
+        var who = t.slice(at + 1).trim();
+        var pick = null;
+        for (var pi = 0; pi < r0.sups.length; pi++) if (r0.sups[pi].who === who) { pick = r0.sups[pi]; break; }
+        if (pick) {
+          var diff = r2(pick.price - r0.lo.price);
+          return v6esc(who) + ' 家的' + v6esc(r0.name) + '是 <b>' + money(pick.price) + '</b>' +
+            (diff > 0 ? '，比最便宜的 ' + v6esc(r0.lo.who) + ' 家每斤贵 ' + money(diff) + '。' : '，目前是最低价，划算。');
+        }
+      }
+      return v6esc(r0.name) + '：' + v6esc(r0.lo.who) + ' 家 <b>' + money(r0.lo.price) + '</b>、' + v6esc(r0.hi.who) + ' 家 <b>' + money(r0.hi.price) + '</b>，每斤差 ' + money(r0.gap) + '。都按低价拿，近60天能省 <b>' + money(r0.save) + '</b>。';
+    }
     if (has(['成本', '进货', '涨价', '涨了', '单价', '贵', '送货', '货'])) {
       if (s.goods && s.goods.length) {
         var up = s.goods.filter(function (o) { return o.hasChg && o.chg > 0; }).sort(function (a, b) { return b.chg - a.chg; });
@@ -27726,6 +27850,7 @@ window.onerror = function (msg, url, line) {
     return '这个我还没学会。可以问我：生意、净利、成本、接龙、忙时、周成长、目标、待办、备货。';
   }
 
+  var lastQuestion = '';
   function sendChat(text) {
     text = String(text || '').trim();
     if (!text) return;
@@ -27738,14 +27863,20 @@ window.onerror = function (msg, url, line) {
     }
     append('me', v6esc(text));
     var inp = $('zjaChatInput'); if (inp) inp.value = '';
+    var resolved = resolveQuestion(text);
     var s = snapshot(), fc = forecastOf(s);
-    setTimeout(function () { append('ai', answerOf(text, s, fc)); }, 240);
+    setTimeout(function () { append('ai', answerOf(resolved, s, fc)); }, 240);
+    lastQuestion = text;
   }
 
   function oneThingOf(s) {
     var list = [];
-    var up = (s.goods || []).filter(function (o) { return o.hasChg && o.chg > 0; }).sort(function (a, b) { return b.chg - a.chg; });
-    if (up.length) list.push({ score: 100, title: up[0].name + ' 进价涨了 ' + up[0].chg.toFixed(0) + '%', sub: '从 ¥' + up[0].prevPrice + ' 涨到 ¥' + up[0].lastPrice + '，问问送货商能不能压回去。', go: 'agent' });
+    // v7：同送货商进价异动（口径正确）
+    var moves = priceMoves().filter(function (o) { return o.chg > 0; });
+    if (moves.length) list.push({ score: 100, title: moves[0].who + ' 的' + moves[0].name + '涨了 ' + moves[0].chg.toFixed(0) + '%', sub: '从 ¥' + moves[0].prev + ' 涨到 ¥' + moves[0].last + '，问问能不能压回去。', go: 'agent' });
+    // v7：送货商比价省钱机会
+    var vrows = vendorCompare();
+    if (vrows.length && vrows[0].save > 0) list.push({ score: 92, title: '换家送货商，能省 ' + money(vrows[0].save), sub: vrows[0].name + '：' + vrows[0].lo.who + ' ¥' + vrows[0].lo.price + ' vs ' + vrows[0].hi.who + ' ¥' + vrows[0].hi.price + '，同一批货价差不小。', go: 'agent' });
     var hr = new Date().getHours();
     if (s.todayCashN === 0 && hr >= 9) list.push({ score: 88, title: '把今天的收银记一笔', sub: '收了钱随手记，一天下来账才清。', go: 'cash' });
     if (s.jielong > 0) list.push({ score: 80, title: '把 ' + s.jielong + ' 单接龙发车', sub: '早点发车，别误了取餐。', go: 'jielong' });
@@ -27833,18 +27964,153 @@ window.onerror = function (msg, url, line) {
     }).join('');
   }
 
+  // ===== v7：主动异常哨兵 =====
+  function alertsOf(s) {
+    var out = [];
+    var vals = s.days.filter(function (d) { return d.value > 0; });
+    // 1) 数据断档：最近两天都没收银
+    var recent2 = s.days.slice(-2);
+    var noneRecent = recent2.every(function (d) { return d.value <= 0; });
+    if (noneRecent) out.push({ ok: false, ic: '📭', t: '两天没落账了', sub: '收了钱随手记一笔，断档越久越补不齐。' });
+    // 2) 异常低：昨天比近6天均值低 45% 以上
+    if (vals.length >= 3) {
+      var hist = vals.filter(function (d) { return !d.isToday; });
+      if (hist.length >= 2) {
+        var avg = hist.reduce(function (a, b) { return a + b.value; }, 0) / hist.length;
+        var yest = s.days[s.days.length - 2];
+        if (avg > 0 && yest && yest.value > 0 && yest.value < avg * 0.55) {
+          out.push({ ok: false, ic: '📉', t: '昨天生意偏淡', sub: yest.label + ' 只收了 ' + money(yest.value) + '，平时大概 ' + money(r2(avg)) + '，看看是不是哪里掉链子。' });
+        }
+        // 3) 异常高：昨天比均值高 60%
+        if (avg > 0 && yest && yest.value > avg * 1.6) {
+          out.push({ ok: true, ic: '🎉', t: '昨天是个好日子', sub: yest.label + ' 收了 ' + money(yest.value) + '，是平时的 ' + (yest.value / avg).toFixed(1) + ' 倍，找找原因好复制。' });
+        }
+      }
+    }
+    // 4) 今天进货偏大：今日进货远超近30天日均
+    if (s.todayOut > 0 && s.goodsTotal > 0) {
+      var dayAvgOut = s.goodsTotal / 30;
+      if (dayAvgOut > 0 && s.todayOut > dayAvgOut * 2.5) {
+        out.push({ ok: false, ic: '📦', t: '今天进货有点猛', sub: '进了 ' + money(s.todayOut) + '，是平常的 ' + (s.todayOut / dayAvgOut).toFixed(1) + ' 倍，留意别压货。' });
+      }
+    }
+    // 5) 净利率异常低
+    if (s.todayIn > 0 && s.todayOut > 0 && s.todayNet / s.todayIn < 0.15) {
+      out.push({ ok: false, ic: '⚠️', t: '今天利润偏薄', sub: '净利率只有 ' + Math.round(s.todayNet / s.todayIn * 100) + '%，进货吃掉了大半。' });
+    }
+    if (!out.length) out.push({ ok: true, ic: '✅', t: '账目平稳，没什么反常', sub: '我会一直替你盯着，有异常第一时间告诉你。' });
+    return out.slice(0, 2);
+  }
+  function renderAlert(s) {
+    var box = $('zjaAlert'); if (!box) return;
+    var list = alertsOf(s);
+    box.innerHTML = list.map(function (a) {
+      return '<div class="zja-alert ' + (a.ok ? 'ok' : '') + '"><span class="zja-alert-ic">' + a.ic + '</span>' +
+        '<div class="zja-alert-b"><b>' + v6esc(a.t) + '</b><small>' + v6esc(a.sub) + '</small></div></div>';
+    }).join('');
+  }
+
+  // ===== v7：送货商比价（同货不同商）=====
+  function vendorCompare() {
+    var notes = readNotes().filter(function (n) { return n && n.status !== 'trash'; });
+    var since = new Date(); since.setDate(since.getDate() - 60);
+    var sinceKey = dateKey(since);
+    var gmap = {}; // name -> { supplier -> {prices:[], qty, sub} }
+    notes.forEach(function (n) {
+      var full = parseGoodsFull(n); if (!full) return;
+      if (full.date && full.date < sinceKey) return;
+      var who = full.supplier || '未署名';
+      full.items.forEach(function (it) {
+        if (!gmap[it.name]) gmap[it.name] = {};
+        if (!gmap[it.name][who]) gmap[it.name][who] = { prices: [], qty: 0, sub: 0 };
+        gmap[it.name][who].prices.push(it.price);
+        gmap[it.name][who].qty += it.qty;
+        gmap[it.name][who].sub += it.sub;
+      });
+    });
+    var rows = [];
+    Object.keys(gmap).forEach(function (name) {
+      var sups = Object.keys(gmap[name]).map(function (who) {
+        var o = gmap[name][who];
+        var avg = o.prices.reduce(function (a, b) { return a + b; }, 0) / o.prices.length;
+        return { who: who, price: r2(avg), qty: o.qty, sub: r2(o.sub) };
+      }).sort(function (a, b) { return a.price - b.price; });
+      if (sups.length < 2) return;
+      var lo = sups[0], hi = sups[sups.length - 1];
+      var gap = r2(hi.price - lo.price);
+      if (gap <= 0) return;
+      var totalQty = sups.reduce(function (a, o) { return a + o.qty; }, 0);
+      var save = r2(gap * totalQty); // 若全部按最低价拿，能省
+      rows.push({ name: name, sups: sups, lo: lo, hi: hi, gap: gap, save: save });
+    });
+    rows.sort(function (a, b) { return b.save - a.save; });
+    return rows;
+  }
+  function renderVendor() {
+    var box = $('zjaVendor'); if (!box) return;
+    var rows = vendorCompare();
+    if (!rows.length) {
+      box.innerHTML = '<div class="zja-vd-empty">多存几张不同送货商的单，我就能帮你比出谁家贵、能省多少。</div>';
+      return;
+    }
+    var totalSave = rows.reduce(function (a, r) { return a + r.save; }, 0);
+    var top = rows[0];
+    var head = '<div class="zja-vd-save">同样 ' + v6esc(top.name) + '，' + v6esc(top.hi.who) + ' 家比 ' + v6esc(top.lo.who) + ' 家每斤贵 <b>' + money(top.gap) + '</b>；若都按最低价拿，近 60 天大约能省 <b>' + money(r2(totalSave)) + '</b>。</div>';
+    var list = rows.slice(0, 4).map(function (r) {
+      var maxP = Math.max.apply(null, r.sups.map(function (o) { return o.price; })) || 1;
+      var bars = r.sups.map(function (o, i) {
+        var cls = i === 0 ? 'lo' : (i === r.sups.length - 1 ? 'hi' : '');
+        var w = Math.max(12, Math.round(o.price / maxP * 100));
+        return '<div class="zja-vd-row ' + cls + '"><span class="zja-vd-who">' + v6esc(o.who) + '</span>' +
+          '<div class="zja-vd-bar"><i style="width:' + w + '%"></i></div>' +
+          '<span class="zja-vd-price">¥' + o.price + '</span></div>';
+      }).join('');
+      return '<div class="zja-vd-item"><div class="zja-vd-name">' + v6esc(r.name) + ' <span style="font-size:9px;color:var(--ink-faint);font-weight:400">差 ' + money(r.gap) + '</span></div>' + bars + '</div>';
+    }).join('');
+    box.innerHTML = head + '<div class="zja-vd-list">' + list + '</div>';
+  }
+
+  // v7：多轮上下文——记住上一轮话题，接住"那净利润呢""换成王师傅呢"
+  var chatCtx = { goods: '', supplier: '' };
+  function resolveQuestion(q) {
+    var t = String(q || '').trim();
+    var rows = vendorCompare();
+    // 检测原问题里点名的送货商（如"换成王师傅呢"）
+    var namedWho = '';
+    for (var r = 0; r < rows.length && !namedWho; r++) {
+      for (var s = 0; s < rows[r].sups.length; s++) {
+        if (t.indexOf(rows[r].sups[s].who) >= 0) { namedWho = rows[r].sups[s].who; break; }
+      }
+    }
+    if (namedWho) chatCtx.supplier = namedWho;
+    // 指代型追问：那…呢 / 换成… / 他家 → 结合上一轮货品补全，并带上点名的送货商
+    if (/^(那|换成|他家|这家|他们家|另一家)/.test(t) && chatCtx.goods) {
+      var base = /贵|便宜|价|谁/.test(t) ? (chatCtx.goods + ' 哪家便宜') : (chatCtx.goods + ' ' + t);
+      return chatCtx.supplier ? (base + ' @' + chatCtx.supplier) : base;
+    }
+    // 记住货品名（成本/比价类问题里出现的）
+    if (/成本|进货|涨价|贵|单价|送货|哪家|谁家|便宜/.test(t)) {
+      var hit = false;
+      for (var i = 0; i < rows.length; i++) {
+        if (t.indexOf(rows[i].name) >= 0) { chatCtx.goods = rows[i].name; hit = true; break; }
+      }
+      if (!hit && rows.length) chatCtx.goods = rows[0].name;
+    }
+    return namedWho ? (t + ' @' + namedWho) : t;
+  }
+
   function setMode(mode) {
     var isAgent = mode === 'agent';
     var modes = document.querySelectorAll('.zja-mode');
     for (var i = 0; i < modes.length; i++) modes[i].classList.toggle('on', modes[i].getAttribute('data-mode') === mode);
     if ($('zjaViewBoard')) $('zjaViewBoard').classList.toggle('on', !isAgent);
     if ($('zjaViewAgent')) $('zjaViewAgent').classList.toggle('on', isAgent);
-    if (isAgent) { var s = snapshot(); renderOne(s); renderSim(s); renderMiles(); }
+    if (isAgent) { var s = snapshot(); renderOne(s); renderSim(s); renderMiles(); renderVendor(); }
   }
 
   function render() {
     var s = snapshot();
-    renderFab(s); renderHero(s);
+    renderAlert(s); renderFab(s); renderHero(s);
     var fc = renderForecast(s);
     var h = renderHealth(s, fc);
     renderInsights(s, fc, h);
@@ -27853,8 +28119,8 @@ window.onerror = function (msg, url, line) {
     var t = $('zjaTime');
     if (t) { var now = new Date(); t.textContent = (now.getMonth() + 1) + '月' + now.getDate() + '日 · 周' + ['日','一','二','三','四','五','六'][now.getDay()]; }
     renderActs(s); renderKpis(s); renderBars(s);
-    // v6：问小竹视图（每次打开都刷新，保证数据最新）
-    renderOne(s); renderSim(s); renderMiles();
+    // v6/v7：问小竹视图（每次打开都刷新，保证数据最新）
+    renderOne(s); renderSim(s); renderMiles(); renderVendor();
     return s;
   }
 
@@ -27878,8 +28144,30 @@ window.onerror = function (msg, url, line) {
   // v6：发送问题
   function doSend() { var inp = $('zjaChatInput'); if (inp && inp.value.trim()) sendChat(inp.value); }
   if ($('zjaChatInput')) $('zjaChatInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); doSend(); } });
-  var sendBtn = document.querySelector('.zja-chat-input button');
+  var sendBtn = $('zjaChatSend');
   if (sendBtn) sendBtn.addEventListener('click', doSend);
+  // v7：语音输入（浏览器原生 Web Speech API，不联网；不支持时优雅提示）
+  (function () {
+    var mic = $('zjaVoiceIn'); if (!mic) return;
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { mic.style.opacity = '.4'; mic.title = '当前浏览器不支持语音输入，请用打字'; return; }
+    var rec = null, listening = false;
+    mic.addEventListener('click', function () {
+      if (listening) return;
+      try {
+        rec = new SR(); rec.lang = 'zh-CN'; rec.interimResults = false; rec.maxAlternatives = 1;
+        listening = true; mic.classList.add('listening');
+        rec.onresult = function (e) {
+          var txt = e.results[0][0].transcript;
+          var inp = $('zjaChatInput'); if (inp) { inp.value = txt; }
+          if (txt.trim()) sendChat(txt);
+        };
+        rec.onerror = function () { toast('没听清，再试一次或打字'); };
+        rec.onend = function () { listening = false; mic.classList.remove('listening'); };
+        rec.start();
+      } catch (err) { listening = false; mic.classList.remove('listening'); toast('语音没启动，请检查麦克风权限'); }
+    });
+  })();
   // v6：推演滑块
   if ($('zjaSimRange')) $('zjaSimRange').addEventListener('input', function () {
     simFactor = (parseFloat(this.value) || 100) / 100;
@@ -28088,7 +28376,7 @@ window.onerror = function (msg, url, line) {
     });
   } catch (e) {}
 
-  window.ZJAdvisor = { render: render, snapshot: snapshot, forecast: forecastOf, health: healthOf, insights: insightsOf, suggestGoal: suggestGoal, diary: diaryText, parseGoods: parseGoods, answer: answerOf, oneThing: oneThingOf, simPoints: simPoints, milestones: milestonesOf, setMode: setMode, sendChat: sendChat, open: openSheet, close: closeSheet };
+  window.ZJAdvisor = { render: render, snapshot: snapshot, forecast: forecastOf, health: healthOf, insights: insightsOf, suggestGoal: suggestGoal, diary: diaryText, parseGoods: parseGoods, answer: answerOf, oneThing: oneThingOf, simPoints: simPoints, milestones: milestonesOf, setMode: setMode, sendChat: sendChat, alerts: alertsOf, vendorCompare: vendorCompare, parseGoodsFull: parseGoodsFull, resolve: resolveQuestion, open: openSheet, close: closeSheet };
 })();
 </script>
 
