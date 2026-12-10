@@ -26610,7 +26610,7 @@ window.onerror = function (msg, url, line) {
 
 </script>
 <style id="zja-advisor-style">
-  /* ===== 今日参谋台：主动式 Ambient Dashboard（自包含 · 零侵入） ===== */
+  /* ===== 今日参谋台 v2：从看到数据 → 给决策 → 能执行 ===== */
   .zja-fab{
     position:fixed;right:12px;bottom:calc(104px + env(safe-area-inset-bottom));z-index:70;
     display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 14px 8px 11px;
@@ -26630,24 +26630,18 @@ window.onerror = function (msg, url, line) {
     background:#e2c069;box-shadow:0 0 0 0 rgba(226,192,105,.6);animation:zjaDot 2.4s ease-out infinite}
   .zja-fab-dot[hidden]{display:none}
   @keyframes zjaDot{0%{box-shadow:0 0 0 0 rgba(226,192,105,.55)}70%{box-shadow:0 0 0 7px rgba(226,192,105,0)}100%{box-shadow:0 0 0 0 rgba(226,192,105,0)}}
-  /* 其他弹窗/页面打开时，参谋胶囊自动让位 */
-  body:has(.modal-mask.open) .zja-fab,
-  body:has(.shop-mask.open) .zja-fab,
-  body:has(.drawer.open) .zja-fab,
-  body:has(.notes-page.open) .zja-fab,
-  body:has(.jl-ov.open) .zja-fab,
-  body:has(.lottery-lab.open) .zja-fab,
-  body:has(.arc-lab.open) .zja-fab,
-  body:has(.daily-mask.open) .zja-fab,
-  body:has(.zen-mask.open) .zja-fab,
-  body:has(#focusMask.open) .zja-fab,
+  body:has(.modal-mask.open) .zja-fab,body:has(.shop-mask.open) .zja-fab,
+  body:has(.drawer.open) .zja-fab,body:has(.notes-page.open) .zja-fab,
+  body:has(.jl-ov.open) .zja-fab,body:has(.lottery-lab.open) .zja-fab,
+  body:has(.arc-lab.open) .zja-fab,body:has(.daily-mask.open) .zja-fab,
+  body:has(.zen-mask.open) .zja-fab,body:has(#focusMask.open) .zja-fab,
   body.np-locked .zja-fab,body.jl-locked .zja-fab{display:none!important}
 
   .zja-mask{position:fixed;inset:0;z-index:1350;display:none;align-items:flex-end;justify-content:center;
     background:var(--mask-bg);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
   .zja-mask.open{display:flex;animation:zjaFade .22s ease}
   @keyframes zjaFade{from{opacity:0}to{opacity:1}}
-  .zja-sheet{width:100%;max-width:640px;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;
+  .zja-sheet{width:100%;max-width:640px;max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;
     -webkit-overflow-scrolling:touch;border-radius:26px 26px 0 0;padding:8px 18px calc(26px + env(safe-area-inset-bottom));
     background:linear-gradient(165deg,var(--card-hover,#fff),var(--g100));
     box-shadow:0 -20px 60px -20px rgba(0,0,0,.34);animation:zjaUp .3s cubic-bezier(.2,.8,.2,1)}
@@ -26663,12 +26657,42 @@ window.onerror = function (msg, url, line) {
   .zja-close{border:0;background:var(--g100);color:var(--ink-soft);width:32px;height:32px;border-radius:50%;
     font-size:19px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
   .zja-close:hover{background:var(--g200)}
-  .zja-brief{padding:15px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line-soft);box-shadow:var(--shadow-1)}
-  .zja-brief-txt{font-size:14.5px;line-height:1.7;color:var(--ink);letter-spacing:.01em}
+
+  /* 1) hero：今日收银 + 环比 + 目标环 */
+  .zja-hero{display:flex;align-items:center;gap:14px;padding:15px 16px;border-radius:18px;
+    background:var(--card);border:1px solid var(--line-soft);box-shadow:var(--shadow-1)}
+  .zja-hero-main{flex:1;min-width:0}
+  .zja-hero-label{font-size:10.5px;color:var(--ink-faint);letter-spacing:.1em}
+  .zja-hero-num{font-size:31px;font-weight:800;color:var(--g900);letter-spacing:-1px;line-height:1.15;margin:3px 0 6px;font-variant-numeric:tabular-nums}
+  [data-theme="dark"] .zja-hero-num{color:var(--g300)}
+  .zja-delta{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px}
+  .zja-delta.up{color:var(--g700);background:var(--g100)}
+  .zja-delta.down{color:var(--danger);background:var(--danger-bg)}
+  .zja-delta.flat{color:var(--ink-faint);background:var(--g100)}
+  .zja-ring-wrap{position:relative;width:74px;height:74px;flex:none;cursor:pointer}
+  .zja-ring-wrap svg{width:74px;height:74px;transform:rotate(-90deg)}
+  .zja-ring-bg{fill:none;stroke:var(--line);stroke-width:7}
+  .zja-ring-fg{fill:none;stroke:var(--g600);stroke-width:7;stroke-linecap:round;
+    stroke-dasharray:0 176;transition:stroke-dasharray .6s cubic-bezier(.2,.8,.2,1)}
+  .zja-ring-fg.over{stroke:var(--gold)}
+  .zja-ring-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .zja-ring-txt b{font-size:14px;color:var(--g800);font-weight:800;line-height:1}
+  [data-theme="dark"] .zja-ring-txt b{color:var(--g300)}
+  .zja-ring-txt small{font-size:8.5px;color:var(--ink-faint);margin-top:3px}
+  .zja-goal-edit{display:none;gap:7px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+  .zja-goal-edit.on{display:flex}
+  .zja-goal-edit input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:7px 11px;
+    font-size:14px;background:var(--card);color:var(--ink)}
+  .zja-goal-edit button{border:0;background:var(--g600);color:#fff;font-size:12px;font-weight:700;
+    padding:8px 14px;border-radius:10px;cursor:pointer}
+
+  /* 2) 简报 */
+  .zja-brief{padding:13px 15px;border-radius:15px;background:var(--card);border:1px solid var(--line-soft);margin-top:12px}
+  .zja-brief-txt{font-size:14px;line-height:1.7;color:var(--ink)}
   .zja-brief-txt b{color:var(--g800);font-weight:800}
   [data-theme="dark"] .zja-brief-txt b{color:var(--g400)}
-  .zja-ai-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;
-    padding-top:11px;border-top:1px dashed var(--line)}
+  .zja-ai-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;
+    padding-top:10px;border-top:1px dashed var(--line)}
   .zja-ai-note{font-size:10.5px;color:var(--ink-faint);line-height:1.45;flex:1;min-width:0}
   .zja-ai-btn{flex:none;border:1px solid var(--g400);background:var(--g100);color:var(--g800);
     font-size:11.5px;font-weight:700;padding:7px 12px;border-radius:20px;cursor:pointer;
@@ -26676,12 +26700,34 @@ window.onerror = function (msg, url, line) {
   .zja-ai-btn:hover{background:var(--g200)}
   .zja-ai-btn:disabled{opacity:.55;cursor:default}
   .zja-ai-btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.7}
-  .zja-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-  .zja-kpi{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;
-    padding:13px 4px 11px;text-align:center}
-  .zja-kpi b{display:block;font-size:17px;font-weight:800;color:var(--g900);line-height:1.15;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+
+  /* 3) 今日行动清单（可执行） */
+  .zja-sec-hd{display:flex;align-items:center;justify-content:space-between;margin:16px 2px 9px}
+  .zja-sec-hd b{font-size:12.5px;color:var(--ink);font-weight:800}
+  .zja-sec-hd em{font-size:10px;color:var(--ink-faint);font-style:normal}
+  .zja-acts{display:flex;flex-direction:column;gap:8px}
+  .zja-act{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:14px;
+    background:var(--card);border:1px solid var(--line-soft)}
+  .zja-act-ic{width:34px;height:34px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;
+    font-size:17px;background:var(--g100)}
+  .zja-act-ic.warn{background:var(--gold-bg)}
+  .zja-act-t{flex:1;min-width:0}
+  .zja-act-t b{display:block;font-size:12.5px;color:var(--ink);font-weight:700}
+  .zja-act-t small{display:block;font-size:10px;color:var(--ink-faint);margin-top:2px}
+  .zja-act-go{border:1px solid var(--g400);color:var(--g800);background:var(--g100);
+    font-size:11px;font-weight:700;padding:6px 12px;border-radius:18px;cursor:pointer;white-space:nowrap}
+  .zja-act-go:hover{background:var(--g200)}
+  .zja-allgood{text-align:center;padding:16px;color:var(--g700);font-size:12px;font-weight:700;
+    background:var(--g100);border-radius:14px}
+
+  /* 4) KPI 四宫格 */
+  .zja-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+  .zja-kpi{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:12px 4px 10px;text-align:center}
+  .zja-kpi b{display:block;font-size:16px;font-weight:800;color:var(--g900);line-height:1.15;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
   [data-theme="dark"] .zja-kpi b{color:var(--g300)}
   .zja-kpi small{display:block;font-size:10px;color:var(--ink-faint);margin-top:5px}
+
+  /* 5) 7日脉搏 + 收款方式分布 */
   .zja-pulse{margin-top:12px;padding:13px 15px 12px;border-radius:16px;background:var(--g100);border:1px solid var(--line-soft)}
   .zja-pulse-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
   .zja-pulse-hd span{font-size:11.5px;color:var(--ink-soft);font-weight:700}
@@ -26695,9 +26741,14 @@ window.onerror = function (msg, url, line) {
   .zja-bar-lb{font-size:9.5px;color:var(--ink-faint)}
   .zja-bar-col.zja-today .zja-bar-lb{color:var(--gold);font-weight:700}
   .zja-empty-tip{width:100%;text-align:center;font-size:11.5px;color:var(--ink-faint);padding:16px 0}
+  .zja-methods{display:flex;height:8px;border-radius:6px;overflow:hidden;margin-top:12px;background:var(--g200)}
+  .zja-method-seg{height:100%;transition:width .5s ease}
+  .zja-method-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+  .zja-method-legend span{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:var(--ink-soft)}
+  .zja-method-legend i{width:8px;height:8px;border-radius:2px;display:inline-block}
   .zja-foot{text-align:center;font-size:9.5px;color:var(--ink-faint);margin-top:14px;letter-spacing:.06em}
-  @media (max-width:360px){.zja-kpi b{font-size:15px}.zja-brief-txt{font-size:13.5px}}
-  @media (prefers-reduced-motion:reduce){.zja-fab-dot{animation:none}.zja-bar{transition:none}.zja-mask.open,.zja-sheet{animation:none}}
+  @media (max-width:360px){.zja-kpi b{font-size:14px}.zja-brief-txt{font-size:13px}.zja-hero-num{font-size:27px}}
+  @media (prefers-reduced-motion:reduce){.zja-fab-dot{animation:none}.zja-bar,.zja-ring-fg{transition:none}.zja-mask.open,.zja-sheet{animation:none}}
 </style>
 
 <button class="zja-fab" id="zjaFab" type="button" aria-label="打开今日参谋台">
@@ -26716,6 +26767,24 @@ window.onerror = function (msg, url, line) {
       </div>
       <button class="zja-close" id="zjaClose" type="button" aria-label="关闭">×</button>
     </div>
+
+    <div class="zja-hero">
+      <div class="zja-hero-main">
+        <div class="zja-hero-label">今日收银</div>
+        <div class="zja-hero-num" id="zjaHeroNum">¥0</div>
+        <span class="zja-delta flat" id="zjaDelta">还没有数据</span>
+      </div>
+      <div class="zja-ring-wrap" id="zjaRingWrap" title="点这里设今日目标">
+        <svg viewBox="0 0 74 74"><circle class="zja-ring-bg" cx="37" cy="37" r="28"/><circle class="zja-ring-fg" id="zjaRingFg" cx="37" cy="37" r="28"/></svg>
+        <div class="zja-ring-txt"><b id="zjaRingPct">—</b><small id="zjaRingSub">设目标</small></div>
+      </div>
+    </div>
+    <div class="zja-goal-edit" id="zjaGoalEdit">
+      <input type="number" id="zjaGoalInput" inputmode="decimal" placeholder="今日目标，如 800" min="0" step="1">
+      <button type="button" id="zjaGoalSave">保存</button>
+      <button type="button" id="zjaGoalClear" style="background:var(--g200);color:var(--ink-soft)">清除</button>
+    </div>
+
     <div class="zja-brief">
       <div class="zja-brief-txt" id="zjaBrief">今日参谋正在整理…</div>
       <div class="zja-ai-row">
@@ -26726,10 +26795,17 @@ window.onerror = function (msg, url, line) {
         </button>
       </div>
     </div>
+
+    <div class="zja-sec-hd"><b>现在就做</b><em>点了直接去办</em></div>
+    <div class="zja-acts" id="zjaActs"></div>
+
     <div class="zja-kpis" id="zjaKpis"></div>
+
     <div class="zja-pulse">
       <div class="zja-pulse-hd"><span>近 7 日收银脉搏</span><em id="zjaWeekSum"></em></div>
       <div class="zja-bars" id="zjaBars"></div>
+      <div class="zja-methods" id="zjaMethods" hidden></div>
+      <div class="zja-method-legend" id="zjaMethodLegend"></div>
     </div>
     <div class="zja-foot">数据只读本机 · 不上传 · 让 AI 点评才会联网</div>
   </div>
@@ -26740,6 +26816,7 @@ window.onerror = function (msg, url, line) {
   'use strict';
   var NOTES_KEY = 'bamboo.v11.notes';
   var CFG_KEY = 'bamboo.v11.config';
+  var GOAL_KEY = 'bamboo.v11.advisor.goal';
   var $ = function (id) { return document.getElementById(id); };
   if (!$('zjaFab')) return;
 
@@ -26776,16 +26853,17 @@ window.onerror = function (msg, url, line) {
     var detail = inLine(s, '明细');
     var amount = 0, am = s.match(/金额[：:]\s*(-?[0-9.]+)/);
     if (am) amount = parseFloat(am[1]) || 0;
+    var parts = [];
     if (detail) {
-      var sum = 0, found = 0;
       detail.split(/[;；]/).forEach(function (seg) {
         var mm = seg.trim().match(/^(.+?)[=＝]\s*(-?[0-9.]+)$/);
-        if (mm) { sum += r2(parseFloat(mm[2]) || 0); found++; }
+        if (mm) parts.push({ method: mm[1].trim() || '其他', amount: r2(parseFloat(mm[2]) || 0) });
       });
-      if (found) amount = r2(sum);
     }
+    if (parts.length) amount = r2(parts.reduce(function (a, p) { return a + p.amount; }, 0));
+    else if (am) amount = r2(amount);
     if (!date) return null;
-    return { date: date, amount: r2(amount), createdAt: n.createdAt };
+    return { date: date, amount: r2(amount), parts: parts, method: inLine(s, '方式') || '其他' };
   }
   function parseBill(n) {
     var s = String(n.text || '');
@@ -26795,11 +26873,16 @@ window.onerror = function (msg, url, line) {
     if (!date) return null;
     return { date: date, total: r2(tm ? (parseFloat(tm[1]) || 0) : 0) };
   }
+  function goal() {
+    try { return Math.max(0, Number(localStorage.getItem(GOAL_KEY)) || 0); } catch (e) { return 0; }
+  }
 
   function snapshot() {
     var notes = readNotes().filter(function (n) { return n && n.status !== 'trash'; });
     var today = dateKey(new Date());
-    var cash = [], bills = [], jielong = 0, todo = 0, todayNotes = 0;
+    var yd = new Date(); yd.setDate(yd.getDate() - 1);
+    var yesterday = dateKey(yd);
+    var cash = [], bills = [], jielong = 0, todo = 0;
     for (var i = 0; i < notes.length; i++) {
       var n = notes[i];
       var c = parseCash(n);
@@ -26808,10 +26891,20 @@ window.onerror = function (msg, url, line) {
       if (b) { bills.push(b); continue; }
       if (hasTag(n, '接龙')) jielong++;
       if (n.status === 'active' && (n.remindAt || hasTag(n, '待定') || hasTag(n, '彩票'))) todo++;
-      if (n.createdAt && dateKey(new Date(n.createdAt)) === today) todayNotes++;
     }
-    var todayIn = 0, todayOut = 0, todayCashN = 0;
-    cash.forEach(function (c) { if (c.date === today) { todayIn += c.amount; todayCashN++; } });
+    var todayIn = 0, yestIn = 0, todayCashN = 0, methodSum = {};
+    cash.forEach(function (c) {
+      if (c.date === today) {
+        todayIn += c.amount; todayCashN++;
+        if (c.parts && c.parts.length) {
+          c.parts.forEach(function (p) { methodSum[p.method] = r2((methodSum[p.method] || 0) + p.amount); });
+        } else if (c.amount) {
+          methodSum[c.method || '其他'] = r2((methodSum[c.method || '其他'] || 0) + c.amount);
+        }
+      }
+      if (c.date === yesterday) yestIn += c.amount;
+    });
+    var todayOut = 0;
     bills.forEach(function (b) { if (b.date === today) todayOut += b.total; });
     var days = [], dayMap = {};
     for (var d = 6; d >= 0; d--) {
@@ -26821,9 +26914,12 @@ window.onerror = function (msg, url, line) {
     }
     cash.forEach(function (c) { if (dayMap[c.date] !== undefined) dayMap[c.date] += c.amount; });
     days.forEach(function (x) { x.value = r2(dayMap[x.key]); });
+    var methodArr = Object.keys(methodSum).map(function (k) { return { name: k, amount: r2(methodSum[k]) }; })
+      .sort(function (a, b) { return b.amount - a.amount; });
     return {
-      today: today, todayIn: r2(todayIn), todayOut: r2(todayOut), todayNet: r2(todayIn - todayOut),
-      todayCashN: todayCashN, jielong: jielong, todo: todo, todayNotes: todayNotes, days: days
+      today: today, todayIn: r2(todayIn), yesterdayIn: r2(yestIn), todayOut: r2(todayOut),
+      todayNet: r2(todayIn - todayOut), todayCashN: todayCashN, jielong: jielong, todo: todo,
+      days: days, methodArr: methodArr
     };
   }
 
@@ -26853,11 +26949,47 @@ window.onerror = function (msg, url, line) {
     if (!tail.length) tail.push('眼下没有待办，安心做生意');
     return g + '，' + parts.join('，') + '。' + tail.join('，') + '。';
   }
-
-  function renderFab(s) {
-    var txt = $('zjaFabTxt'), dot = $('zjaFabDot');
-    if (txt) txt.textContent = s.todayCashN > 0 ? money(s.todayIn) : '参谋';
-    if (dot) dot.hidden = !(s.todayCashN > 0 || s.todo > 0);
+  function renderHero(s) {
+    var num = $('zjaHeroNum'); if (num) num.textContent = s.todayCashN ? money(s.todayIn) : '¥0';
+    var d = $('zjaDelta');
+    if (d) {
+      if (s.todayCashN > 0 && s.yesterdayIn > 0) {
+        var diff = r2(s.todayIn - s.yesterdayIn);
+        var pct = Math.round(Math.abs(diff) / s.yesterdayIn * 100);
+        if (diff > 0) { d.className = 'zja-delta up'; d.textContent = '↑ 比昨天多 ' + money(diff) + '（' + pct + '%）'; }
+        else if (diff < 0) { d.className = 'zja-delta down'; d.textContent = '↓ 比昨天少 ' + money(-diff) + '（' + pct + '%）'; }
+        else { d.className = 'zja-delta flat'; d.textContent = '和昨天持平'; }
+      } else if (s.todayCashN > 0) { d.className = 'zja-delta flat'; d.textContent = '昨天没有可比的记录'; }
+      else { d.className = 'zja-delta flat'; d.textContent = '今天还没记收银'; }
+    }
+    var g = goal(), ring = $('zjaRingFg'), pctEl = $('zjaRingPct'), subEl = $('zjaRingSub');
+    if (g > 0) {
+      var p = Math.min(s.todayIn / g, 1.5);
+      if (ring) { ring.style.strokeDasharray = (Math.min(p, 1) * 176).toFixed(1) + ' 176'; ring.classList.toggle('over', p >= 1); }
+      if (pctEl) pctEl.textContent = Math.round(s.todayIn / g * 100) + '%';
+      if (subEl) subEl.textContent = '/ ' + money(g);
+    } else {
+      if (ring) { ring.style.strokeDasharray = '0 176'; ring.classList.remove('over'); }
+      if (pctEl) pctEl.textContent = '—';
+      if (subEl) subEl.textContent = '设目标';
+    }
+  }
+  function renderActs(s) {
+    var box = $('zjaActs'); if (!box) return;
+    var acts = [];
+    if (!s.todayCashN) acts.push({ ic: '💰', warn: 1, t: '今天还没收银', sub: '收了钱随手记，账才清爽', go: '去收银', act: 'cash' });
+    if (s.jielong > 0) acts.push({ ic: '📋', warn: 0, t: '接龙存了 ' + s.jielong + ' 单', sub: '拆单、发车别耽误取餐', go: '去发车', act: 'jielong' });
+    if (s.todo > 0) acts.push({ ic: '✅', warn: 0, t: '还有 ' + s.todo + ' 件待办', sub: '看清今天要照顾的事', go: '看待办', act: 'todo' });
+    if (s.todayCashN && s.todayOut > s.todayIn) acts.push({ ic: '⚠️', warn: 1, t: '今天进货比收银多', sub: '净额是负的，留意一下', go: '看账本', act: 'shop' });
+    if (!acts.length) {
+      box.innerHTML = '<div class="zja-allgood">✓ 今天的账、单、事都安排妥了，安心做生意</div>';
+      return;
+    }
+    box.innerHTML = acts.map(function (a) {
+      return '<div class="zja-act"><span class="zja-act-ic' + (a.warn ? ' warn' : '') + '">' + a.ic + '</span>' +
+        '<span class="zja-act-t"><b>' + a.t + '</b><small>' + a.sub + '</small></span>' +
+        '<button type="button" class="zja-act-go" data-go="' + a.act + '">' + a.go + ' ›</button></div>';
+    }).join('');
   }
   function renderKpis(s) {
     var box = $('zjaKpis'); if (!box) return;
@@ -26886,23 +27018,41 @@ window.onerror = function (msg, url, line) {
       }).join('');
     }
     var weekSum = s.days.reduce(function (a, d) { return a + d.value; }, 0);
-    var sumEl = $('zjaWeekSum');
-    if (sumEl) sumEl.textContent = weekSum > 0 ? '7 天共 ' + money(weekSum) : '';
+    var sumEl = $('zjaWeekSum'); if (sumEl) sumEl.textContent = weekSum > 0 ? '7 天共 ' + money(weekSum) : '';
+
+    // 收款方式分布（今日）
+    var wrap = $('zjaMethods'), legend = $('zjaMethodLegend');
+    var arr = s.methodArr.filter(function (m) { return m.amount > 0; });
+    var total = arr.reduce(function (a, m) { return a + m.amount; }, 0);
+    if (total > 0 && wrap && legend) {
+      wrap.hidden = false;
+      var colors = ['#5f8f57', '#a8873d', '#6a8fa8', '#9a7fb0', '#8a9a6b'];
+      wrap.innerHTML = arr.map(function (m, i) {
+        return '<div class="zja-method-seg" style="width:' + (m.amount / total * 100).toFixed(1) + '%;background:' + colors[i % colors.length] + '"></div>';
+      }).join('');
+      legend.innerHTML = arr.map(function (m, i) {
+        return '<span><i style="background:' + colors[i % colors.length] + '"></i>' + m.name + ' ' + Math.round(m.amount / total * 100) + '%</span>';
+      }).join('');
+    } else {
+      if (wrap) { wrap.hidden = true; wrap.innerHTML = ''; }
+      if (legend) legend.innerHTML = '';
+    }
+  }
+  function renderFab(s) {
+    var txt = $('zjaFabTxt'), dot = $('zjaFabDot');
+    if (txt) txt.textContent = s.todayCashN > 0 ? money(s.todayIn) : '参谋';
+    if (dot) dot.hidden = !(s.todayCashN > 0 || s.todo > 0 || s.jielong > 0);
   }
   function render() {
     var s = snapshot();
-    renderFab(s);
+    renderFab(s); renderHero(s);
     var brief = $('zjaBrief'); if (brief) brief.innerHTML = briefText(s);
     var t = $('zjaTime');
-    if (t) {
-      var now = new Date();
-      t.textContent = (now.getMonth() + 1) + '月' + now.getDate() + '日 · 周' + ['日','一','二','三','四','五','六'][now.getDay()];
-    }
-    renderKpis(s); renderBars(s);
+    if (t) { var now = new Date(); t.textContent = (now.getMonth() + 1) + '月' + now.getDate() + '日 · 周' + ['日','一','二','三','四','五','六'][now.getDay()]; }
+    renderActs(s); renderKpis(s); renderBars(s);
     return s;
   }
 
-  // 抽屉开关
   function openSheet() { render(); if ($('zjaMask')) $('zjaMask').classList.add('open'); }
   function closeSheet() { if ($('zjaMask')) $('zjaMask').classList.remove('open'); }
   if ($('zjaFab')) $('zjaFab').addEventListener('click', openSheet);
@@ -26910,7 +27060,44 @@ window.onerror = function (msg, url, line) {
   if ($('zjaMask')) $('zjaMask').addEventListener('click', function (e) { if (e.target === $('zjaMask')) closeSheet(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
 
-  // AI 深度点评：复用设置里的 DeepSeek 配置，只读数据
+  // 行动按钮：先关抽屉，再触发原有入口（零侵入复用既有功能）
+  function go(act) {
+    closeSheet();
+    setTimeout(function () {
+      var target = null;
+      if (act === 'cash') target = $('cashBtn');
+      else if (act === 'jielong') target = $('jlBtn');
+      else if (act === 'shop') target = document.querySelector('#homeNav [data-view="shop"]');
+      else if (act === 'todo') target = document.querySelector('#homeNav [data-view="active"]');
+      if (target) { try { target.click(); } catch (e) {} }
+    }, 260);
+  }
+  if ($('zjaActs')) $('zjaActs').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-go]');
+    if (b) go(b.getAttribute('data-go'));
+  });
+
+  // 目标设置
+  if ($('zjaRingWrap')) $('zjaRingWrap').addEventListener('click', function () {
+    var ed = $('zjaGoalEdit'); if (!ed) return;
+    ed.classList.add('on');
+    var g = goal(); if ($('zjaGoalInput')) $('zjaGoalInput').value = g > 0 ? String(g) : '';
+    if ($('zjaGoalInput')) $('zjaGoalInput').focus();
+  });
+  if ($('zjaGoalSave')) $('zjaGoalSave').addEventListener('click', function () {
+    var v = parseFloat(($('zjaGoalInput') && $('zjaGoalInput').value) || '0');
+    try { if (isFinite(v) && v > 0) localStorage.setItem(GOAL_KEY, String(r2(v))); } catch (e) {}
+    if ($('zjaGoalEdit')) $('zjaGoalEdit').classList.remove('on');
+    render();
+  });
+  if ($('zjaGoalClear')) {
+    $('zjaGoalClear').addEventListener('click', function () {
+      try { localStorage.removeItem(GOAL_KEY); } catch (e) {}
+      if ($('zjaGoalEdit')) $('zjaGoalEdit').classList.remove('on');
+      render();
+    });
+  }
+
   var aiBusy = false;
   function aiComment() {
     if (aiBusy) return;
@@ -26954,7 +27141,6 @@ window.onerror = function (msg, url, line) {
   }
   if ($('zjaAiBtn')) $('zjaAiBtn').addEventListener('click', aiComment);
 
-  // 首屏 + 数据变化时自动刷新胶囊数字（监听计数节点，零侵入）
   render();
   setTimeout(render, 600);
   setTimeout(render, 2000);
@@ -26962,8 +27148,7 @@ window.onerror = function (msg, url, line) {
   try {
     var mo = new MutationObserver(function () { render(); });
     ['neNote', 'neActive', 'neDone', 'neShop', 'neJielong'].forEach(function (id) {
-      var el = $(id);
-      if (el) mo.observe(el, { childList: true, characterData: true, subtree: true });
+      var el = $(id); if (el) mo.observe(el, { childList: true, characterData: true, subtree: true });
     });
   } catch (e) {}
 
