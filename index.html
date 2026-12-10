@@ -1829,47 +1829,87 @@
   .jl-one>*:nth-child(4){animation-delay:.14s}
   .jl-one>*:nth-child(5){animation-delay:.18s}
   .jl-one>*:nth-child(6){animation-delay:.22s}
-  /* 顶部总览 */
-  .jl-onehero{border-radius:18px;padding:20px 18px 18px;color:#fff;
-    background:linear-gradient(135deg,#1f5fd6 0%,#3b82f6 55%,#5b9bf6 100%);
-    box-shadow:0 10px 26px -10px rgba(31,95,214,.6);position:relative;overflow:hidden;}
-  .jl-onehero:after{content:"";position:absolute;right:-30px;top:-40px;width:150px;height:150px;
-    border-radius:50%;background:rgba(255,255,255,.09);}
-  .jl-onehero-hi{font-size:12px;opacity:.9;letter-spacing:.03em;}
-  .jl-onehero-num{font-size:27px;font-weight:800;letter-spacing:-.5px;margin:6px 0 16px;}
-  .jl-onehero-kpis{display:flex;gap:8px;position:relative;z-index:1;}
-  .jl-onehero-kpi{flex:1;text-align:center;background:rgba(255,255,255,.16);
-    border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:9px 2px 8px;backdrop-filter:blur(4px);}
-  .jl-onehero-kpi b{display:block;font-size:19px;line-height:1.15;font-weight:800;}
-  .jl-onehero-kpi span{font-size:11px;opacity:.85;}
-  /* AI 一句话状态 */
-  .jl-aibrief{display:flex;align-items:center;gap:10px;border-radius:13px;padding:12px 13px;
+  /* 一行话状态：没事就不占地方 */
+  .jl-st{display:flex;align-items:center;gap:9px;border-radius:13px;padding:10px 12px;
     background:#eaf6ee;border:1px solid #bfe3cb;color:#1a7f37;transition:all .3s;}
-  .jl-aibrief.busy{background:#fff7e8;border-color:#f0d9a8;color:#9a6700;}
-  .jl-aibrief.off{background:#fff2f1;border-color:#f3c9c4;color:#b4402f;}
-  .jl-aibrief-ic{width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;
-    background:currentColor;color:#fff;font-size:14px;font-weight:700;}
-  .jl-aibrief-ic:after{content:"";}
-  .jl-aibrief.busy .jl-aibrief-ic{animation:jlSpin 1.1s linear infinite;}
+  .jl-st.busy{background:#fff7e8;border-color:#f0d9a8;color:#9a6700;}
+  .jl-st.off{background:#fff2f1;border-color:#f3c9c4;color:#b4402f;}
+  .jl-st-ic{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;
+    background:#1a7f37;color:#fff;font-size:12px;font-weight:700;font-style:normal;}
+  .jl-st.busy .jl-st-ic{background:#9a6700;animation:jlSpin 1.1s linear infinite;}
+  .jl-st.off .jl-st-ic{background:#b4402f;}
   @keyframes jlSpin{to{transform:rotate(360deg)}}
-  .jl-aibrief-tx{flex:1;min-width:0;display:flex;flex-direction:column;}
-  .jl-aibrief-tx b{font-size:13.5px;font-weight:700;}
-  .jl-aibrief-tx em{font-size:11px;font-style:normal;opacity:.8;margin-top:1px;}
-  .jl-aibrief>button{flex:none;border:1px solid currentColor;background:transparent;color:inherit;
-    border-radius:8px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;
-    transition:background .2s,color .2s;}
-  .jl-aibrief>button:active{transform:scale(.95);}
-  /* 区块卡 */
-  .jl-oneblk{border-radius:15px;background:var(--jl-panel,#fff);border:1px solid var(--jl-line,#e6e9ee);
-    padding:14px 14px 15px;box-shadow:0 3px 14px -8px rgba(20,30,50,.2);}
-  .jl-oneblk-h{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
-  .jl-oneblk-n{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;
-    background:var(--jl-acc,#c9722f);color:#fff;font-size:13px;font-weight:800;}
-  .jl-oneblk-n.pencil{background:#8250df;}
-  .jl-oneblk-n.warn{background:#bf4d3a;}
-  .jl-oneblk-t{flex:1;min-width:0;display:flex;flex-direction:column;}
-  .jl-oneblk-t b{font-size:14px;font-weight:750;color:var(--jl-ink,#1f2328);}
-  .jl-oneblk-t em{font-size:11px;font-style:normal;color:var(--jl-soft,#8b949e);margin-top:1px;}
+  .jl-st>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
+  .jl-st>span b{font-size:13px;font-weight:750;line-height:1.3;}
+  .jl-st>span em{font-size:11px;font-style:normal;opacity:.78;line-height:1.35;}
+  .jl-st-main,.jl-st-sub{flex:none;border-radius:9px;padding:7px 11px;font-size:12px;font-weight:750;
+    cursor:pointer;font-family:inherit;border:0;transition:transform .15s;}
+  .jl-st-main{background:#1a7f37;color:#fff;}
+  .jl-st.busy .jl-st-main{background:#9a6700;}
+  .jl-st.off .jl-st-main{background:#b4402f;}
+  .jl-st-sub{background:transparent;border:1px solid currentColor;color:#4a7a56;font-weight:650;}
+  .jl-st-main:active,.jl-st-sub:active{transform:scale(.94);}
+  /* 折叠：默认收起，要改才展开 */
+  .jl-fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.22,.61,.36,1);}
+  .jl-fold.open{grid-template-rows:1fr;}
+  .jl-fold-b{overflow:hidden;}
+  /* 待动手：细条，不套大卡 */
+  .jl-todos{display:flex;flex-direction:column;gap:6px;}
+  .jl-todos-h{display:flex;align-items:baseline;gap:8px;padding:0 2px 1px;flex-wrap:wrap;}
+  .jl-todos-h b{font-size:12.5px;font-weight:750;color:#a33c2c;}
+  .jl-todos-h em{font-size:11px;font-style:normal;color:var(--jl-soft,#8a7259);}
+  .jl-todos-more{font-size:11px;color:var(--jl-faint,#b09b83);padding:2px 3px 0;}
+  .jl-onetodo-tx b{font-size:13px;font-weight:750;color:#a33c2c;display:block;line-height:1.35;}
+  .jl-memslim{display:flex;align-items:center;gap:8px;width:100%;text-align:left;margin-top:12px;
+    padding:11px 13px;border-radius:12px;background:var(--jl-panel,#fff);border:1px solid var(--jl-line,#ecdfcd);
+    cursor:pointer;font-family:inherit;}
+  .jl-memslim b{flex:none;font-size:12.5px;color:var(--jl-ink,#3a2a1c);}
+  .jl-memslim span{flex:1;min-width:0;font-size:11px;color:var(--jl-soft,#8a7259);line-height:1.4;}
+  .jl-memslim i{flex:none;font-style:normal;color:var(--jl-faint,#b09b83);font-size:15px;}
+  .jl-aihint{display:flex;align-items:center;gap:8px;margin-top:12px;padding:9px 11px;border-radius:10px;
+    background:var(--jl-wash,#f7ecdc);border:1px dashed var(--jl-line,#ecdfcd);}
+  .jl-aihint span{flex:1;min-width:0;font-size:11.5px;color:var(--jl-soft,#8a7259);line-height:1.45;}
+  .jl-aihint button{flex:none;border:1px solid var(--jl-line,#ecdfcd);background:var(--jl-panel,#fff);
+    color:var(--jl-acc,#c9722f);border-radius:8px;padding:5px 10px;font-size:11.5px;font-weight:700;
+    cursor:pointer;font-family:inherit;}
+  /* 路线单：一栋一行，装/送同行 */
+  .jl-route{border-radius:15px;background:var(--jl-panel,#fff);border:1px solid var(--jl-line,#ecdfcd);
+    padding:12px 12px 13px;box-shadow:0 3px 14px -8px rgba(20,30,50,.2);}
+  .jl-route-h{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+  .jl-route-h b{font-size:14px;font-weight:750;color:var(--jl-ink,#3a2a1c);}
+  .jl-route-h em{flex:1;min-width:0;font-size:11px;font-style:normal;color:var(--jl-soft,#8a7259);}
+  .jl-route-copy{flex:none;border:1px solid var(--jl-line,#ecdfcd);background:transparent;
+    color:var(--jl-acc,#c9722f);border-radius:8px;padding:5px 10px;font-size:11.5px;font-weight:700;
+    cursor:pointer;font-family:inherit;}
+  .jl-route-copy:active{transform:scale(.94);}
+  .jl-route-list{display:flex;flex-direction:column;gap:7px;}
+  .jl-rt{border-radius:11px;background:var(--jl-wash,#f7ecdc);border:1px solid var(--jl-line,#ecdfcd);
+    overflow:hidden;transition:background .3s,border-color .3s;}
+  .jl-rt.pk{background:#f3f7ef;}
+  .jl-rt.sh{background:#eef7f0;border-color:#cfe6d5;}
+  .jl-rt-row{display:flex;align-items:center;gap:8px;padding:9px 10px;}
+  .jl-rt-n{width:20px;height:20px;flex:none;border-radius:50%;display:grid;place-items:center;
+    background:var(--jl-acc,#c9722f);color:#fff;font-size:11px;font-weight:800;}
+  .jl-rt-main{flex:1;min-width:0;text-align:left;border:0;background:transparent;padding:0;
+    cursor:pointer;font-family:inherit;display:flex;flex-direction:column;gap:1px;}
+  .jl-rt-main b{font-size:13.5px;font-weight:750;color:var(--jl-ink,#3a2a1c);}
+  .jl-rt-main em{font-size:11px;font-style:normal;color:var(--jl-soft,#8a7259);}
+  .jl-rt-tog{width:38px;height:31px;flex:none;border-radius:9px;border:1px solid var(--jl-line,#ecdfcd);
+    background:var(--jl-panel,#fff);color:var(--jl-soft,#8a7259);font-size:11.5px;font-weight:750;
+    cursor:pointer;font-family:inherit;transition:all .22s;}
+  .jl-rt-tog.on{background:#1a7f37;border-color:#1a7f37;color:#fff;}
+  .jl-rt-tog:active{transform:scale(.92);}
+  .jl-rt-det{display:none;padding:0 10px 10px;border-top:1px solid var(--jl-line,#ecdfcd);}
+  .jl-rt.open .jl-rt-det{display:block;}
+  .jl-rt.next{box-shadow:0 0 0 2px rgba(26,127,55,.22);border-color:#bcd9c5;}
+  .jl-rt-next{font-style:normal;font-size:9.5px;font-weight:800;color:#fff;background:#1a7f37;
+    border-radius:6px;padding:1px 5px;margin-left:6px;vertical-align:1px;letter-spacing:.02em;}
+  .jl-disp{display:flex;align-items:center;justify-content:space-between;gap:8px;
+    border-radius:12px;padding:10px 13px;background:#eef7f0;border:1px solid #cfe6d5;}
+  .jl-disp span{font-size:13px;font-weight:750;color:#1a7f37;}
+  .jl-disp button{border:0;background:transparent;color:#4a7a56;font-size:12px;font-weight:700;
+    cursor:pointer;font-family:inherit;text-decoration:underline;}
+  .jl-hidden{display:none!important;}
   /* AI 先定卡 */
   .jl-onecards{display:flex;flex-direction:column;gap:8px;}
   .jl-onecard{display:flex;align-items:center;gap:10px;border-radius:11px;padding:11px 12px;
@@ -1886,12 +1926,7 @@
   .jl-ok-btn{background:var(--jl-acc,#c9722f);color:#fff;}
   .jl-edit-btn{background:transparent;color:var(--jl-soft,#8b949e);border:1px solid var(--jl-line,#e6e9ee)!important;}
   .jl-onecard-yes{font-size:12.5px;font-weight:700;color:#1a7f37;flex:none;}
-  .jl-oneall{margin-top:10px;width:100%;border:1px dashed #e0b96a;background:#fffdf6;color:#9a6700;
-    border-radius:10px;padding:9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;
-    transition:background .2s;}
-  .jl-oneall:active{background:#fff6e0;}
   /* 待动手 */
-  .jl-onetodos{display:flex;flex-direction:column;gap:7px;}
   .jl-onetodo{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:10px;
     background:#fff5f4;border:1px solid #f3d3ce;}
   .jl-onetodo-tx{flex:1;min-width:0;font-size:13px;color:#a33c2c;line-height:1.4;}
@@ -1899,10 +1934,6 @@
   .jl-onetodo>button{flex:none;border:0;background:#bf4d3a;color:#fff;border-radius:8px;
     padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;}
   .jl-onetodo>button:active{transform:scale(.94);}
-  .jl-oneallok{display:flex;flex-direction:column;align-items:center;gap:3px;padding:18px;
-    border-radius:14px;background:#eef7f0;border:1px solid #cfe6d5;}
-  .jl-oneallok b{font-size:15px;color:#1a7f37;}
-  .jl-oneallok span{font-size:12px;color:#4a7a56;}
   /* 发车按钮 */
   .jl-onego{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;border:0;
     border-radius:15px;padding:17px;color:#fff;cursor:pointer;font-family:inherit;
@@ -1912,28 +1943,6 @@
   .jl-onego b{font-size:18px;font-weight:800;letter-spacing:.02em;}
   .jl-onego em{font-size:11.5px;font-style:normal;opacity:.92;}
   .jl-onego:active{transform:scale(.98);}
-  .jl-dispatched{display:flex;align-items:center;justify-content:space-between;gap:8px;
-    border-radius:12px;padding:11px 13px;background:#eef7f0;border:1px solid #cfe6d5;}
-  .jl-dispatched span{font-size:13px;font-weight:700;color:#1a7f37;}
-  .jl-dispatched button{border:0;background:transparent;color:#4a7a56;font-size:12px;
-    font-weight:700;cursor:pointer;font-family:inherit;text-decoration:underline;}
-  /* 装车/送达 行 */
-  .jl-onelist{display:flex;flex-direction:column;gap:6px;}
-  .jl-onerow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;
-    border-radius:10px;padding:10px 11px;background:var(--jl-wash,#f5f7fa);
-    border:1px solid var(--jl-line,#e6e9ee);font-family:inherit;transition:all .3s;}
-  button.jl-onerow{cursor:pointer;}
-  .jl-onerow.done{background:#eef7f0;border-color:#cfe6d5;opacity:.6;}
-  .jl-onerow-n{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;
-    background:var(--jl-acc,#c9722f);color:#fff;font-size:11px;font-weight:800;}
-  .jl-onerow-k{flex:0 0 62px;font-size:13.5px;font-weight:750;color:var(--jl-ink,#1f2328);}
-  .jl-onerow-m{flex:1;font-size:12px;color:var(--jl-soft,#8b949e);}
-  .jl-onerow-ck{width:22px;text-align:center;font-size:16px;font-weight:800;color:#1a7f37;}
-  .jl-onerow-send{border:0;border-radius:8px;padding:6px 12px;background:var(--jl-acc,#c9722f);
-    color:#fff;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;flex:none;transition:all .25s;}
-  .jl-onerow-send.done{background:#1a7f37;}
-  .jl-onerow-send:active{transform:scale(.94);}
-  .jl-onephoto{margin-top:12px;}
   .jl-allfinish{text-align:center;font-size:14px;font-weight:800;color:#1a7f37;
     padding:13px;border-radius:11px;background:#eef7f0;border:1px dashed #7cc48d;margin-top:10px;}
   /* 更多折叠 */
@@ -1987,16 +1996,6 @@
   .jl-aistat em{font-size:11px;font-style:normal;color:var(--jl-soft);}
   .jl-aistat>button{flex:0 0 auto;border:1px solid var(--jl-line);background:var(--jl-panel);color:var(--jl-acc);
     border-radius:9px;padding:6px 10px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;}
-  /* 第②步顶部概览：总金额 + 楼栋按件数排序 */
-  .jl-overview{display:flex;flex-direction:column;gap:7px;padding:12px 14px;border-radius:13px;
-    background:var(--jl-wash);border:1px solid var(--jl-line);animation:jlFlowIn .42s both;}
-  .jl-ov-amt{display:flex;align-items:baseline;gap:7px;}
-  .jl-ov-amt span{font-size:11px;color:var(--jl-soft);}
-  .jl-ov-amt b{font-size:26px;font-weight:700;color:var(--jl-acc);line-height:1;}
-  .jl-ov-amt em{font-size:12px;font-style:normal;color:var(--jl-soft);}
-  .jl-ov-box{font-size:11.5px;color:var(--jl-ink);line-height:1.5;}
-  .jl-ov-box>span{color:var(--jl-faint);margin-right:6px;}
-  .jl-ov-box b{color:var(--jl-acc);}
 
   .jl-wizbody{display:flex;flex-direction:column;gap:13px;animation:jlStepIn .34s cubic-bezier(.22,.61,.36,1) both;}
   @keyframes jlStepIn{from{opacity:0;transform:translateY(9px);}to{opacity:1;transform:none;}}
@@ -11757,6 +11756,8 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
     packed: {},       // 今日一屏：已装的楼栋
     delivered: {},    // 今日一屏：已送达的楼栋
     check: null,      // 核实页：{record, asks, picked}
+    cardsOpen: false, // 今日一屏：AI 先定的那几处，逐条看是否展开
+    routeOpen: '',    // 今日一屏：路线单里展开了哪一栋
     lpAt: 0,          // 长按发生的时刻，抬手那一下别当成选楼栋
     noteGateAt: null  // 已经问过「要不要带句话给买家」的那一份，别反复弹
   };
@@ -11975,7 +11976,7 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
     // 没定价的商品
     var miss = r.missingPrice || [];
     for (i = 0; i < miss.length; i++) {
-      out.push({ txt: '<b>' + esc(miss[i]) + '</b> 还没定价', sub: '填一次单价，本店就记住', act: 'jump', v: 'money', fix: '去填' });
+      out.push({ txt: '<b>' + esc(miss[i]) + '</b> 还没定价', sub: '填一次单价，本店就记住', act: 'jump', v: 'money', fix: '去填', kind: 'price' });
     }
     // AI/本机规则挑出的真问题
     var a = auditIssues(r, V.refPrice);
@@ -11988,7 +11989,8 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
       out.push({
         txt: '#' + it.no + ' ' + esc(t),
         sub: it.detail ? esc(it.detail) : '',
-        act: 'edit', no: it.no, fix: '去改'
+        act: 'edit', no: it.no, fix: '去改',
+        kind: it.code || 'issue', diff: it.diff || 0
       });
     }
     // 没写楼栋
@@ -11997,7 +11999,7 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
       if (!r.orders[i].building && !r.orders[i].cancel) { noBld++; if (!firstNo) firstNo = r.orders[i].no; }
     }
     if (noBld && !seenNo[firstNo]) {
-      out.push({ txt: '<b>' + noBld + '</b> 单没写楼栋', sub: '按名字查到了就补上', act: 'edit', no: firstNo, fix: '去补' });
+      out.push({ txt: '<b>' + noBld + '</b> 单没写楼栋', sub: '按名字查到了就补上', act: 'edit', no: firstNo, fix: '去补', kind: 'bld' });
     }
     return out;
   }
@@ -12039,7 +12041,7 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
   function viewHome() {
     var h = '';
     h += '<div class="jl-lead">' +
-      '<p>把微信群接龙<b>最后一条</b>整段粘进来。按价目表拆成楼栋、箱子，<b>出结果前先让你核对一遍</b>。</p>' +
+      '<p>把微信群接龙<b>最后一条</b>整段粘进来。AI 拆好楼栋和件数，<b>你扫一眼点对，就能发车</b>。</p>' +
       '</div>';
 
     h += '<div class="jl-paste">' +
@@ -12057,8 +12059,7 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
       (V.busy ? '正在拆这一单…' : '识别这一单') + '</button>' +
       '</div>';
 
-    h += '<p class="jl-hint">拆完先列一遍拿不准的地方（楼栋、名字、生词、单价），你点一下就好。' +
-      'AI 会先按买家原话读一遍，再独立复核：分清写法差异、系统误读和真问题；不参与算账，也不往单子里加行。</p>';
+    h += '<p class="jl-hint">拆完只把拿不准的地方列出来，你点一下就好。</p>';
 
     var hist = listRecords().slice(0, 3);
     if (hist.length) {
@@ -12069,15 +12070,18 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
     /* AI 资料库：这一页先摆出来，让人知道它一直在背后记着 */
     var memN = readMemory().length;
     var memo = memorySummary();
-    h += '<div class="jl-memcard" data-act="openmem">' +
-      '<div class="jl-memcard-l"><b>AI 资料库</b>' +
-      '<span>' + (memN
-        ? '记着 ' + memN + ' 条你的规矩，每回拆单、核对、排箱都先走一遍'
-        : '还没有规矩。在「问题」里点「教它」，它就一直记着') + '</span>' +
-      (memo ? '<em>' + esc(memo) + '</em>' : '') +
-      '</div>' +
-      '<div class="jl-memcard-r"><b>' + memN + '</b><i>条</i></div>' +
-      '</div>';
+    if (!memN) {
+      h += '<button type="button" class="jl-memslim" data-act="openmem">' +
+        '<b>AI 资料库</b><span>还没有规矩 · 遇到问题时点「教它」，它就一直记着</span><i>›</i></button>';
+    } else {
+      h += '<div class="jl-memcard" data-act="openmem">' +
+        '<div class="jl-memcard-l"><b>AI 资料库</b>' +
+        '<span>记着 ' + memN + ' 条你的规矩，每回拆单、核对、排箱都先走一遍</span>' +
+        (memo ? '<em>' + esc(memo) + '</em>' : '') +
+        '</div>' +
+        '<div class="jl-memcard-r"><b>' + memN + '</b><i>条</i></div>' +
+        '</div>';
+    }
     return h;
   }
 
@@ -12361,20 +12365,6 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
     return h;
   }
 
-  /* 第②步顶部概览：总金额 + 楼栋按件数从多到少 */
-  function overviewBar(r) {
-    var t = (r && r.totals) || {};
-    var bs = ((r && r.buildings) || []).slice().sort(function (a, b) { return (b.cups || 0) - (a.cups || 0); });
-    var parts = [];
-    for (var i = 0; i < bs.length && i < 6; i++) parts.push(esc(bs[i].key) + ' <b>' + bs[i].cups + '件</b>');
-    if (bs.length > 6) parts.push('等 ' + bs.length + ' 栋');
-    return '<div class="jl-overview">' +
-      '<div class="jl-ov-amt"><span>这一单合计</span><b>' + amtLabel(t.amount, t.unknownAmount) + '</b><em>' +
-      (t.unknownAmount ? '元 · 有单待定价' : '元') + '</em></div>' +
-      '<div class="jl-ov-box"><span>装箱 多→少</span>' + (parts.length ? parts.join(' › ') : '还没有楼栋') + '</div>' +
-      '</div>';
-  }
-
   /* 第②步：原文 vs 系统理解，一条条，能直接改 */
   function stepLines(r) {
     var os = (r && r.orders) || [];
@@ -12383,7 +12373,7 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
     var lines = (audit && audit.lines) || [];
     var map = {};
     for (var i = 0; i < lines.length; i++) map[lines[i].no] = lines[i];
-    var h = overviewBar(r) + '<div class="jl-lead jl-lead-wiz"><b>原文对着系统理解，一条条改</b>' +
+    var h = '<div class="jl-lead jl-lead-wiz"><b>原文对着系统理解，一条条改</b>' +
       '<p>上面是买家原话，下面是系统拆出来的。哪条看着不对，点「改这条」。</p></div>';
     h += '<div class="jl-wlines">';
     for (var j = 0; j < os.length; j++) {
@@ -12497,49 +12487,49 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
     return out;
   }
 
-  function oneHero(r) {
-    var t = r.totals || {};
-    var items = [
-      { b: amtLabel(t.amount, t.unknownAmount), l: '应收' },
-      { b: t.orders || 0, l: '单' },
-      { b: t.buildings || 0, l: '栋' },
-      { b: t.cups || 0, l: '件' }
-    ];
-    var h = '<div class="jl-onehero">' +
-      '<div class="jl-onehero-hi">早上好 · ' + esc(mdLabel(r.date)) + ' · 早餐接龙</div>' +
-      '<div class="jl-onehero-num">今天 ' + (t.orders || 0) + ' 单 · 已就绪</div>' +
-      '<div class="jl-onehero-kpis">';
-    for (var i = 0; i < items.length; i++) {
-      h += '<div class="jl-onehero-kpi"><b>' + items[i].b + '</b><span>' + items[i].l + '</span></div>';
-    }
-    return h + '</div></div>';
+  /* ==================== 今日路线：一张单子走完 ====================
+   * v8 精简：顶部标题栏已经写了日期和「N 单 · ¥金额」，
+   * 所以删掉了重复一遍的蓝色大卡、删掉了独立的状态条。
+   * 装车和送达合成一条路线单——同一栋只出现一次，
+   * 点一行能展开这一栋谁家要什么，走到门口不用再翻别处。 */
+
+  function routeBuildings(r) {
+    return (r.buildings || []).filter(function (b) {
+      return b.key !== '未写楼栋';
+    }).slice().sort(function (a, b) { return (b.cups || 0) - (a.cups || 0); });
   }
 
-  function aiBrief(r) {
+  /* 一行话，把状态说完；没事就整条不出现 */
+  function oneStatus(r) {
     var aiOn = auditAiReady(), a = (r && r.audit) || null;
     var all = autoSetList(r), n = all.length, done = 0;
-    for (var i = 0; i < all.length; i++) if (V.confirmed[all[i].key]) done++;
-    var cls = '', txt, ic = '✎';
-    if (V.auditBusy) { cls = 'busy'; txt = 'AI 正在逐句核对…'; ic = '◌'; }
-    else if (a && a.ai) { cls = 'ok'; txt = 'AI 已拆好并核对完'; ic = '✓'; }
-    else if (!aiOn) { cls = 'off'; txt = '本机规则已拆好 · 还没连 AI 核对'; }
-    else { txt = '系统已拆好 · 可让 AI 再核一遍'; }
-    var btn = '';
-    if (!aiOn && !(a && a.ai)) btn = '<button type="button" data-act="openSettings">连 AI</button>';
-    else if (aiOn && !(a && a.ai) && !V.auditBusy) btn = '<button type="button" data-act="audit">核对</button>';
-    var cnt = n ? '<em class="jl-brief-cnt">已点对 ' + done + '/' + n + '</em>' : '';
-    return '<div class="jl-aibrief ' + cls + '"><span class="jl-aibrief-ic">' + ic + '</span>' +
-      '<span class="jl-aibrief-tx"><b>' + txt + '</b>' + cnt + '</span>' + btn + '</div>';
+    for (var i = 0; i < n; i++) if (V.confirmed[all[i].key]) done++;
+    var pending = n - done;
+
+    if (V.auditBusy) {
+      return '<div class="jl-st busy"><i class="jl-st-ic">◌</i>' +
+        '<span><b>AI 正在逐句核对…</b><em>核完自动落在这儿，不用等</em></span></div>';
+    }
+    if (pending > 0) {
+      return '<div class="jl-st"><i class="jl-st-ic">✎</i>' +
+        '<span><b>AI 替你定了 ' + pending + ' 处</b><em>' +
+        (done ? '已对 ' + done + ' 处 · ' : '') + '扫一眼，不对就逐条改</em></span>' +
+        '<button type="button" class="jl-st-main" data-act="confirmall">全对</button>' +
+        '<button type="button" class="jl-st-sub" data-act="togglecards">逐条看</button></div>';
+    }
+    if (aiOn && !(a && a.ai)) {
+      return '<div class="jl-st"><i class="jl-st-ic">◎</i>' +
+        '<span><b>拆好了，还没让 AI 核</b><em>核一遍能揪出漏字、算错</em></span>' +
+        '<button type="button" class="jl-st-main" data-act="audit">核一遍</button></div>';
+    }
+    return '';
   }
 
-  function autoSetCards(r) {
+  /* AI 先定的那几处：默认收起来，只有要改才展开 */
+  function autoSetFold(r) {
     var all = autoSetList(r);
     if (!all.length) return '';
-    var pending = 0;
-    var h = '<section class="jl-oneblk jl-oneblk-ai"><div class="jl-oneblk-h">' +
-      '<span class="jl-oneblk-n pencil">✎</span>' +
-      '<span class="jl-oneblk-t"><b>AI 替你定了这些，扫一眼点对</b><em>觉得不对就点「改」</em></span></div>' +
-      '<div class="jl-onecards">';
+    var pending = 0, h = '';
     for (var i = 0; i < all.length; i++) {
       var it = all[i], ok = !!V.confirmed[it.key];
       if (!ok) pending++;
@@ -12551,82 +12541,176 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
               '<button type="button" class="jl-edit-btn" data-act="edit" data-no="' + it.no + '">改</button></span>') +
         '</div>';
     }
-    h += '</div>';
-    if (pending) h += '<button type="button" class="jl-oneall" data-act="confirmall">全部点对 ✓</button>';
-    return h + '</section>';
+    if (!pending) return '';
+    return '<div class="jl-fold' + (V.cardsOpen ? ' open' : '') + '" id="jlCards"><div class="jl-fold-b">' +
+      '<div class="jl-onecards">' + h + '</div></div></div>';
   }
+
+  /* 同类问题合成一条：4 单都是「买家多给」，不该摆 4 张一模一样的卡 */
+  var TODO_GROUP = {
+    over: '买家多给了钱', short: '买家少给了钱', price: '商品还没定价', noprice: '商品还没定价',
+    bld: '没写楼栋', nobld: '没写楼栋', histbld: '楼栋是按记录补的', bldguess: '楼栋是猜的',
+    noname: '没写名字', oddname: '名字拿不准', noitem: '没写商品',
+    qtydiff: '件数对不上', bigqty: '数量偏大', unitqty: '规格写法不一', zeroqty: '数量是 0',
+    oddunit: '单价看着不对', dupsplit: '疑似一单拆成两行', aiadd: 'AI 看出的问题'
+  };
 
   function handTodos(r) {
     var todos = collectTodos(r);
     if (!todos.length) return '';
-    var h = '<section class="jl-oneblk jl-oneblk-todo"><div class="jl-oneblk-h">' +
-      '<span class="jl-oneblk-n warn">!</span>' +
-      '<span class="jl-oneblk-t"><b>这几处还得你动手</b><em>' + todos.length + ' 处</em></span></div>' +
-      '<div class="jl-onetodos">';
-    for (var i = 0; i < todos.length && i < 10; i++) {
-      var td = todos[i];
-      h += '<div class="jl-onetodo"><span class="jl-onetodo-tx">' + td.txt +
-        (td.sub ? '<small>' + td.sub + '</small>' : '') + '</span>' +
-        '<button type="button" data-act="' + td.act + '"' +
-        (td.v ? ' data-v="' + td.v + '"' : '') + (td.no ? ' data-no="' + td.no + '"' : '') + '>' + td.fix + '</button></div>';
+    var order = [], groups = {}, i, j;
+    for (i = 0; i < todos.length; i++) {
+      var k = todos[i].kind || ('k' + i);
+      if (!groups[k]) { groups[k] = []; order.push(k); }
+      groups[k].push(todos[i]);
     }
-    return h + '</div></section>';
+    var rows = [];
+    for (i = 0; i < order.length; i++) {
+      var arr = groups[order[i]];
+      if (arr.length === 1) {
+        var td = arr[0];
+        rows.push('<div class="jl-onetodo"><span class="jl-onetodo-tx">' + td.txt +
+          (td.sub ? '<small>' + td.sub + '</small>' : '') + '</span>' +
+          '<button type="button" data-act="' + td.act + '"' +
+          (td.v ? ' data-v="' + td.v + '"' : '') + (td.no ? ' data-no="' + td.no + '"' : '') + '>' + td.fix + '</button></div>');
+      } else {
+        var sum = 0, hasDiff = false;
+        for (j = 0; j < arr.length; j++) {
+          if (arr[j].diff) { sum += Math.abs(arr[j].diff); hasDiff = true; }
+        }
+        var label = TODO_GROUP[arr[0].kind] || '要核对的地方';
+        rows.push('<div class="jl-onetodo"><span class="jl-onetodo-tx">' +
+          '<b>' + arr.length + ' 处 · ' + label + '</b>' +
+          '<small>' + (hasDiff ? '一共 ¥' + money(round2(sum)) + '，' : '') + '逐笔看一眼，能一笔笔改</small></span>' +
+          '<button type="button" data-act="jump" data-v="issue">逐笔看</button></div>');
+      }
+    }
+    var max = 4, h = '<div class="jl-todos"><div class="jl-todos-h">' +
+      '<b>还得你动手 ' + todos.length + ' 处</b><em>不弄也能发车，送之前补上就行</em></div>';
+    h += rows.slice(0, max).join('');
+    if (rows.length > max) h += '<div class="jl-todos-more">还有 ' + (rows.length - max) + ' 类，在「更多 · 核对详情」里能看到</div>';
+    return h + '</div>';
   }
 
   function dispatchZone(r) {
     var all = autoSetList(r), n = all.length, conf = 0;
     for (var i = 0; i < n; i++) if (V.confirmed[all[i].key]) conf++;
-    var h = '';
-    if (!V.dispatched) {
-      var ready = (n === 0 || conf === n);
-      h += '<button type="button" class="jl-onego' + (ready ? '' : ' warn') + '" data-act="dispatch">' +
-        '<b>确认发车</b><em>' + (ready ? '装车和送达在下面，边做边划' : '还有 ' + (n - conf) + ' 处没点对，发车后照样能改') + '</em></button>';
-    } else {
-      h += '<div class="jl-dispatched"><span>✓ 已发车 · 往下装车、送达</span>' +
-        '<button type="button" data-act="undispatch">返回修改</button></div>';
-      h += oneLoadList(r) + oneDeliverList(r);
-    }
-    return h;
+    var ready = (n === 0 || conf === n);
+    return '<button type="button" class="jl-onego' + (ready ? '' : ' warn') + '" data-act="dispatch">' +
+      '<b>确认发车</b><em>' +
+      (ready ? '发车后每栋一行，装好划装、送到划送' : '还有 ' + (n - conf) + ' 处没点对，发车后照样能改') +
+      '</em></button>';
   }
 
-  function oneLoadList(r) {
-    var bs = (r.buildings || []).slice().filter(function (b) { return b.key !== '未写楼栋'; })
-      .sort(function (a, b) { return (b.cups || 0) - (a.cups || 0); });
+  /* 一张路线：一栋一行，装/送在同一行，点行展明细 */
+  function routeSheet(r) {
+    var bs = routeBuildings(r);
     if (!bs.length) return '';
-    var h = '<section class="jl-oneblk jl-oneblk-load"><div class="jl-oneblk-h">' +
-      '<span class="jl-oneblk-n">1</span>' +
-      '<span class="jl-oneblk-t"><b>装车顺序</b><em>件多的先装，装好划一下</em></span></div><div class="jl-onelist">';
-    for (var i = 0; i < bs.length; i++) {
-      var b = bs[i], done = !!V.packed[b.key];
-      h += '<button type="button" class="jl-onerow' + (done ? ' done' : '') + '" data-act="packtoggle" data-v="' + esc(b.key) + '">' +
-        '<span class="jl-onerow-n">' + (i + 1) + '</span>' +
-        '<span class="jl-onerow-k">' + esc(b.key) + '</span>' +
-        '<span class="jl-onerow-m">' + b.cups + ' 件 · ' + b.orders.length + ' 单</span>' +
-        '<span class="jl-onerow-ck">' + (done ? '✓' : '') + '</span></button>';
+    var packed = 0, sent = 0, i, nextKey = null;
+    for (i = 0; i < bs.length; i++) {
+      if (V.packed[bs[i].key]) packed++;
+      if (V.delivered[bs[i].key]) sent++;
+      else if (nextKey === null) nextKey = bs[i].key;
     }
-    return h + '</div></section>';
+    var h = '<section class="jl-route" id="jlRoute">' +
+      '<div class="jl-route-h"><b>路线单</b>' +
+      '<em id="jlRouteCnt">' + bs.length + ' 栋 · 装 ' + packed + '/' + bs.length + ' · 送 ' + sent + '/' + bs.length + '</em>' +
+      '<button type="button" class="jl-route-copy" data-act="copyroute">复制</button></div>' +
+      '<div class="jl-route-list">';
+    for (i = 0; i < bs.length; i++) {
+      var b = bs[i], pk = !!V.packed[b.key], sd = !!V.delivered[b.key], op = V.routeOpen === b.key;
+      h += '<div class="jl-rt' + (pk ? ' pk' : '') + (sd ? ' sh' : '') + (op ? ' open' : '') +
+        (b.key === nextKey ? ' next' : '') + '" data-k="' + esc(b.key) + '">' +
+        '<div class="jl-rt-row">' +
+        '<span class="jl-rt-n">' + (i + 1) + '</span>' +
+        '<button type="button" class="jl-rt-main" data-act="routeexp" data-k="' + esc(b.key) + '">' +
+        '<b>' + esc(b.key) + (b.key === nextKey ? '<i class="jl-rt-next">下一站</i>' : '') + '</b><em>' + b.orders.length + ' 单 · ' + b.cups + ' 件' +
+        (b.amount ? ' · ¥' + money(b.amount) : '') + '</em></button>' +
+        '<button type="button" class="jl-rt-tog' + (pk ? ' on' : '') + '" data-act="packtoggle" data-v="' + esc(b.key) + '">装</button>' +
+        '<button type="button" class="jl-rt-tog ship' + (sd ? ' on' : '') + '" data-act="deltoggle" data-v="' + esc(b.key) + '">送</button>' +
+        '</div>' +
+        '<div class="jl-rt-det">' + b.orders.map(orderRow).join('') + '</div>' +
+        '</div>';
+    }
+    h += '</div>';
+    h += '<div class="jl-allfinish' + (sent === bs.length ? '' : ' jl-hidden') + '" id="jlRouteFin">🎉 全部送到，这一趟齐了</div>';
+    return h + '</section>';
   }
 
-  function oneDeliverList(r) {
-    var bs = (r.buildings || []).filter(function (b) { return b.key !== '未写楼栋'; });
-    var h = '<section class="jl-oneblk jl-oneblk-ship"><div class="jl-oneblk-h">' +
-      '<span class="jl-oneblk-n">2</span>' +
-      '<span class="jl-oneblk-t"><b>送达打卡</b><em>到一栋划一栋，顺手拍照留证</em></span></div>';
-    h += '<div class="jl-onelist">';
-    var allDone = true;
+  function routeRefresh() {
+    if (!HOST || !V.record) return null;
+    var bs = routeBuildings(V.record), packed = 0, sent = 0;
     for (var i = 0; i < bs.length; i++) {
-      var b = bs[i], done = !!V.delivered[b.key];
-      if (!done) allDone = false;
-      h += '<div class="jl-onerow' + (done ? ' done' : '') + '">' +
-        '<span class="jl-onerow-n">' + (i + 1) + '</span>' +
-        '<span class="jl-onerow-k">' + esc(b.key) + '</span>' +
-        '<span class="jl-onerow-m">' + b.orders.length + ' 单 · ' + b.cups + ' 件</span>' +
-        '<button type="button" class="jl-onerow-send' + (done ? ' done' : '') + '" data-act="deltoggle" data-v="' + esc(b.key) + '">' +
-        (done ? '✓ 已送' : '送到') + '</button></div>';
+      if (V.packed[bs[i].key]) packed++;
+      if (V.delivered[bs[i].key]) sent++;
     }
-    h += '</div><div class="jl-onephoto">' + tabProof(r) + '</div>';
-    if (allDone && bs.length) h += '<div class="jl-allfinish">🎉 全部送达，这一单齐了</div>';
-    return h + '</section>';
+    var cnt = HOST.querySelector('#jlRouteCnt');
+    if (cnt) cnt.textContent = bs.length + ' 栋 · 装 ' + packed + '/' + bs.length + ' · 送 ' + sent + '/' + bs.length;
+    var fin = HOST.querySelector('#jlRouteFin');
+    if (fin) fin.classList.toggle('jl-hidden', !(bs.length && sent === bs.length));
+    // 「下一站」跟着划走的那一下往后挪
+    var nx = null;
+    for (var n = 0; n < bs.length; n++) if (!V.delivered[bs[n].key]) { nx = bs[n].key; break; }
+    var rows = HOST.querySelectorAll('.jl-rt');
+    for (var r = 0; r < rows.length; r++) {
+      var isNext = rows[r].getAttribute('data-k') === nx;
+      rows[r].classList.toggle('next', isNext);
+      var old = rows[r].querySelector('.jl-rt-next');
+      if (old) old.parentNode.removeChild(old);
+      if (isNext) {
+        var bEl = rows[r].querySelector('.jl-rt-main b');
+        if (bEl) {
+          var tag = document.createElement('i');
+          tag.className = 'jl-rt-next';
+          tag.textContent = '下一站';
+          bEl.appendChild(tag);
+        }
+      }
+    }
+    return { total: bs.length, packed: packed, sent: sent };
+  }
+
+  function routeText(r) {
+    var bs = routeBuildings(r), t = r.totals || {};
+    var L = [mdLabel(r.date) + ' 早餐接龙 · 送货路线',
+      (t.orders || 0) + ' 单 · ' + bs.length + ' 栋 · ' + amtLabel(t.amount, t.unknownAmount)];
+    for (var i = 0; i < bs.length; i++) {
+      var b = bs[i];
+      L.push('');
+      L.push((i + 1) + '. ' + b.key + '  ' + b.orders.length + '单/' + b.cups + '件' +
+        (b.amount ? ' ¥' + money(b.amount) : '') + (V.packed[b.key] ? ' [已装]' : ''));
+      for (var j = 0; j < b.orders.length; j++) {
+        var o = b.orders[j];
+        if (o.cancel) continue;
+        var bits = [];
+        for (var k = 0; k < o.items.length; k++) {
+          var it = o.items[k];
+          bits.push(it.name + (it.half ? '(半)' : '') + '×' + it.qty);
+        }
+        L.push('   ' + (o.room ? o.room + ' ' : '') + (o.name || '') + '  ' + bits.join(' ') +
+          (o.amount != null ? ' ¥' + money(o.amount) : '') +
+          (o.note ? ' 备注：' + o.note : ''));
+      }
+    }
+    return L.join('\n');
+  }
+
+  function jlCopy(text) {
+    function ok() { toast('路线已复制，直接发给帮忙的人'); }
+    function fb() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      var good = false;
+      try { good = document.execCommand('copy'); } catch (e) { good = false; }
+      document.body.removeChild(ta);
+      toast(good ? '路线已复制，直接发给帮忙的人' : '复制失败，长按文字试试');
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(ok, fb);
+    } else fb();
   }
 
   function oneMoreTabs(r) {
@@ -12645,9 +12729,13 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
     var open = V.advOpen ? ' open' : '', on = V.advOpen ? ' on' : '';
     var h = '<div class="jl-onemore">' +
       '<button type="button" class="jl-onemore-t' + on + '" id="jlAdvToggle" data-act="advtoggle">' +
-      '<span>更多 · 金额明细 / 逐条对字 / 核对详情 / 装箱设置</span><span class="jl-caret">⌄</span></button>' +
+      '<span>更多 · 逐条对字 / 金额 / 装箱 / 核对详情</span><span class="jl-caret">⌄</span></button>' +
       '<div class="jl-onemore-b' + open + '" id="jlAdvBody"><div class="jl-onemore-in">';
     h += stepLines(r);
+    if (!auditAiReady() && !(r.audit && r.audit.ai)) {
+      h += '<div class="jl-aihint"><span>还没连 AI。本机规则已经拆好了，连上能让 AI 再逐句核一遍。</span>' +
+        '<button type="button" data-act="openSettings">连 AI</button></div>';
+    }
     h += '<div class="jl-onemore-sep"></div>' + oneMoreTabs(r);
     return h + '</div></div></div>';
   }
@@ -12655,17 +12743,17 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
   function viewOneScreen(r) {
     if (!r) return '<div class="jl-empty">还没有单子</div>';
     var h = '<div class="jl-one">';
-    h += oneHero(r);
-    h += aiBrief(r);
-    var all = autoSetList(r), pending = 0;
-    for (var i = 0; i < all.length; i++) if (!V.confirmed[all[i].key]) pending++;
-    var todos = collectTodos(r);
-    if (all.length) h += autoSetCards(r);
-    if (todos.length) h += handTodos(r);
-    if (!all.length && !todos.length) {
-      h += '<div class="jl-oneallok"><b>✓ 都对上了</b><span>没有要改的，直接发车</span></div>';
+    if (!V.dispatched) {
+      h += oneStatus(r);
+      h += autoSetFold(r);
+      h += handTodos(r);
+      h += dispatchZone(r);
+    } else {
+      h += '<div class="jl-disp"><span>✓ 已发车 · 边走边划</span>' +
+        '<button type="button" data-act="undispatch">退回改单</button></div>';
+      h += routeSheet(r);
+      h += handTodos(r);
     }
-    h += dispatchZone(r);
     h += oneMore(r);
     h += '<div class="jl-detail-acts">' +
       '<button type="button" class="jl-ghost" data-act="newone">再拆一单</button>' +
@@ -15455,7 +15543,7 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
       }
       sub = leftN ? leftN + ' 处待确认' : '都确认了';
     } else {
-      sub = '粘一段，拆成楼栋和箱子';
+      sub = '粘一段，拆好就发车';
     }
 
     var body;
@@ -15511,6 +15599,8 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
     V.dispatched = false;
     V.packed = {};
     V.delivered = {};
+    V.cardsOpen = false;
+    V.routeOpen = '';
     paint();
   }
 
@@ -17682,12 +17772,14 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
         var btns = card.querySelector('.jl-onecard-btns');
         if (btns) btns.outerHTML = '<span class="jl-onecard-yes">✓ 已对</span>';
       }
-      var cntEl = HOST.querySelector('.jl-brief-cnt');
-      if (cntEl) {
-        var arr = autoSetList(V.record), dn = 0;
-        for (var qi = 0; qi < arr.length; qi++) if (V.confirmed[arr[qi].key]) dn++;
-        cntEl.textContent = '已点对 ' + dn + '/' + arr.length;
-      }
+      var arr = autoSetList(V.record), dn = 0;
+      for (var qi = 0; qi < arr.length; qi++) if (V.confirmed[arr[qi].key]) dn++;
+      var left = arr.length - dn;
+      if (!left) { paint(); toast('都对上了 ✓'); return; }
+      var sb = HOST.querySelector('.jl-st span b');
+      var se = HOST.querySelector('.jl-st span em');
+      if (sb) sb.textContent = 'AI 替你定了 ' + left + ' 处';
+      if (se) se.textContent = '已对 ' + dn + ' 处 · 扫一眼，不对就逐条改';
       return;
     }
     if (act === 'confirmall') {
@@ -17701,7 +17793,7 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
       paint();
       toast('发车！往下装车、送达');
       setTimeout(function () {
-        var el = HOST.querySelector('.jl-oneblk-load');
+        var el = HOST.querySelector('#jlRoute');
         if (el && el.scrollIntoView) { try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { } }
       }, 90);
       return;
@@ -17710,20 +17802,42 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
     if (act === 'packtoggle') {
       var pk = btn.getAttribute('data-v') || '';
       if (V.packed[pk]) delete V.packed[pk]; else V.packed[pk] = 1;
-      btn.classList.toggle('done', !!V.packed[pk]);
-      var pck = btn.querySelector('.jl-onerow-ck');
-      if (pck) pck.textContent = V.packed[pk] ? '✓' : '';
+      btn.classList.toggle('on', !!V.packed[pk]);
+      var prow = btn.closest ? btn.closest('.jl-rt') : null;
+      if (prow) prow.classList.toggle('pk', !!V.packed[pk]);
+      routeRefresh();
       return;
     }
     if (act === 'deltoggle') {
       var dk = btn.getAttribute('data-v') || '';
       if (V.delivered[dk]) delete V.delivered[dk]; else V.delivered[dk] = 1;
-      btn.classList.toggle('done', !!V.delivered[dk]);
-      btn.textContent = V.delivered[dk] ? '✓ 已送' : '送到';
-      var dbs = (V.record.buildings || []).filter(function (b) { return b.key !== '未写楼栋'; });
-      var fin = dbs.length > 0;
-      for (var di = 0; di < dbs.length; di++) if (!V.delivered[dbs[di].key]) fin = false;
-      if (fin) toast('全部送达，这一单齐了 🎉');
+      btn.classList.toggle('on', !!V.delivered[dk]);
+      var drow = btn.closest ? btn.closest('.jl-rt') : null;
+      if (drow) drow.classList.toggle('sh', !!V.delivered[dk]);
+      var rs = routeRefresh();
+      if (rs && rs.total && rs.sent === rs.total) toast('全部送到，这一趟齐了 🎉');
+      return;
+    }
+    if (act === 'routeexp') {
+      var rk = btn.getAttribute('data-k') || '';
+      V.routeOpen = (V.routeOpen === rk) ? '' : rk;
+      var rows = HOST.querySelectorAll('.jl-rt');
+      for (var ri = 0; ri < rows.length; ri++) {
+        var rb = rows[ri].querySelector('.jl-rt-main');
+        var same = rb && rb.getAttribute('data-k') === rk;
+        rows[ri].classList.toggle('open', !!same && V.routeOpen === rk);
+      }
+      return;
+    }
+    if (act === 'copyroute') {
+      if (!V.record) return;
+      jlCopy(routeText(V.record));
+      return;
+    }
+    if (act === 'togglecards') {
+      V.cardsOpen = !V.cardsOpen;
+      var cf = HOST.querySelector('#jlCards');
+      if (cf) cf.classList.toggle('open', V.cardsOpen);
       return;
     }
     if (act === 'step') { V.step = parseInt(btn.getAttribute('data-v'), 10) || 1; paint(); return; }
@@ -17771,22 +17885,18 @@ window.BAMBOO_LOTTERY_DATA = {"meta":{"generatedAt":"2026-11-07T13:55:43+08:00",
       return;
     }
     if (act === 'jump') {
-      var jv = btn.getAttribute('data-v');
+      var jv = btn.getAttribute('data-v') || '';
       if (jv === 'money' || jv === 'box' || jv === 'line' || jv === 'issue') {
-        if (jv === 'money' || jv === 'box') V.moneyTab = jv;
-        else V.moneyTab = 'issue';
+        V.moneyTab = (jv === 'money' || jv === 'box') ? jv : 'issue';
         V.advOpen = true;
-        var ab0 = HOST.querySelector('#jlAdvBody');
-        var tg0 = HOST.querySelector('#jlAdvToggle');
-        if (ab0) ab0.classList.add('open');
-        if (tg0) tg0.classList.add('on');
+        paint();   // 小标签是整块重画的，光加 class 会把面板留在旧的那一页
+        setTimeout(function () {
+          var sec = HOST.querySelector(jv === 'line' ? '.jl-wlines' : ('#jlsec-' + jv));
+          if (sec && sec.scrollIntoView) {
+            try { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { }
+          }
+        }, 90);
       }
-      setTimeout(function () {
-        var sec = HOST.querySelector('#jlsec-' + jv);
-        if (sec && sec.scrollIntoView) {
-          try { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { }
-        }
-      }, 90);
       return;
     }
     if (act === 'bld') {
