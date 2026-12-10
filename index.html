@@ -26610,7 +26610,7 @@ window.onerror = function (msg, url, line) {
 
 </script>
 <style id="zja-advisor-style">
-  /* ===== 今日参谋台 v4：懂节奏 + 看成长（黄金时段/周环比/智能目标/日记） ===== */
+  /* ===== 今日参谋台 v5：懂货、会算成本（进货货品/单价涨跌/成本结构） ===== */
   .zja-fab{
     position:fixed;right:12px;bottom:calc(104px + env(safe-area-inset-bottom));z-index:70;
     display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 14px 8px 11px;
@@ -26827,7 +26827,30 @@ window.onerror = function (msg, url, line) {
     opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;white-space:nowrap;box-shadow:0 8px 24px -8px rgba(0,0,0,.5)}
   .zja-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
-  @media (max-width:360px){.zja-kpi b{font-size:14px}.zja-brief-txt{font-size:13px}.zja-hero-num{font-size:27px}.zja-fc-gap{font-size:9px}.zja-health-txt{font-size:10px}.zja-rh-lb{font-size:6px}}
+  /* ===== v5 深度：进货货品 / 单价涨跌 / 成本结构 ===== */
+  .zja-goods{margin-top:10px;padding:12px 13px;border-radius:14px;background:var(--card);border:1px solid var(--line-soft)}
+  .zja-gd-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+  .zja-gd-hd span{font-size:11.5px;color:var(--ink);font-weight:800}
+  .zja-gd-hd em{font-size:10px;color:var(--ink-faint);font-style:normal}
+  .zja-gd-sub{font-size:10px;color:var(--ink-faint);margin-bottom:9px}
+  .zja-gd-list{display:flex;flex-direction:column;gap:9px}
+  .zja-gd-row{}
+  .zja-gd-top{display:flex;align-items:baseline;gap:6px}
+  .zja-gd-name{flex:1;min-width:0;font-size:11.5px;color:var(--ink);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .zja-gd-amt{font-size:11px;color:var(--g800);font-weight:800;font-variant-numeric:tabular-nums}
+  [data-theme="dark"] .zja-gd-amt{color:var(--g300)}
+  .zja-gd-bar{height:5px;border-radius:4px;background:var(--g200);overflow:hidden;margin-top:5px}
+  .zja-gd-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--g500),var(--g400));transition:width .5s ease}
+  .zja-gd-meta{display:flex;align-items:center;gap:8px;margin-top:5px;font-size:9.5px;color:var(--ink-faint)}
+  .zja-gd-price{font-variant-numeric:tabular-nums}
+  .zja-gd-chg{padding:1px 6px;border-radius:9px;font-weight:700}
+  .zja-gd-chg.up{color:#b0564c;background:rgba(200,80,70,.12)}
+  .zja-gd-chg.down{color:var(--g700);background:var(--g100)}
+  .zja-gd-chg.flat{color:var(--ink-faint);background:var(--g100)}
+  .zja-gd-empty{text-align:center;font-size:11px;color:var(--ink-faint);padding:10px 0;line-height:1.6}
+  .zja-gd-foot{text-align:center;font-size:9.5px;color:var(--ink-faint);margin-top:9px;letter-spacing:.04em}
+
+  @media (max-width:360px){.zja-kpi b{font-size:14px}.zja-brief-txt{font-size:13px}.zja-hero-num{font-size:27px}.zja-fc-gap{font-size:9px}.zja-health-txt{font-size:10px}.zja-rh-lb{font-size:6px}.zja-gd-name{font-size:11px}}
   @media (prefers-reduced-motion:reduce){.zja-fab-dot{animation:none}.zja-bar,.zja-ring-fg{transition:none}.zja-mask.open,.zja-sheet{animation:none}}
 </style>
 
@@ -26894,6 +26917,14 @@ window.onerror = function (msg, url, line) {
     <div class="zja-growth" id="zjaGrowth">
       <span class="zja-growth-ic">📈</span>
       <div class="zja-growth-t" id="zjaGrowthText">本周和上周比一比，看看生意在往哪走。</div>
+    </div>
+
+    <!-- v5：进货货品 / 成本结构 -->
+    <div class="zja-goods">
+      <div class="zja-gd-hd"><span>常进的货 · 成本在哪</span><em id="zjaGdPeriod">近 30 天</em></div>
+      <div class="zja-gd-sub" id="zjaGdSub">从送货单里替你算的</div>
+      <div class="zja-gd-list" id="zjaGdList"></div>
+      <div class="zja-gd-foot" id="zjaGdFoot">货品明细只读本机 · 单价涨跌帮你盯着成本</div>
     </div>
 
     <div class="zja-brief">
@@ -27005,6 +27036,36 @@ window.onerror = function (msg, url, line) {
     if (!date) return null;
     return { date: date, total: r2(tm ? (parseFloat(tm[1]) || 0) : 0) };
   }
+  // v5：解析一张送货单里的货品行 → [{name, price, sub}]
+  function parseGoods(n) {
+    var s = String(n.text || '');
+    if (s.indexOf('【送货清单存档】') === -1) return [];
+    var date = inLine(s, '日期') || (n.createdAt ? dateKey(new Date(n.createdAt)) : '');
+    var lines = s.split('\n'), out = [], inBody = false;
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i].trim();
+      if (ln.indexOf('货品名称') !== -1 && ln.indexOf('规格') !== -1) { inBody = true; continue; }
+      if (ln.indexOf('----') !== -1) { inBody = false; continue; }
+      if (!inBody || !ln) continue;
+      var c = ln.split('|');
+      if (c.length < 5) continue;
+      var name = c[0].trim();
+      if (!name) continue;
+      var priceTxt = c[2].trim(), subTxt = c[4].trim();
+      var pm = priceTxt.match(/[0-9]+(?:\.[0-9]+)?/);
+      var sm = subTxt.match(/[0-9]+(?:\.[0-9]+)?/);
+      var price = pm ? parseFloat(pm[0]) : 0;
+      var sub = sm ? parseFloat(sm[0]) : 0;
+      // 小计缺失时尝试 单价×数量
+      if (!sub && price) {
+        var qm = c[3].match(/[0-9]+(?:\.[0-9]+)?/);
+        if (qm) sub = r2(price * parseFloat(qm[0]));
+      }
+      if (sub > 0) out.push({ name: name, price: r2(price), sub: r2(sub), date: date });
+    }
+    return out;
+  }
+  function numOf(x) { var m = String(x || '').match(/[0-9]+(?:\.[0-9]+)?/); return m ? parseFloat(m[0]) : 0; }
   function goal() {
     try { return Math.max(0, Number(localStorage.getItem(GOAL_KEY)) || 0); } catch (e) { return 0; }
   }
@@ -27076,12 +27137,41 @@ window.onerror = function (msg, url, line) {
       if (c.date >= w1.start && c.date <= w1.end) lastWeekIn += c.amount;
     });
 
+    // v5：近 30 天进货货品聚合 → 常进货 TOP + 最近单价涨跌
+    var gmap = {};
+    notes.forEach(function (n) {
+      if (n && n.status !== 'trash') {
+        var gs = parseGoods(n);
+        for (var gi = 0; gi < gs.length; gi++) {
+          var g = gs[gi];
+          if (g.date && g.date < sinceKey) continue;
+          var key = g.name;
+          if (!gmap[key]) gmap[key] = { name: key, total: 0, count: 0, prices: [] };
+          gmap[key].total = r2(gmap[key].total + g.sub);
+          gmap[key].count++;
+          if (g.price > 0) gmap[key].prices.push({ price: g.price, date: g.date || '' });
+        }
+      }
+    });
+    var goodsArr = Object.keys(gmap).map(function (k) {
+      var o = gmap[k];
+      o.prices.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+      o.lastPrice = o.prices.length ? o.prices[o.prices.length - 1].price : 0;
+      var prev = o.prices.length > 1 ? o.prices[o.prices.length - 2].price : 0;
+      o.prevPrice = prev;
+      o.chg = (prev > 0 && o.lastPrice > 0) ? r2((o.lastPrice - prev) / prev * 100) : 0;
+      o.hasChg = prev > 0 && o.lastPrice > 0 && Math.abs(o.chg) >= 0.5;
+      return o;
+    }).sort(function (a, b) { return b.total - a.total; });
+    var goodsTotal = goodsArr.reduce(function (a, o) { return a + o.total; }, 0);
+
     return {
       today: today, todayIn: r2(todayIn), yesterdayIn: r2(yestIn), todayOut: r2(todayOut),
       todayNet: r2(todayIn - todayOut), todayCashN: todayCashN, jielong: jielong, todo: todo,
       days: days, methodArr: methodArr,
       hours: hours, hourCnt: hourCnt, timed: timed, peakStart: peakStart, peakSum: r2(peakSum), peakPct: peakPct,
-      weekIn: r2(weekIn), lastWeekIn: r2(lastWeekIn)
+      weekIn: r2(weekIn), lastWeekIn: r2(lastWeekIn),
+      goods: goodsArr, goodsTotal: r2(goodsTotal)
     };
   }
 
@@ -27170,6 +27260,17 @@ window.onerror = function (msg, url, line) {
       var rate = Math.round(s.todayNet / s.todayIn * 100);
       if (rate >= 60) out.push({ ic: '🌿', t: '净利率 ' + rate + '%', sub: '进货控制得好，利润留住了' });
       else if (rate < 30) out.push({ ic: '📉', t: '净利率只有 ' + rate + '%', sub: '进货占比偏高，留意毛利' });
+    }
+    // v5：货品单价涨跌——成本异动主动提醒
+    if (s.goods && s.goods.length) {
+      var upGoods = s.goods.filter(function (o) { return o.hasChg && o.chg > 0; });
+      if (upGoods.length) {
+        var ug = upGoods.sort(function (a, b) { return b.chg - a.chg; })[0];
+        out.push({ ic: '⚠️', t: ug.name + ' 进价涨了 ' + ug.chg.toFixed(0) + '%', sub: '从 ¥' + ug.prevPrice + ' 到 ¥' + ug.lastPrice + '，问问送货商' });
+      } else if (s.goods.length) {
+        var tg = s.goods[0];
+        out.push({ ic: '📦', t: '进货花得最多的是' + tg.name, sub: '近30天 ' + money(tg.total) + '，占总进货 ' + (s.goodsTotal > 0 ? Math.round(tg.total / s.goodsTotal * 100) : 0) + '%' });
+      }
     }
     if (s.jielong > 0) out.push({ ic: '📋', t: '接龙存了 ' + s.jielong + ' 单', sub: '早点发车，别误了取餐' });
     if (s.todayIn > 0 && s.yesterdayIn > 0) {
@@ -27307,6 +27408,17 @@ window.onerror = function (msg, url, line) {
   function renderInsights(s, fc, h) {
     var box = $('zjaIns'); if (!box) return;
     var list = insightsOf(s, fc, h);
+    // v5：成本上涨是第一优先级——若 insightsOf 已生成涨价洞察，则把它顶到最前，不重复添加
+    if (s.goods && s.goods.length) {
+      var up = s.goods.filter(function (o) { return o.hasChg && o.chg > 0; }).sort(function (a, b) { return b.chg - a.chg; });
+      if (up.length) {
+        var idx = -1;
+        for (var li = 0; li < list.length; li++) { if (list[li].ic === '⚠️') { idx = li; break; } }
+        var top = { ic: '⚠️', t: up[0].name + ' 进价涨了 ' + up[0].chg.toFixed(0) + '%', sub: '¥' + up[0].prevPrice + '→¥' + up[0].lastPrice + '，问问送货商' };
+        if (idx >= 0) list.splice(idx, 1);
+        list.unshift(top);
+      }
+    }
     // v4：把黄金时段与周成长插到洞察最前（有数据才插）
     if (s.timed >= 3 && s.peakPct > 0) {
       var ps = s.peakStart, pe = (ps + 2) % 24;
@@ -27318,7 +27430,7 @@ window.onerror = function (msg, url, line) {
       if (wd > 0) list.unshift({ ic: '📈', t: '本周比上周同期多收 ' + money(wd) + '（' + wp + '%）', sub: '生意在往上走，保持住' });
       else if (wd < 0) list.unshift({ ic: '📉', t: '本周比上周同期少收 ' + money(-wd) + '（' + wp + '%）', sub: '找找原因，别慌' });
     }
-    box.innerHTML = list.slice(0, 4).map(function (x) {
+    box.innerHTML = list.slice(0, 5).map(function (x) {
       return '<div class="zja-in"><span class="zja-in-ic">' + x.ic + '</span>' +
         '<span><b>' + x.t + '</b><small>' + x.sub + '</small></span></div>';
     }).join('');
@@ -27366,13 +27478,42 @@ window.onerror = function (msg, url, line) {
       txt.innerHTML = '📊 本周和上周同期持平，都是 <b>' + money(s.weekIn) + '</b>。';
     }
   }
+  function renderGoods(s) {
+    var list = $('zjaGdList'), sub = $('zjaGdSub');
+    if (!list) return;
+    var arr = (s.goods || []).slice(0, 4);
+    if (!arr.length) {
+      list.innerHTML = '<div class="zja-gd-empty">存过送货单后，这里会替你列出常进的货<br>和它们的单价涨跌，成本一眼看清。</div>';
+      if (sub) sub.textContent = '从送货单里替你算的';
+      return;
+    }
+    if (sub) sub.textContent = '共 ' + s.goods.length + ' 样货 · 近 30 天进货 ' + money(s.goodsTotal);
+    var max = arr[0].total || 1;
+    list.innerHTML = arr.map(function (o) {
+      var pct = Math.round(o.total / max * 100);
+      var meta = '<span class="zja-gd-price">进 ' + o.count + ' 次' + (o.lastPrice > 0 ? ' · 最近 ¥' + o.lastPrice : '') + '</span>';
+      if (o.hasChg) {
+        var cls = o.chg > 0 ? 'up' : 'down';
+        var arrow = o.chg > 0 ? '↑' : '↓';
+        meta += '<span class="zja-gd-chg ' + cls + '">' + arrow + ' ' + Math.abs(o.chg).toFixed(0) + '%</span>';
+      }
+      return '<div class="zja-gd-row">' +
+        '<div class="zja-gd-top"><span class="zja-gd-name">' + escapeGoodsName(o.name) + '</span>' +
+        '<span class="zja-gd-amt">' + money(o.total) + '</span></div>' +
+        '<div class="zja-gd-bar"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="zja-gd-meta">' + meta + '</div></div>';
+    }).join('');
+  }
+  function escapeGoodsName(s) {
+    return String(s || '').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+  }
   function render() {
     var s = snapshot();
     renderFab(s); renderHero(s);
     var fc = renderForecast(s);
     var h = renderHealth(s, fc);
     renderInsights(s, fc, h);
-    renderRhythm(s); renderGrowth(s);
+    renderRhythm(s); renderGrowth(s); renderGoods(s);
     var brief = $('zjaBrief'); if (brief) brief.innerHTML = briefText(s);
     var t = $('zjaTime');
     if (t) { var now = new Date(); t.textContent = (now.getMonth() + 1) + '月' + now.getDate() + '日 · 周' + ['日','一','二','三','四','五','六'][now.getDay()]; }
@@ -27481,6 +27622,11 @@ window.onerror = function (msg, url, line) {
       lines.push(d > 0 ? '本周比上周同期多收 ' + money(d) + '，稳步向上。' : d < 0 ? '本周比上周同期少收 ' + money(-d) + '，加把劲。' : '本周和上周持平。');
     }
     if (s.timed >= 3 && s.peakPct > 0) lines.push('最忙的一段是 ' + pad(s.peakStart) + '点到' + pad((s.peakStart + 3) % 24) + '点，占了 ' + s.peakPct + '% 的进账。');
+    if (s.goods && s.goods.length) {
+      var up = s.goods.filter(function (o) { return o.hasChg && o.chg > 0; }).sort(function (a, b) { return b.chg - a.chg; });
+      if (up.length) lines.push(up[0].name + ' 进价涨到 ¥' + up[0].lastPrice + '（+' + up[0].chg.toFixed(0) + '%），记着问问送货商。');
+      else lines.push('进货花得最多的是' + s.goods[0].name + '，近30天 ' + money(s.goods[0].total) + '。');
+    }
     if (s.jielong > 0) lines.push('接龙 ' + s.jielong + ' 单。');
     if (h.score !== null) lines.push('今日经营体温 ' + h.score + ' 分（' + h.grade + '）。');
     return lines.join('\n');
@@ -27577,7 +27723,7 @@ window.onerror = function (msg, url, line) {
     });
   } catch (e) {}
 
-  window.ZJAdvisor = { render: render, snapshot: snapshot, forecast: forecastOf, health: healthOf, insights: insightsOf, suggestGoal: suggestGoal, diary: diaryText, open: openSheet, close: closeSheet };
+  window.ZJAdvisor = { render: render, snapshot: snapshot, forecast: forecastOf, health: healthOf, insights: insightsOf, suggestGoal: suggestGoal, diary: diaryText, parseGoods: parseGoods, open: openSheet, close: closeSheet };
 })();
 </script>
 
