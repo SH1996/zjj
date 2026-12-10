@@ -1087,6 +1087,28 @@
   }
   .shop-total b{font-size:20px;font-weight:600;color:var(--g700);}
   .shop-total-unit{font-size:12px;color:var(--ink-faint);}
+  /* ===== 进价记忆：这一行上次什么价，当场对 ===== */
+  .shop-memo{
+    display:flex;align-items:flex-start;gap:7px;margin:0 0 10px;padding:8px 11px;border-radius:11px;
+    background:var(--g100);border:1px solid var(--line-soft);
+    font-size:11.5px;line-height:1.55;color:var(--ink-soft);
+    animation:shopMemoIn .18s ease;
+  }
+  .shop-memo[hidden]{display:none;}
+  .shop-memo b{color:var(--g800);font-weight:800;font-variant-numeric:tabular-nums;}
+  .shop-memo .memo-ic{flex:none;font-size:13px;line-height:1.4;}
+  .shop-memo.up{background:rgba(200,86,76,.09);border-color:rgba(200,86,76,.26);color:#9c4a41;}
+  .shop-memo.up b{color:#b0564c;}
+  [data-theme="dark"] .shop-memo.up{color:#e0a79f;}
+  [data-theme="dark"] .shop-memo.up b{color:#f0b6ad;}
+  .shop-memo.down{background:rgba(95,143,87,.1);border-color:rgba(95,143,87,.24);}
+  .shop-memo.down b{color:var(--g700);}
+  @keyframes shopMemoIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+  .shop-total-sum{
+    margin-right:auto;padding:2px 9px;border-radius:10px;font-size:11px;font-weight:800;
+    color:#b0564c;background:rgba(200,86,76,.1);letter-spacing:.01em;
+  }
+  .shop-total-sum[hidden]{display:none;}
   .shop-actions{display:flex;gap:8px;margin-top:14px;}
 
   /* ===== 送货单拍照识别 ===== */
@@ -1094,6 +1116,20 @@
     margin:0 0 14px;padding:12px;border:1px dashed var(--g300);border-radius:14px;
     background:var(--g100);
   }
+  .shop-scan:not([open]){padding:0;border-style:dashed;background:transparent;}
+  .shop-scan[open]{padding:12px;}
+  .shop-scan-sum{
+    list-style:none;display:flex;align-items:center;gap:7px;cursor:pointer;
+    padding:11px 12px;font-size:12px;font-weight:700;color:var(--g700);letter-spacing:.03em;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .shop-scan-sum::-webkit-details-marker{display:none;}
+  .shop-scan[open] .shop-scan-sum{padding:0 2px 10px;}
+  .shop-scan-sum em{margin-left:auto;font-style:normal;font-size:10.5px;font-weight:600;color:var(--ink-faint);letter-spacing:.04em;}
+  .shop-scan-sum .chev{width:14px;height:14px;flex:none;color:var(--ink-faint);transition:transform .2s;}
+  .shop-scan[open] .shop-scan-sum .chev{transform:rotate(180deg);}
+  .shop-scan-ic{font-size:14px;line-height:1;}
+  .shop-scan-body{animation:shopMemoIn .18s ease;}
   .shop-scan-title{font-size:12px;letter-spacing:.08em;color:var(--g700);margin:0 0 9px;line-height:1.6;}
   .shop-scan-btns{display:flex;gap:8px;flex-wrap:wrap;}
   .shop-scan-btn{
@@ -4410,8 +4446,15 @@ html[data-daypart="dusk"] .stage-kicker,html[data-daypart="night"] .stage-kicker
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
-    <div class="shop-scan">
-      <p class="shop-scan-title">拍照识别送货单 · 支持一次多张，AI 会合并成一份清单</p>
+    <details class="shop-scan" id="shopScanBox">
+      <summary class="shop-scan-sum">
+        <span class="shop-scan-ic">📷</span>
+        <span>拍照识单 / 口述一单</span>
+        <em>AI 自动填表</em>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <div class="shop-scan-body">
+      <p class="shop-scan-title">支持一次多张，AI 会合并成一份清单；也能口述，说一遍就成单。</p>
       <div class="shop-scan-btns">
         <button class="shop-scan-btn" id="shopPickBtn" type="button">选择 / 拍照图片</button>
         <button class="shop-scan-btn solid" id="shopScanBtn" type="button">✨ AI 识别并填入表格</button>
@@ -4419,10 +4462,12 @@ html[data-daypart="dusk"] .stage-kicker,html[data-daypart="night"] .stage-kicker
       <input type="file" id="shopPhotoFile" accept="image/*" multiple style="display:none;">
       <div class="shop-photos" id="shopPhotos"></div>
       <div class="shop-scan-status" id="shopScanStatus" role="status" aria-live="polite">选择送货单照片后点「AI 识别」，结果会填入下方表格，核对无误再保存。图片只发送给模型、不存本机。</div>
-    </div>
+      </div>
+    </details>
     <div class="shop-fields">
       <label class="field"><span>日期</span><input type="date" id="shopDate"></label>
-      <label class="field"><span>送货商</span><input type="text" id="shopCust" placeholder="送货商名称（公司/店铺/人名）" autocomplete="off"></label>
+      <label class="field"><span>送货商</span><input type="text" id="shopCust" placeholder="送货商名称（公司/店铺/人名）" autocomplete="off" list="shopVendors"></label>
+      <datalist id="shopVendors"></datalist>
       <label class="field"><span>送货商的联系方式</span><input type="text" id="shopPhone" placeholder="手机号 / 电话" autocomplete="off"></label>
     </div>
     <div class="shop-table-head">
@@ -4431,7 +4476,8 @@ html[data-daypart="dusk"] .stage-kicker,html[data-daypart="night"] .stage-kicker
     <div class="shop-rows" id="shopRows"></div>
     <button class="shop-add" id="shopAdd" type="button">＋ 添加货品</button>
     <p class="shop-tip">小计 = 单价 × 数量，会自动算；有抹零就改小计那格。</p>
-    <div class="shop-total">总计金额：<b id="shopTotal">0</b><span class="shop-total-unit"> 元</span></div>
+    <div class="shop-memo" id="shopMemo" role="status" aria-live="polite" hidden></div>
+    <div class="shop-total"><span class="shop-total-sum" id="shopMemoSum" hidden></span>总计金额：<b id="shopTotal">0</b><span class="shop-total-unit"> 元</span></div>
     <div class="shop-actions">
       <button class="m-btn" id="shopCancel" type="button">取消</button>
       <button class="m-btn solid" id="shopSave" type="button">保存清单</button>
@@ -19234,6 +19280,227 @@ window.onerror = function (msg, url, line) {
     els.shopTotal.textContent = fmtMoney(total);
   }
 
+  /* ===== 进价记忆 v9：别等月底报表，签字这一刻就该知道贵没贵 =====
+   * 只做一条规矩：同货、同规格、同送货商，才拿上次的价来比。
+   * 换了规格或换了送货商，只报「上次是多少」当参考，绝不喊涨——
+   * 不同家的报价本来就不是一个东西，吓人一次，这功能就没人信了。 */
+  var shopMemoIdx = null;
+  var shopFocusRow = null;
+
+  function shopMoneyN(n) {
+    var v = Number(n) || 0;
+    return v.toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1');
+  }
+  function shopKeyName(s) {
+    // 只做「空格 / 全半角括号」的归一，不剥括号里的字：
+    // 「白菜」和「白菜（大）」是两种货，混在一起比价就会冤枉送货商。
+    return String(s == null ? '' : s).replace(/[\s　]+/g, '')
+      .replace(/（/g, '(').replace(/）/g, ')').toLowerCase();
+  }
+  function shopKeySpec(s) {
+    return String(s == null ? '' : s).replace(/[\s　]+/g, '').toLowerCase();
+  }
+  function shopNumOf(v) {
+    var n = parseFloat(String(v == null ? '' : v).replace(/[^\d.\-]/g, ''));
+    return isNaN(n) ? 0 : n;
+  }
+  function shopDateShort(d) {
+    var m = String(d || '').match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    return m ? (+m[2]) + '/' + (+m[3]) : '';
+  }
+
+  function shopMemoBuild() {
+    var map = {}, vendors = [], notes = state.notes || [];
+    for (var i = 0; i < notes.length; i++) {
+      var n = notes[i];
+      if (!n || !n.text || n.deletedAt) continue;
+      if (shopEditId && n.id === shopEditId) continue;
+      if (!isShopBillText(n.text)) continue;
+      var b = parseShopBillText(n.text);
+      if (!b) continue;
+      var who = String(b.customer || '').trim();
+      if (who && vendors.indexOf(who) < 0) vendors.push(who);
+      for (var r = 0; r < b.rows.length; r++) {
+        var row = b.rows[r];
+        var p = shopNumOf(row.price);
+        if (!(p > 0)) continue;
+        var k = shopKeyName(row.name);
+        if (!k) continue;
+        (map[k] || (map[k] = [])).push({
+          price: p,
+          who: who,
+          whoKey: shopKeyName(who),
+          spec: shopKeySpec(row.spec),
+          specRaw: String(row.spec || '').trim(),
+          date: String(b.date || ''),
+          createdAt: String(n.createdAt || '')
+        });
+      }
+    }
+    Object.keys(map).forEach(function (k) {
+      map[k].sort(function (a, b2) {
+        var ka = a.date || a.createdAt, kb = b2.date || b2.createdAt;
+        return ka < kb ? -1 : ka > kb ? 1 : 0;
+      });
+    });
+    shopMemoIdx = map;
+
+    // 送货商能补全，电话就不会每次重打一遍
+    var dl = $('shopVendors');
+    if (dl) {
+      dl.innerHTML = vendors.slice(-40).map(function (v) {
+        return '<option value="' + escapeHTML(v) + '"></option>';
+      }).join('');
+    }
+  }
+
+  /* 找这一行的参照价。
+   * strong=true 才允许报涨跌；loose=true 表示规格对不上，只给参考。 */
+  function shopMemoLookup(name, spec, who) {
+    if (!shopMemoIdx) return null;
+    var all = shopMemoIdx[shopKeyName(name)];
+    if (!all || !all.length) return null;
+    var specK = shopKeySpec(spec), whoK = shopKeyName(who);
+    var same = [];
+    for (var i = 0; i < all.length; i++) if (all[i].spec === specK) same.push(all[i]);
+    if (!same.length) return { loose: true, last: all[all.length - 1] };
+    if (whoK) {
+      var mine = [];
+      for (var j = 0; j < same.length; j++) if (same[j].whoKey === whoK) mine.push(same[j]);
+      if (mine.length) return { strong: true, last: mine[mine.length - 1], count: mine.length };
+    }
+    // 这家没进过：只有当历史上只有一家时，才敢当作同一口径
+    var seen = [];
+    for (var q = 0; q < same.length; q++) {
+      if (same[q].whoKey && seen.indexOf(same[q].whoKey) < 0) seen.push(same[q].whoKey);
+    }
+    return {
+      strong: !whoK && seen.length <= 1,
+      last: same[same.length - 1],
+      count: same.length,
+      others: seen.length
+    };
+  }
+
+  function shopRowFields(row) {
+    if (!row) return null;
+    var q = function (sel) { var e = row.querySelector(sel); return e ? e.value : ''; };
+    return {
+      name: q('.si-name').trim(),
+      spec: q('.si-spec').trim(),
+      price: shopNumOf(q('.si-price')),
+      count: shopNumOf(q('.si-count'))
+    };
+  }
+
+  function renderShopMemo() {
+    var box = $('shopMemo');
+    if (!box) return;
+    var row = shopRowOf(document.activeElement);
+    if (!row || !document.contains(row)) row = shopFocusRow;
+    if (!row || !document.contains(row)) { box.hidden = true; box.innerHTML = ''; return; }
+    var f = shopRowFields(row);
+    if (!f || !f.name) { box.hidden = true; box.innerHTML = ''; return; }
+    var who = els.shopCust ? els.shopCust.value.trim() : '';
+    var hit = shopMemoLookup(f.name, f.spec, who);
+    box.hidden = false;
+    if (!hit) {
+      box.className = 'shop-memo';
+      box.innerHTML = '<span class="memo-ic">🧾</span><span>第一次进「' + escapeHTML(f.name) +
+        '」，存下后就有价底了，下次自动替你盯。</span>';
+      return;
+    }
+    var last = hit.last;
+    var when = shopDateShort(last.date);
+    var base = '上次' + (last.who ? ' ' + escapeHTML(last.who) : '') +
+      ' <b>¥' + shopMoneyN(last.price) + '</b>' +
+      (when ? '（' + when + '）' : '') +
+      (last.specRaw ? ' · ' + escapeHTML(last.specRaw) : '');
+
+    if (hit.loose) {
+      box.className = 'shop-memo';
+      box.innerHTML = '<span class="memo-ic">📏</span><span>「' + escapeHTML(f.name) + '」' + base +
+        '，但规格不同，只作参考、不喊涨跌。</span>';
+      return;
+    }
+    if (!hit.strong) {
+      box.className = 'shop-memo';
+      box.innerHTML = '<span class="memo-ic">↔️</span><span>「' + escapeHTML(f.name) + '」' + base +
+        '；这家第一次进，先按参考价看。</span>';
+      return;
+    }
+    var tail = '';
+    var cls = 'shop-memo';
+    if (f.price > 0) {
+      var diff = f.price - last.price;
+      var pct = diff / last.price * 100;
+      if (Math.abs(pct) < 0.5) {
+        tail = '，和上次一个价';
+      } else if (diff > 0) {
+        cls = 'shop-memo up';
+        tail = '，贵了 <b>' + Math.abs(pct).toFixed(0) + '%</b>' +
+          (f.count > 0 ? ' · 这行多花 <b>¥' + shopMoneyN(diff * f.count) + '</b>' : '');
+      } else {
+        cls = 'shop-memo down';
+        tail = '，便宜了 <b>' + Math.abs(pct).toFixed(0) + '%</b>' +
+          (f.count > 0 ? ' · 这行省 <b>¥' + shopMoneyN(-diff * f.count) + '</b>' : '');
+      }
+    }
+    var ic = cls.indexOf('up') > 0 ? '⚠️' : cls.indexOf('down') > 0 ? '✅' : '🧾';
+    box.className = cls;
+    box.innerHTML = '<span class="memo-ic">' + ic + '</span><span>「' + escapeHTML(f.name) + '」' + base +
+      (hit.count > 1 ? '（第 ' + hit.count + ' 次进）' : '') + tail + '</span>';
+  }
+
+  function shopMemoUps(rows, who) {
+    var n = 0, extra = 0;
+    for (var i = 0; i < (rows || []).length; i++) {
+      var r = rows[i];
+      var p = shopNumOf(r.price);
+      if (!(p > 0)) continue;
+      var hit = shopMemoLookup(r.name, r.spec, who);
+      if (!hit || !hit.strong || hit.loose) continue;
+      var d = p - hit.last.price;
+      if (d > 0.0001) {
+        n++;
+        extra += d * Math.max(0, shopNumOf(r.count));
+      }
+    }
+    return { n: n, extra: extra };
+  }
+
+  function renderShopMemoSum() {
+    var el = $('shopMemoSum');
+    if (!el || !els.shopRows) return;
+    var who = els.shopCust ? els.shopCust.value.trim() : '';
+    var rowEls = els.shopRows.querySelectorAll('.shop-tr');
+    var n = 0, extra = 0;
+    for (var i = 0; i < rowEls.length; i++) {
+      var f = shopRowFields(rowEls[i]);
+      if (!f || !f.name || !(f.price > 0)) continue;
+      var hit = shopMemoLookup(f.name, f.spec, who);
+      if (!hit || !hit.strong || hit.loose) continue;
+      var d = f.price - hit.last.price;
+      if (d > 0.0001) { n++; extra += d * Math.max(0, f.count); }
+    }
+    if (!n) { el.hidden = true; el.textContent = ''; return; }
+    el.hidden = false;
+    el.textContent = n + ' 样比上次贵' + (extra > 0.005 ? ' · 多花 ¥' + shopMoneyN(extra) : '');
+  }
+
+  function shopVendorPhone(who) {
+    var key = shopKeyName(who), notes = state.notes || [], best = null;
+    for (var i = 0; i < notes.length; i++) {
+      var n = notes[i];
+      if (!n || !n.text || n.deletedAt || !isShopBillText(n.text)) continue;
+      var b = parseShopBillText(n.text);
+      if (!b || !b.phone) continue;
+      if (shopKeyName(b.customer) !== key) continue;
+      if (!best || String(b.date || '') >= String(best.date || '')) best = { date: b.date, phone: b.phone };
+    }
+    return best ? best.phone : '';
+  }
+
   /* 新建或改一张已存档的送货单。
    * 改单绝不再让用户在纯文本里动分隔符——那是「删一行说明，整张单从账上消失」的根源。
    * 传 id 就用表格预填原数据，保存时回写同一条记录（不新建、不归集）。 */
@@ -19263,6 +19530,12 @@ window.onerror = function (msg, url, line) {
     }
     if (!els.shopRows.children.length) addShopRow();
     recalcShopTotal();
+    // 进价记忆：整张单开好之后再建索引，改单时排除自己
+    shopFocusRow = null;
+    shopMemoBuild();
+    var memoBox = $('shopMemo');
+    if (memoBox) { memoBox.hidden = true; memoBox.innerHTML = ''; }
+    renderShopMemoSum();
 
     var h = document.querySelector('.shop-head h3');
     if (h) h.textContent = shopEditId ? '修改送货单' : '送货清单存档';
@@ -19334,6 +19607,11 @@ window.onerror = function (msg, url, line) {
     }
     total = Math.round(total * 100) / 100;
     if (!(total > 0) && !window.confirm('这张单的总计是 0 元，确认要存吗？')) return;
+    // 存之前把"比上次贵"的账算出来，跟着提示一起说
+    var memoUps = shopMemoUps(rows, customer);
+    var memoMsg = memoUps.n
+      ? '；' + memoUps.n + ' 样比上次贵' + (memoUps.extra > 0.005 ? ' ¥' + shopMoneyN(memoUps.extra) : '')
+      : '';
 
     // 改一张已存档的单：回写同一条记录，不新建、不归集
     if (shopEditId) {
@@ -19347,7 +19625,7 @@ window.onerror = function (msg, url, line) {
       scheduleSync();
       render();
       closeShopBill(true);
-      toast(okEditOne ? '已保存修改' : '改动没写进本机存储（空间可能满了），刷新会回到改之前');
+      toast(okEditOne ? '已保存修改' + memoMsg : '改动没写进本机存储（空间可能满了），刷新会回到改之前');
       return;
     }
 
@@ -19357,7 +19635,7 @@ window.onerror = function (msg, url, line) {
       toast('这张单没写进本机存储（空间可能满了），刷新会丢，请先到设置导出备份');
       return;
     }
-    toast(res.merged ? '已追加到当天该送货商的清单（新的一批）' : '送货清单已存档');
+    toast((res.merged ? '已追加到当天该送货商的清单（新的一批）' : '送货清单已存档') + memoMsg);
   }
 
   /* =========================================================
@@ -19577,6 +19855,8 @@ window.onerror = function (msg, url, line) {
     }
     if (!rows.length) addShopRow();
     recalcShopTotal();
+    // AI 回填不触发 input 事件，这里补一次"哪几样比上次贵"
+    renderShopMemoSum();
     return rows.length;
   }
 
@@ -24391,7 +24671,7 @@ window.onerror = function (msg, url, line) {
     if (els.baseAmount) els.baseAmount.addEventListener('keydown', function (e) { if (e.key === 'Enter') saveBase(); });
     if ($('shopClose')) $('shopClose').addEventListener('click', function () { closeShopBill(); });
     if ($('shopCancel')) $('shopCancel').addEventListener('click', function () { closeShopBill(); });
-    els.shopAdd.addEventListener('click', function () { addShopRow(); recalcShopTotal(); });
+    els.shopAdd.addEventListener('click', function () { addShopRow(); recalcShopTotal(); renderShopMemoSum(); });
     els.shopSave.addEventListener('click', shopBillSave);
 
     // 送货单拍照识别
@@ -24428,7 +24708,32 @@ window.onerror = function (msg, url, line) {
         recalcShopRow(shopRowOf(t));
       }
       recalcShopTotal();
+      if (t && t.classList && (t.classList.contains('si-name') || t.classList.contains('si-price') ||
+        t.classList.contains('si-spec') || t.classList.contains('si-count'))) {
+        shopFocusRow = shopRowOf(t) || shopFocusRow;
+        renderShopMemo();
+        renderShopMemoSum();
+      }
     });
+    els.shopRows.addEventListener('focusin', function (e) {
+      var row = shopRowOf(e.target);
+      if (!row) return;
+      shopFocusRow = row;
+      renderShopMemo();
+    });
+    // 换个送货商，价比的对象就换了；电话没填就替他从上一单里带出来
+    if (els.shopCust) {
+      els.shopCust.addEventListener('input', function () {
+        renderShopMemo();
+        renderShopMemoSum();
+      });
+      els.shopCust.addEventListener('change', function () {
+        var who = els.shopCust.value.trim();
+        if (!who || !els.shopPhone || els.shopPhone.value.trim()) return;
+        var ph = shopVendorPhone(who);
+        if (ph) els.shopPhone.value = ph;
+      });
+    }
     els.shopRows.addEventListener('click', function (e) {
       var t = e.target;
       if (t && t.classList && t.classList.contains('si-del')) {
@@ -24436,6 +24741,8 @@ window.onerror = function (msg, url, line) {
         if (row) {
           row.parentNode.removeChild(row);
           recalcShopTotal();
+          if (shopFocusRow && !document.contains(shopFocusRow)) shopFocusRow = null;
+          renderShopMemoSum();
         }
       }
     });
