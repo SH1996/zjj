@@ -1752,6 +1752,73 @@
   @keyframes jlFlowIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @keyframes jlTodoOut{to{opacity:0;transform:translateX(24px);max-height:0;margin:0;padding:0}}
   @keyframes jlSoftPulse{0%,100%{box-shadow:0 0 0 0 rgba(191,77,58,.22)}50%{box-shadow:0 0 0 6px rgba(191,77,58,0)}}
+  /* ===== 今日生意一屏：店铺账本范式重构 ===== */
+  @keyframes bstIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+  .bst-one{display:flex;flex-direction:column;gap:13px;padding-bottom:8px;}
+  .bst-one>*{animation:bstIn .44s cubic-bezier(.22,.61,.36,1) both;}
+  .bst-one>*:nth-child(2){animation-delay:.05s}
+  .bst-one>*:nth-child(3){animation-delay:.1s}
+  .bst-one>*:nth-child(4){animation-delay:.15s}
+  .bst-one>*:nth-child(5){animation-delay:.2s}
+  .bst-onehero{border-radius:18px;padding:20px 18px 18px;color:#fff;
+    background:linear-gradient(135deg,#0f7a54 0%,#12996a 55%,#38b98a 100%);
+    box-shadow:0 10px 26px -10px rgba(15,122,84,.55);position:relative;overflow:hidden;}
+  .bst-onehero:after{content:"";position:absolute;right:-30px;top:-44px;width:150px;height:150px;
+    border-radius:50%;background:rgba(255,255,255,.09);}
+  .bst-onehero-hi{font-size:12px;opacity:.92;letter-spacing:.03em;}
+  .bst-onehero-num{font-size:27px;font-weight:800;letter-spacing:-.5px;margin:6px 0 16px;position:relative;z-index:1;}
+  .bst-onehero-kpis{display:flex;gap:8px;position:relative;z-index:1;}
+  .bst-onehero-kpi{flex:1;text-align:center;background:rgba(255,255,255,.16);border-radius:11px;padding:9px 2px;}
+  .bst-onehero-kpi b{display:block;font-size:16px;line-height:1.2;font-weight:800;}
+  .bst-onehero-kpi span{font-size:10.5px;opacity:.86;}
+  .bst-brief{display:flex;align-items:center;gap:10px;border-radius:13px;padding:12px 13px;font-size:13px;
+    background:#eef7f0;border:1px solid #cfe6d5;color:#1c6b47;}
+  .bst-brief.off{background:#fff7e8;border-color:#f0d9a8;color:#9a6700;}
+  .bst-brief-ic{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;
+    background:currentColor;position:relative;}
+  .bst-brief-ic:after{content:"✓";color:#fff;font-size:13px;font-weight:800;}
+  .bst-brief.off .bst-brief-ic:after{content:"!";}
+  .bst-brief b{font-weight:700;}
+  .bst-brief em{font-style:normal;opacity:.82;font-size:11.5px;display:block;margin-top:1px;}
+  .bst-actions{display:flex;flex-direction:column;gap:9px;}
+  .bst-act{display:flex;align-items:center;gap:12px;border-radius:14px;background:var(--jl-panel,#fff);
+    border:1px solid var(--jl-line,#e6e9ee);padding:13px 14px;text-align:left;cursor:pointer;
+    transition:transform .14s,background .14s;}
+  .bst-act:active{transform:scale(.985);background:#f5faf7;}
+  .bst-act-ic{width:38px;height:38px;flex:none;border-radius:11px;display:grid;place-items:center;font-size:19px;background:#eef7f0;}
+  .bst-act:nth-child(2) .bst-act-ic{background:#fff4e5;}
+  .bst-act:nth-child(3) .bst-act-ic{background:#eef1fb;}
+  .bst-act-t{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0;}
+  .bst-act-t b{font-size:14px;color:var(--jl-ink,#1f2328);}
+  .bst-act-t em{font-size:11.5px;font-style:normal;color:var(--jl-soft,#8b949e);}
+  .bst-act-go{font-size:12px;color:#0f7a54;font-weight:700;flex:none;}
+  .bst-oneblk{border-radius:15px;background:var(--jl-panel,#fff);border:1px solid var(--jl-line,#e6e9ee);padding:14px;}
+  .bst-oneblk-h{display:flex;align-items:baseline;gap:9px;margin-bottom:11px;}
+  .bst-oneblk-h b{font-size:14px;color:var(--jl-ink,#1f2328);}
+  .bst-oneblk-h em{font-size:11px;font-style:normal;color:var(--jl-soft,#8b949e);}
+  .bst-flow{display:flex;flex-direction:column;gap:7px;}
+  .bst-flowrow{display:flex;align-items:center;gap:9px;border-radius:10px;padding:10px 11px;
+    border:1px solid var(--jl-line,#e6e9ee);width:100%;text-align:left;cursor:pointer;transition:background .14s;}
+  .bst-flowrow:active{background:#f5faf7;}
+  .bst-flowtag{font-size:10px;padding:2px 7px;border-radius:8px;flex:none;font-weight:700;}
+  .bst-flowtag.in{background:#eef7f0;color:#1c6b47;}
+  .bst-flowtag.out{background:#fff4e5;color:#9a6700;}
+  .bst-flowtx{flex:1;min-width:0;font-size:12.5px;color:var(--jl-ink,#1f2328);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .bst-flowtx small{display:block;color:var(--jl-soft,#8b949e);font-size:10.5px;}
+  .bst-flowamt{font-size:13px;font-weight:800;flex:none;}
+  .bst-flowamt.in{color:#1c6b47;}
+  .bst-flowamt.out{color:#9a6700;}
+  .bst-empty{padding:20px 12px;text-align:center;color:var(--jl-soft,#8b949e);font-size:12.5px;line-height:1.6;}
+  .bst-more{border-radius:15px;background:var(--jl-panel,#fff);border:1px solid var(--jl-line,#e6e9ee);overflow:hidden;}
+  .bst-more-t{width:100%;display:flex;align-items:center;justify-content:space-between;padding:13px 14px;
+    cursor:pointer;font-size:13px;color:var(--jl-soft,#6b7280);background:transparent;border:none;}
+  .bst-more-t.on{color:var(--jl-ink,#1f2328);}
+  .bst-more-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease;}
+  .bst-more-b.open{grid-template-rows:1fr;}
+  .bst-more-in{overflow:hidden;}
+  .bst-more-in .shop-hero{margin:0 12px 12px;}
+  .bst-more-cap{padding:4px 14px 12px;font-size:11px;color:var(--jl-soft,#8b949e);line-height:1.6;}
   /* ===== 今日一屏：自动驾驶看板 ===== */
   @keyframes jlOneIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
   @keyframes jlOneCardIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
@@ -18127,6 +18194,7 @@ window.onerror = function (msg, url, line) {
     soulSeed: 0,
     listLimit: LIST_PAGE,
     shopMode: false,
+    shopAdvOpen: false,   // 今日生意一屏「更多·完整账本」折叠状态
     loNoteId: null,       // 老铁当前对着哪条笔记说话
     loMode: null,         // 当前用的说法（story / news / ...）
     loWhy: '',            // 老铁为什么选这个说法
@@ -20155,12 +20223,8 @@ window.onerror = function (msg, url, line) {
     return html;
   }
 
-  function renderShopBoard() {
-    if (!els.shopBoard) return;
-    kbReleaseURLs();          // 重渲染前释放上一轮的 blob 地址
-    var f = shopFinance();
-    var CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
-
+  /* 今日生意一屏：完整账本（历史总览 + 三标签明细 + 异常记录），收进「更多」折叠里。底层功能原样保留。 */
+  function shopLegacyHTML(f, CHEV) {
     var netCls = f.net < 0 ? 'neg' : 'pos';
     var netSign = f.net < 0 ? '' : '+';
     // 毛利率没有正负号前缀，负毛利就是负百分比
@@ -20285,9 +20349,131 @@ window.onerror = function (msg, url, line) {
         '<div class="shop-bill-list" id="shopBillList">' + rowsHTML + '</div>' +
       '</div>';
 
-    els.shopBoard.innerHTML = hero + badHTML + bills;
+    return hero + badHTML + bills;
+  }
+
+  function renderShopBoard() {
+    if (!els.shopBoard) return;
+    kbReleaseURLs();          // 重渲染前释放上一轮的 blob 地址
+    var f = shopFinance();
+    var CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+    els.shopBoard.innerHTML = shopOneHTML(f, CHEV);
     hydrateKbMedia();
   }
+
+  /* 今日生意一屏：老板进店铺，先看到「今天」而不是一堆历史总账。
+     从上到下 = 今日总览 → 状态一句话 → 三个大动作 → 今天记的流水 → 更多（完整账本）。
+     底层收银 / 送货单 / 知识库 / 起始资金 / 异常记录全部保留，功能一个不删。 */
+  function shopOneHTML(f, CHEV) {
+    var today = todayStr();
+    var h = '<div class="bst-one">';
+
+    // 今日进货：只算今天的送货单
+    var todayOut = 0, todayBillN = 0;
+    for (var b = 0; b < f.bills.length; b++) {
+      if (String(f.bills[b].bill.date) === today) {
+        todayOut += f.bills[b].bill.total || 0;
+        todayBillN++;
+      }
+    }
+    var todayCashN = 0;
+    for (var c0 = 0; c0 < f.cash.length; c0++) if (f.cash[c0].date === today) todayCashN++;
+
+    // 1) 今日总览
+    h += '<div class="bst-onehero">' +
+      '<div class="bst-onehero-hi">早上好 · ' + (function(){var p=today.split("-");return p[1]+"月"+p[2]+"日";})() + ' · 今日生意</div>' +
+      '<div class="bst-onehero-num">今天收了 ' + money(f.todayIn) + '</div>' +
+      '<div class="bst-onehero-kpis">' +
+        '<div class="bst-onehero-kpi"><b>' + money(f.todayIn) + '</b><span>今日收银</span></div>' +
+        '<div class="bst-onehero-kpi"><b>' + money(todayOut) + '</b><span>今日进货</span></div>' +
+        '<div class="bst-onehero-kpi"><b>' + money(round2(f.todayIn - todayOut)) + '</b><span>今日净</span></div>' +
+        '<div class="bst-onehero-kpi"><b>' + money(f.balance) + '</b><span>累计结余</span></div>' +
+      '</div></div>';
+
+    // 2) 状态一句话
+    var recN = todayCashN + todayBillN;
+    var briefCls = (f.badCount || !f.base) ? ' off' : '';
+    var briefTxt = recN
+      ? '今天记了 ' + recN + ' 笔 · 收银 ' + todayCashN + ' · 进货 ' + todayBillN + ' 张'
+      : '今天还没记一笔，收了钱、进了货随手记一下';
+    var briefSub = [];
+    if (!f.base) briefSub.push('起始资金还没设');
+    if (f.badCount) briefSub.push(f.badCount + ' 条记录读不出来');
+    if (!briefSub.length) briefSub.push('往下点卡片就能记，月底账本自动算好');
+    h += '<div class="bst-brief' + briefCls + '"><span class="bst-brief-ic"></span>' +
+      '<span><b>' + briefTxt + '</b><em>' + escapeHTML(briefSub.join(' · ')) + '</em></span></div>';
+
+    // 3) 三个大动作
+    h += '<div class="bst-actions">' +
+      '<button type="button" class="bst-act" data-act="cash">' +
+        '<span class="bst-act-ic">💰</span><span class="bst-act-t"><b>收了一笔钱</b>' +
+        '<em>今天 ' + todayCashN + ' 笔 · 微信 / 支付宝 / 现金 一起记</em></span>' +
+        '<span class="bst-act-go">去收银 ›</span></button>' +
+      '<button type="button" class="bst-act" data-act="newbill">' +
+        '<span class="bst-act-ic">📦</span><span class="bst-act-t"><b>进了一批货</b>' +
+        '<em>今天 ' + todayBillN + ' 张 · 拍照 AI 识别或手填</em></span>' +
+        '<span class="bst-act-go">记一笔 ›</span></button>' +
+      '<button type="button" class="bst-act" data-act="kb-new">' +
+        '<span class="bst-act-ic">📒</span><span class="bst-act-t"><b>存条店铺知识</b>' +
+        '<em>共 ' + f.kbCount + ' 条 · 供应商 / 价格 / 送货习惯</em></span>' +
+        '<span class="bst-act-go">去记录 ›</span></button>' +
+      '</div>';
+
+    // 4) 今天记的：收银 + 送货单按时间混排
+    var flow = [];
+    for (var i = 0; i < f.cash.length; i++) {
+      var cc = f.cash[i];
+      if (cc.date !== today) continue;
+      var mix = [];
+      for (var p = 0; p < cc.parts.length; p++) {
+        mix.push(cc.parts[p].method + ' ' + fmtMoney(cc.parts[p].amount));
+      }
+      var ct = new Date(cc.noteRef && cc.noteRef.createdAt).getTime();
+      flow.push({ t: isNaN(ct) ? 0 : ct, kind: 'in', tag: '收',
+        title: mix.join(' / ') + (cc.note ? ' · ' + cc.note : ''),
+        sub: hmOf(cc.noteRef && cc.noteRef.createdAt) + ' · 收银',
+        amt: cc.amount, act: 'cash-edit', id: cc.id });
+    }
+    for (var j = 0; j < f.bills.length; j++) {
+      var it = f.bills[j], bb = it.bill;
+      if (String(bb.date) !== today) continue;
+      var nt = new Date(it.note && it.note.createdAt).getTime();
+      flow.push({ t: isNaN(nt) ? 0 : nt, kind: 'out', tag: '货',
+        title: (bb.customer || '未填送货商') + ' · ' + bb.rows.length + ' 行',
+        sub: hmOf(it.note && it.note.createdAt) + ' · 送货单',
+        amt: bb.total || 0, act: 'bill-edit', id: it.id });
+    }
+    flow.sort(function (a, b) { return b.t - a.t; });
+    h += '<section class="bst-oneblk"><div class="bst-oneblk-h"><b>今天记的</b>' +
+      '<em>按时间排，点一条就能改</em></div><div class="bst-flow">';
+    if (!flow.length) {
+      h += '<div class="bst-empty">今天还是空的。<br>上面点「收了一笔钱」或「进了一批货」开始记。</div>';
+    } else {
+      for (var q = 0; q < flow.length; q++) {
+        var fl = flow[q];
+        h += '<button type="button" class="bst-flowrow" data-act="' + fl.act + '" data-id="' + escapeHTML(fl.id) + '">' +
+          '<span class="bst-flowtag ' + fl.kind + '">' + fl.tag + '</span>' +
+          '<span class="bst-flowtx">' + escapeHTML(fl.title) + '<small>' + escapeHTML(fl.sub) + '</small></span>' +
+          '<span class="bst-flowamt ' + fl.kind + '">' + (fl.kind === 'in' ? '+' : '−') + money(fl.amt) + '</span>' +
+          '</button>';
+      }
+    }
+    h += '</div></section>';
+
+    // 5) 更多：完整账本（历史总览 + 三标签明细 + 异常记录）
+    var open = state.shopAdvOpen ? ' open' : '', on = state.shopAdvOpen ? ' on' : '';
+    h += '<div class="bst-more">' +
+      '<button type="button" class="bst-more-t' + on + '" data-act="shop-adv">' +
+      '<span>更多 · 完整账本 / 起始资金 / 异常记录</span><span class="jl-caret">' + (state.shopAdvOpen ? '⌃' : '⌄') + '</span></button>' +
+      '<div class="bst-more-b' + open + '"><div class="bst-more-in">' +
+      shopLegacyHTML(f, CHEV) +
+      '<div class="bst-more-cap">以上是全部历史记录。收银 / 送货单 / 知识库的增删改、起始资金、读不出的异常记录都在这里，功能没有删。</div>' +
+      '</div></div></div>';
+
+    h += '</div>';
+    return h;
+  }
+
 
   // ===== v14.2 知识库（店铺类）：文字 + 图片 / 语音 / 视频 =====
   var KB_TAG = '店铺知识库';
@@ -20995,6 +21181,16 @@ window.onerror = function (msg, url, line) {
       el = el.parentNode;
     }
     if (!act) return;
+    if (act === 'shop-adv') {
+      state.shopAdvOpen = !state.shopAdvOpen;
+      var mb = els.shopBoard && els.shopBoard.querySelector('.bst-more-b');
+      var mt = els.shopBoard && els.shopBoard.querySelector('.bst-more-t');
+      if (mb) mb.classList.toggle('open', state.shopAdvOpen);
+      if (mt) mt.classList.toggle('on', state.shopAdvOpen);
+      var caret = mt && mt.querySelector('.jl-caret');
+      if (caret) caret.textContent = state.shopAdvOpen ? '⌃' : '⌄';
+      return;
+    }
     if (act === 'tab-bill' || act === 'tab-cash' || act === 'tab-kb') {
       var want = act === 'tab-cash' ? 'cash' : (act === 'tab-kb' ? 'kb' : 'bill');
       if (shopListTab !== want) { shopListTab = want; openBills = {}; }
