@@ -26610,7 +26610,7 @@ window.onerror = function (msg, url, line) {
 
 </script>
 <style id="zja-advisor-style">
-  /* ===== 今日参谋台 v2：从看到数据 → 给决策 → 能执行 ===== */
+  /* ===== 今日参谋台 v3：预判 + 陪伴（预测/健康分/主动洞察/语音） ===== */
   .zja-fab{
     position:fixed;right:12px;bottom:calc(104px + env(safe-area-inset-bottom));z-index:70;
     display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 14px 8px 11px;
@@ -26747,7 +26747,50 @@ window.onerror = function (msg, url, line) {
   .zja-method-legend span{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:var(--ink-soft)}
   .zja-method-legend i{width:8px;height:8px;border-radius:2px;display:inline-block}
   .zja-foot{text-align:center;font-size:9.5px;color:var(--ink-faint);margin-top:14px;letter-spacing:.06em}
-  @media (max-width:360px){.zja-kpi b{font-size:14px}.zja-brief-txt{font-size:13px}.zja-hero-num{font-size:27px}}
+
+  /* ===== v3 跨越：预判 + 陪伴 ===== */
+  .zja-fc{display:flex;align-items:center;gap:10px;margin-top:10px;padding:11px 13px;border-radius:13px;
+    background:linear-gradient(100deg,rgba(226,192,105,.14),var(--g100));border:1px solid var(--line-soft)}
+  .zja-fc-ic{font-size:18px;flex:none}
+  .zja-fc-t{flex:1;min-width:0;font-size:11px;color:var(--ink-soft);line-height:1.5}
+  .zja-fc-t b{color:#9a7a2f;font-weight:800;font-size:13px}
+  [data-theme="dark"] .zja-fc-t b{color:#e2c069}
+  .zja-fc-gap{font-size:10px;color:var(--ink-faint);white-space:nowrap;text-align:right;line-height:1.5}
+
+  .zja-health{display:flex;align-items:center;gap:12px;margin-top:10px;padding:11px 13px;border-radius:14px;
+    background:var(--card);border:1px solid var(--line-soft)}
+  .zja-health-ring{width:52px;height:52px;flex:none;position:relative}
+  .zja-health-ring svg{width:52px;height:52px;transform:rotate(-90deg)}
+  .zja-health-ring circle{fill:none;stroke-width:5;stroke-linecap:round}
+  .zja-health-ring .hb{stroke:var(--g200)}
+  .zja-health-ring .hf{stroke:var(--g600);transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1)}
+  .zja-hd-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-size:16px;font-weight:800;color:var(--g900);font-variant-numeric:tabular-nums}
+  [data-theme="dark"] .zja-hd-num{color:var(--g300)}
+  .zja-health-body{flex:1;min-width:0}
+  .zja-health-hd{display:flex;align-items:center;gap:7px}
+  .zja-health-hd b{font-size:12px;color:var(--ink);font-weight:800}
+  .zja-health-hd em{font-size:10px;font-style:normal;padding:1px 8px;border-radius:10px;background:var(--g100);color:var(--g700);font-weight:700}
+  .zja-health-hd em.mid{background:rgba(226,192,105,.16);color:#9a7a2f}
+  .zja-health-hd em.low{background:rgba(200,80,70,.12);color:#b0564c}
+  .zja-health-txt{font-size:10.5px;color:var(--ink-soft);line-height:1.55;margin-top:4px}
+
+  .zja-ins{display:flex;flex-direction:column;gap:7px}
+  .zja-in{display:flex;gap:9px;align-items:flex-start;padding:9px 12px;border-radius:12px;
+    background:var(--card);border:1px solid var(--line-soft)}
+  .zja-in-ic{font-size:15px;line-height:1.5;flex:none}
+  .zja-in b{display:block;font-size:11.5px;color:var(--ink);font-weight:700}
+  .zja-in small{display:block;font-size:10px;color:var(--ink-faint);margin-top:2px;line-height:1.4}
+
+  .zja-ai-row{flex-wrap:wrap}
+  .zja-voice{border:1px solid rgba(226,192,105,.7);color:#9a7a2f;background:rgba(226,192,105,.12);
+    font-size:11px;font-weight:700;padding:6px 11px;border-radius:18px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+  .zja-voice:hover{filter:brightness(1.06)}
+  .zja-voice svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  [data-theme="dark"] .zja-voice{color:#e2c069}
+
+  @media (max-width:360px){.zja-kpi b{font-size:14px}.zja-brief-txt{font-size:13px}.zja-hero-num{font-size:27px}.zja-fc-gap{font-size:9px}.zja-health-txt{font-size:10px}}
   @media (prefers-reduced-motion:reduce){.zja-fab-dot{animation:none}.zja-bar,.zja-ring-fg{transition:none}.zja-mask.open,.zja-sheet{animation:none}}
 </style>
 
@@ -26785,16 +26828,43 @@ window.onerror = function (msg, url, line) {
       <button type="button" id="zjaGoalClear" style="background:var(--g200);color:var(--ink-soft)">清除</button>
     </div>
 
+    <!-- v3：今日营收预测 -->
+    <div class="zja-fc" id="zjaFc">
+      <span class="zja-fc-ic">🔮</span>
+      <div class="zja-fc-t" id="zjaFcText">按往常节奏，正在推算今天能做到多少…</div>
+      <div class="zja-fc-gap" id="zjaFcGap"></div>
+    </div>
+
+    <!-- v3：经营健康分 -->
+    <div class="zja-health">
+      <div class="zja-health-ring">
+        <svg viewBox="0 0 52 52"><circle class="hb" cx="26" cy="26" r="22"/><circle class="hf" id="zjaHealthArc" cx="26" cy="26" r="22"/></svg>
+        <div class="zja-hd-num" id="zjaHealthNum">—</div>
+      </div>
+      <div class="zja-health-body">
+        <div class="zja-health-hd"><b>今日经营体温</b><em id="zjaHealthGrade">待开机</em></div>
+        <div class="zja-health-txt" id="zjaHealthTxt">记上今天的账，就能给你打分。</div>
+      </div>
+    </div>
+
     <div class="zja-brief">
       <div class="zja-brief-txt" id="zjaBrief">今日参谋正在整理…</div>
       <div class="zja-ai-row">
         <span class="zja-ai-note" id="zjaAiNote">读懂今天，先给你一句实话。</span>
+        <button class="zja-voice" id="zjaVoiceBtn" type="button" title="读给你听">
+          <svg viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7"/><path d="M18.5 5.5a9 9 0 010 13"/></svg>
+          <span>读给我听</span>
+        </button>
         <button class="zja-ai-btn" id="zjaAiBtn" type="button">
           <svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
           <span>AI 深度点评</span>
         </button>
       </div>
     </div>
+
+    <!-- v3：主动洞察 -->
+    <div class="zja-sec-hd"><b>参谋发现</b><em>从数据里替你看着</em></div>
+    <div class="zja-ins" id="zjaIns"></div>
 
     <div class="zja-sec-hd"><b>现在就做</b><em>点了直接去办</em></div>
     <div class="zja-acts" id="zjaActs"></div>
@@ -26949,6 +27019,79 @@ window.onerror = function (msg, url, line) {
     if (!tail.length) tail.push('眼下没有待办，安心做生意');
     return g + '，' + parts.join('，') + '。' + tail.join('，') + '。';
   }
+
+  // ===== v3 核心：预测 / 健康分 / 主动洞察 =====
+  var RING_C = 138.2; // 2πr, r=22
+  function forecastOf(s) {
+    var hist = s.days.filter(function (d) { return !d.isToday && d.value > 0; })
+      .map(function (d) { return d.value; });
+    var avg = hist.length ? hist.reduce(function (a, b) { return a + b; }, 0) / hist.length : 0;
+    var now = new Date(), h = now.getHours() + now.getMinutes() / 60;
+    var prog = h <= 5 ? 0.12 : h >= 14 ? 1 : 0.12 + (h - 5) / 9 * 0.88; // 早餐店 5点开门、14点收摊的节奏曲线
+    var val, basis;
+    if (s.todayIn > 0 && h > 5 && h < 14) {
+      val = s.todayIn / prog;
+      if (avg > 0) val = (val + avg) / 2;           // 与历史日均平滑，避免早期高估
+      if (avg > 0) val = Math.min(val, avg * 2.6);  // 封顶，防止离谱预测
+      basis = '按现在这个点往外推';
+    } else if (s.todayIn > 0) {
+      val = s.todayIn; basis = '高峰过了，今天基本定了';
+    } else if (avg > 0) {
+      val = avg; basis = '今天还没记，按往常日均估的';
+    } else {
+      val = 0; basis = '还没有足够的历史数据';
+    }
+    val = r2(Math.max(s.todayIn, val));
+    var g = goal();
+    return { value: val, avg: r2(avg), basis: basis, gap: g > 0 ? r2(g - val) : 0 };
+  }
+  function healthOf(s, fc) {
+    if (!s.todayCashN && fc.avg <= 0) {
+      return { score: null, grade: '待开机', cls: '', txt: '记上今天的账，就能给你打分。' };
+    }
+    var g = goal();
+    var rev = g > 0 ? (s.todayIn / g) : (fc.avg > 0 ? (s.todayIn / fc.avg) : 0);
+    var score = 0;
+    score += Math.round(Math.min(1, Math.max(0, rev)) * 40);                  // 营收 40
+    var netRate = s.todayIn > 0 ? s.todayNet / s.todayIn : 0;
+    score += Math.round(Math.min(1, Math.max(0, netRate)) * 25);              // 盈利 25
+    score += Math.max(0, 20 - s.todo * 5);                                    // 执行 20
+    score += s.todayCashN > 0 ? 15 : 0;                                       // 记录 15
+    score = Math.max(0, Math.min(100, score));
+    var grade, cls, txt;
+    if (score >= 85) { grade = '旺'; cls = ''; txt = '营收、利润、执行都在线，今天这班配得上「旺」。'; }
+    else if (score >= 70) { grade = '稳'; cls = ''; txt = '整体稳当，照这个节奏走，今天不会差。'; }
+    else if (score >= 50) { grade = '平'; cls = 'mid'; txt = '平淡也是日子，补两笔账、清个待办就上来了。'; }
+    else { grade = '淡'; cls = 'low'; txt = '今天偏淡，先记一笔收银、把该发的车发了，分数自然回来。'; }
+    return { score: score, grade: grade, cls: cls, txt: txt };
+  }
+  function insightsOf(s, fc, h) {
+    var out = [];
+    if (s.methodArr.length) {
+      var total = s.methodArr.reduce(function (a, m) { return a + m.amount; }, 0);
+      var top = s.methodArr[0];
+      if (total > 0 && top.amount / total >= 0.5) {
+        out.push({ ic: '💳', t: '收款主力是' + top.name + '（' + Math.round(top.amount / total * 100) + '%）', sub: '钱的来路清楚，对账省心' });
+      }
+    }
+    if (s.todayIn > 0 && s.todayNet > 0) {
+      var rate = Math.round(s.todayNet / s.todayIn * 100);
+      if (rate >= 60) out.push({ ic: '🌿', t: '净利率 ' + rate + '%', sub: '进货控制得好，利润留住了' });
+      else if (rate < 30) out.push({ ic: '📉', t: '净利率只有 ' + rate + '%', sub: '进货占比偏高，留意毛利' });
+    }
+    if (s.jielong > 0) out.push({ ic: '📋', t: '接龙存了 ' + s.jielong + ' 单', sub: '早点发车，别误了取餐' });
+    if (s.todayIn > 0 && s.yesterdayIn > 0) {
+      var diff = r2(s.todayIn - s.yesterdayIn);
+      if (diff < 0) out.push({ ic: '🔻', t: '比昨天少收 ' + money(-diff), sub: '看看是不是高峰过了没记上' });
+      else if (diff > 0) out.push({ ic: '🔺', t: '比昨天多收 ' + money(diff), sub: '势头不错，趁热打铁' });
+    }
+    var active = s.days.filter(function (d) { return d.value > 0; }).length;
+    if (active <= 1 && s.todayCashN === 0) out.push({ ic: '📓', t: '账本这几天有点静', sub: '收了钱随手补上，账才连得上' });
+    if (goal() > 0 && fc.value >= goal()) out.push({ ic: '🎯', t: '按这节奏今天能达标', sub: '目标 ' + money(goal()) + '，稳了' });
+    if (!out.length) out.push({ ic: '🌱', t: '数据还不多', sub: '记上几笔收银，参谋就能替你看出门道' });
+    return out.slice(0, 3);
+  }
+
   function renderHero(s) {
     var num = $('zjaHeroNum'); if (num) num.textContent = s.todayCashN ? money(s.todayIn) : '¥0';
     var d = $('zjaDelta');
@@ -27043,9 +27186,46 @@ window.onerror = function (msg, url, line) {
     if (txt) txt.textContent = s.todayCashN > 0 ? money(s.todayIn) : '参谋';
     if (dot) dot.hidden = !(s.todayCashN > 0 || s.todo > 0 || s.jielong > 0);
   }
+  function renderForecast(s) {
+    var fc = forecastOf(s), text = $('zjaFcText'), gap = $('zjaFcGap');
+    if (text) {
+      if (fc.value > 0) text.innerHTML = '按往常节奏，今天大概能做到 <b>' + money(fc.value) + '</b>（' + fc.basis + '）';
+      else text.textContent = '按往常节奏，正在推算今天能做到多少…';
+    }
+    if (gap) {
+      var g = goal();
+      if (g > 0 && fc.value > 0) gap.innerHTML = fc.gap > 0 ? '距目标<br>还差 <b>' + money(fc.gap) + '</b>' : '距目标<br><b>已达标 ✓</b>';
+      else gap.textContent = '';
+    }
+    return fc;
+  }
+  function renderHealth(s, fc) {
+    var h = healthOf(s, fc), num = $('zjaHealthNum'), arc = $('zjaHealthArc'),
+      grade = $('zjaHealthGrade'), txt = $('zjaHealthTxt');
+    if (num) num.textContent = h.score === null ? '—' : String(h.score);
+    if (arc) {
+      arc.style.strokeDasharray = RING_C.toFixed(1);
+      arc.style.strokeDashoffset = (h.score === null ? RING_C : RING_C * (1 - h.score / 100)).toFixed(1);
+      arc.style.stroke = h.score === null ? 'var(--g200)' : h.score >= 70 ? 'var(--g600)' : h.score >= 50 ? '#c8a24f' : '#c8564c';
+    }
+    if (grade) { grade.textContent = h.grade; grade.className = h.cls; }
+    if (txt) txt.textContent = h.txt;
+    return h;
+  }
+  function renderInsights(s, fc, h) {
+    var box = $('zjaIns'); if (!box) return;
+    var list = insightsOf(s, fc, h);
+    box.innerHTML = list.map(function (x) {
+      return '<div class="zja-in"><span class="zja-in-ic">' + x.ic + '</span>' +
+        '<span><b>' + x.t + '</b><small>' + x.sub + '</small></span></div>';
+    }).join('');
+  }
   function render() {
     var s = snapshot();
     renderFab(s); renderHero(s);
+    var fc = renderForecast(s);
+    var h = renderHealth(s, fc);
+    renderInsights(s, fc, h);
     var brief = $('zjaBrief'); if (brief) brief.innerHTML = briefText(s);
     var t = $('zjaTime');
     if (t) { var now = new Date(); t.textContent = (now.getMonth() + 1) + '月' + now.getDate() + '日 · 周' + ['日','一','二','三','四','五','六'][now.getDay()]; }
@@ -27098,6 +27278,41 @@ window.onerror = function (msg, url, line) {
     });
   }
 
+  // v3：语音播报（浏览器原生 speechSynthesis，完全不联网）
+  var speaking = false;
+  function speakBrief() {
+    var btn = $('zjaVoiceBtn'); if (!btn) return;
+    var label = btn.querySelector('span');
+    if (!('speechSynthesis' in window)) {
+      var nt0 = $('zjaAiNote'); if (nt0) nt0.textContent = '这个浏览器不支持朗读，换个浏览器试试。';
+      return;
+    }
+    if (speaking) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+      speaking = false; if (label) label.textContent = '读给我听';
+      return;
+    }
+    var s = snapshot(), fc = forecastOf(s), h = healthOf(s, fc);
+    var plain = ($('zjaBrief') ? $('zjaBrief').textContent : '').replace(/\s+/g, ' ').trim();
+    var say = plain;
+    if (fc.value > 0) say += '。按现在这个点推算，今天大概能做到 ' + money(fc.value);
+    if (h.score !== null) say += '。今日经营体温 ' + h.score + ' 分，' + h.grade;
+    var ins = insightsOf(s, fc, h);
+    if (ins.length) say += '。参谋还发现：' + ins.map(function (x) { return x.t; }).join('，');
+    try {
+      var u = new SpeechSynthesisUtterance(say);
+      u.lang = 'zh-CN'; u.rate = 1; u.pitch = 1;
+      u.onend = u.onerror = function () { speaking = false; if (label) label.textContent = '读给我听'; };
+      speaking = true; if (label) label.textContent = '停止';
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    } catch (e) {
+      speaking = false; if (label) label.textContent = '读给我听';
+      var nt = $('zjaAiNote'); if (nt) nt.textContent = '朗读没启动成功，就先看看文字版吧。';
+    }
+  }
+  if ($('zjaVoiceBtn')) $('zjaVoiceBtn').addEventListener('click', speakBrief);
+
   var aiBusy = false;
   function aiComment() {
     if (aiBusy) return;
@@ -27108,12 +27323,14 @@ window.onerror = function (msg, url, line) {
       if (note) note.textContent = '还没配 AI：到右上角设置填接口、密钥和模型，就能解锁深度点评。';
       return;
     }
-    var s = snapshot();
+    var s = snapshot(), fc = forecastOf(s), h = healthOf(s, fc);
     var plain = ($('zjaBrief') ? $('zjaBrief').textContent : '').replace(/\s+/g, ' ').trim();
     var prompt = '你是一位陪早餐店老板过日子的老友，说话朴实、暖、带点幽默，绝不油腻。' +
       '下面是他今天的经营概况，请用两三句中文点评：先肯定做得好的，再给一个具体到今天的小建议，' +
       '不要喊口号、不要推销、不要预测中奖之类。控制在 90 字内，只输出点评正文。\n\n' + plain +
-      '\n今日收银 ' + s.todayIn + ' 元，今日净 ' + s.todayNet + ' 元，接龙 ' + s.jielong + ' 单，待办 ' + s.todo + ' 件。';
+      '\n今日收银 ' + s.todayIn + ' 元，今日净 ' + s.todayNet + ' 元，接龙 ' + s.jielong + ' 单，待办 ' + s.todo + ' 件。' +
+      (fc.value > 0 ? '\n按现在节奏预计今日能做到 ' + fc.value + ' 元。' : '') +
+      (h.score !== null ? '\n今日经营体温 ' + h.score + ' 分（' + h.grade + '）。' : '');
     aiBusy = true;
     if (btn) { btn.disabled = true; btn.querySelector('span').textContent = '思考中…'; }
     if (note) note.textContent = 'AI 正在读今天的数据…';
@@ -27152,7 +27369,7 @@ window.onerror = function (msg, url, line) {
     });
   } catch (e) {}
 
-  window.ZJAdvisor = { render: render, snapshot: snapshot, open: openSheet, close: closeSheet };
+  window.ZJAdvisor = { render: render, snapshot: snapshot, forecast: forecastOf, health: healthOf, insights: insightsOf, open: openSheet, close: closeSheet };
 })();
 </script>
 
